@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+  <rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
+  <rect x="20" y="20" width="920" height="600" fill="none" stroke="#000000" stroke-width="2"/>
+  <line x1="20" y1="76" x2="940" y2="76" stroke="#000000" stroke-width="1.5"/>
+  <text x="40" y="50" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#000000">FIG. 3 — EMBODIMENTS L9 & L10: CONCAVE-BASE C4v PYRAMID WAVE-SORTERS & OBSERVER NODE</text>
+  <text x="40" y="68" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000">Ref. 700-790 | 620 nH Slant Taper (60.23 MHz Loaded Axial, +8.0 dB) | L10 Observer f_O = 50.33 MHz | RO3006 & PZT-8 Horn</text>
+  <g stroke="#000000" fill="none" font-family="Helvetica, Arial, sans-serif" font-size="12">
+    
+        <rect x="45" y="100" width="420" height="465" stroke-width="1.5"/>
+        <text x="60" y="124" font-weight="bold" fill="#000">PLAN VIEW: CONCAVE-BASE OCTAGON + APEX A + OBS O</text>
+        <polygon points="140,210 255,235 370,210 345,325 370,440 255,415 140,440 165,325" stroke-width="2"/>
+        <circle cx="255" cy="325" r="10" stroke-width="2.5"/><text x="270" y="320" font-weight="bold" fill="#000">710: Apex A</text>
+        <circle cx="255" cy="355" r="7" stroke-width="1.5" stroke-dasharray="2,2"/><text x="270" y="362" fill="#000">720: Observer O (L10)</text>
+        <line x1="140" y1="210" x2="255" y2="325"/><line x1="370" y1="210" x2="255" y2="325"/>
+        <line x1="370" y1="440" x2="255" y2="325"/><line x1="140" y1="440" x2="255" y2="325"/>
+        <line x1="255" y1="235" x2="255" y2="325" stroke-dasharray="4,2"/>
+        <line x1="345" y1="325" x2="255" y2="325" stroke-dasharray="4,2"/>
+        <line x1="255" y1="415" x2="255" y2="325" stroke-dasharray="4,2"/>
+        <line x1="165" y1="325" x2="255" y2="325" stroke-dasharray="4,2"/>
+        <text x="95" y="205" fill="#000">730: C1..4</text><text x="215" y="195" fill="#000">740: Indented M1..4 (delta)</text>
+        <text x="60" y="495" fill="#000">750: 8x 1.0 uH Base Ring + 8x 620 nH Slant (w_s = 1.6129 ~ phi)</text>
+        <text x="60" y="518" fill="#000">760: Exact Apex &amp; Observer Nulling (v_A = v_O = 0) on all 7 transv.</text>
+        <text x="60" y="541" fill="#000">770: Standalone 8:1 Axial Mode: 60.23 MHz Loaded (+8.0 dB rej.)</text>
+
+        <rect x="490" y="100" width="425" height="465" stroke-width="1.5"/>
+        <text x="505" y="124" font-weight="bold" fill="#000">CROSS-SECTION: RO3006 RF / PZT-8 ULTRASONIC HORN</text>
+        <polygon points="560,360 702,175 844,360" stroke-width="2.5"/>
+        <line x1="686" y1="196" x2="718" y2="196" stroke-width="2"/>
+        <circle cx="702" cy="312" r="9" stroke-width="2"/>
+        <text x="720" y="316" fill="#000">720: Node O (z ~ 0.24 h)</text>
+        <text x="728" y="198" fill="#000">712: Truncated Apex Probe</text>
+        <text x="560" y="382" fill="#000">theta_phi = 51.8273 deg | h = (b/2)*sqrt(phi) | s = (b/2)*phi</text>
+        <rect x="515" y="405" width="375" height="140" stroke-width="1.5"/>
+        <text x="528" y="427" font-weight="bold" fill="#000">780: Physical Waveguide Realizations (Strictly Classical):</text>
+        <text x="528" y="448" fill="#000">  - RF Dielectric: RO3006 (eps_r=6.15), b=150mm, h=95.4mm</text>
+        <text x="528" y="468" fill="#000">  - Ultrasonic Horn: b=200mm, h=127.2mm, 4-8x PZT-8 (20-40kHz)</text>
+        <text x="528" y="488" fill="#000">  - L10 Modes: f_O = 50.33 MHz (10w) | f_A = 62.69 MHz (9w_s+w)</text>
+        <text x="528" y="508" fill="#000">  - Silver/Golden R_AO: (9+4*sqrt2)/49 | (3+4*sqrt5)/71</text>
+        <text x="528" y="528" fill="#000">790: Zero Spacetime Manipulation (Pure Wave-Sorting)</text>
+        
+  </g>
+  <line x1="20" y1="588" x2="940" y2="588" stroke="#000000" stroke-width="1"/>
+  <text x="40" y="608" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#000000">DEFENSIVE PRIOR ART — STRICTLY CLASSICAL ENGINEERING (CC0-1.0 / CERN-OHL-P-2.0 · GOLDEN SHADOW · 0 PII · UHFT v6.0 LEDGER v76)</text>
+</svg>

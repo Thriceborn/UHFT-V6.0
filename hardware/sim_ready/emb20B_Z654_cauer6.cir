@@ -1,0 +1,14 @@
+* UHFT v6.0 Embodiment 20B — Rational Kahler Z=(6,5,4) 6-Element Cauer-1 RF Filter
+* Strictly Classical Passive Linear Circuit Theory — CERN-OHL-P-2.0 (Golden Shadow, 0 PII)
+* Polar resonances: 5.033 MHz, 11.254 MHz, 15.915 MHz | Minimal Szego pivot: 13/32 = 0.40625
+Vin n_src 0 AC 1.0
+Rsrc n_src n1 50
+L1 n1 n2 1.000u Rser=0.05
+C1 n2 0 600p
+L2 n2 n3 1.000u Rser=0.05
+C2 n3 0 500p
+L3 n3 n4 1.000u Rser=0.05
+C3 n4 0 400p
+Rload n4 0 50
+.ac dec 400 1Meg 50Meg
+.end

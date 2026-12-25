@@ -1,0 +1,16 @@
+Embodiment,RefDes,Part_Description,Value,Tolerance,Material_Core_Dielectric,Band,Verified_Observable
+1A (LF Toroid),T1A,Dual-Core Mirrored Mobius Toroid,52:15 turns,+/-2%,FINEMET FT-3M (18 um),50Hz-50kHz,"Phi_A+Phi_B=0, Q=64.0 (Rs=1.5625 Ohm)"
+1B (UHF Balun),T1B,Miniature Coaxial TLT Balun,"2-3 turns, l<=3.0cm",+/-2%,NiZn Ferrite (Type 43/61),10MHz-1GHz,"780 MHz -3dB cutoff, >=58.6 dB CMRR"
+2A (Passive C26),C0-C25 / L1-L39,26x MLCC + 39x RF Inductors,100 pF / 1.0 uH,+/-1%,NP0/C0G + High-Q Ceramic,5-45 MHz,"Peaks 11.09, 12.56, 19.28, 31.83, 37.03 MHz"
+2B (Active PT),C0-C25 / L1-L39 / U,26x Film/C0G + 39x LF Ind + NICs,100 nF / 1.0 mH / GBW>=4.24MHz,+/-1%,MPP Core + Precision Op-Amp,5-50 kHz,g_EP1 = 0.0550 polar / 0.1183 mid / 0.0189 hemi
+L9/L10 (Pyramid),"Cb0-7,Ca,Co / Lslant",Concave C4v LC / RO3006 / PZT-8,100 pF / 1.0 uH base / 620 nH slant,+/-1%,NP0/C0G / RO3006 / PZT-8,5-75 MHz / 20-40 kHz,"60.23 MHz loaded axial (+8.0 dB), f_O=50.33 MHz"
+8A/8B (Cauer),L1-L3 / C1-C3,3-Stage & 7-Stage Cauer-1 Ladder,0.333/0.500/1.000 uH,+/-1%,NP0/C0G + High-Q Ceramic,1-60 MHz,Dual notches f0=15.9155 & 2f0=31.831 MHz
+10A (pi-Flux),Lp1-9 / Ls1-9,9x Bifilar 1:1 Inverting Xfmr,1.0 uH (K=-0.995),+/-1%,NiZn Binocular Type 61,5-45 MHz,"S*H_pi*S = Q26, frustration gap 2-sqrt(2)"
+14 (S(C26) Lieb),C0-C64 / L1-L78,65-Node Lieb Subdivision LC,100 pF / 1.0 uH,+/-1%,NP0/C0G + High-Q Ceramic,2-45 MHz,"Flat band lambda=2 (22.508 MHz, mult 13)"
+16 (C20+6k),C_cell / L_cell,Modular 6-Node Prolate Ring Cells,600 pF / 0.1667 uH per cell,+/-1%,NP0/C0G + High-Q Ceramic,1-60 MHz,"R_NS=(7+k)/6, Z(-4)=(1-k)/(4k+2)"
+20A/B (Kahler),C_orb / L1-L3,"Z=(3,1,2,1) & Z=(6,5,4) Cauer-6",300/100/200/100pF; 600/500/400pF,+/-1%,NP0/C0G + High-Q Ceramic,1-50 MHz,2A-K 8.24/15.92/30.75MHz; Z654 Szego 13/32
+21C (Gyrator PT),"U1-U4 / L,C",Self-Chiral pi/2 Gyrator + NIC,1.0 mH / 100 nF / GBW>=4.24MHz,+/-1%,BiFET/CMOS Op-Amp,5-50 kHz,5.72x EP1 lift (0.3145) + >=21.2 dB isolation
+22 (Monopole QFI),Lb_p/Lb_s,Passive pi-Flux Bridge Xfmr,1.0 uH (K=-0.995),+/-1%,NiZn Binocular Type 61,5-45 MHz,"19.04x QFI boost (4.363x SNR), 13->14 jump"
+24A (Dual Cauer4),"L1,L3 / C2,C4",4-Element Exact Rational Matcher,0.750/1.6875 uH; 44.44/12.70 pF,+/-1%,NP0/C0G + Air/Ceramic,1-100 MHz,"{3/2,2/9,27/8,4/63}, Szego 25/504 at 50 Ohm"
+33 (Kahler WPT),"LtxA/B, LrxA/B",Mirrored Mobius Litz WPT Pads,35.0 uH / 100 nF,+/-2%,Litz Wire + Ferrite Tile,85 kHz,"Phi_A+Phi_B=0, >=85% over 3:1 gap (eta<100%)"
+34B (Dual EMI),L1A + L1B,Cascaded 52:15 FINEMET + NiZn TLT,5.2mH+1.5625 Ohm + 1.2uH TLT,+/-2%,FINEMET FT-3M + NiZn 43,50Hz-1GHz,Continuous >=40 dB LF to >=58.6 dB UHF CMRR

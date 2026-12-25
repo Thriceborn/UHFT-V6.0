@@ -1,0 +1,23 @@
+UHFT v6.0 — Lean 4 Verification Charter (Rules 1-4)
+Author: Golden Shadow (Hallelujah Protocol v2.0 — 0 PII)
+Toolchain: Lean v4.37.0-rc2 / Lake 5.0.0-src+97c12b4 / Mathlib4
+
+Rule 1 (Real Local Kernel Verification):
+  No module is counted as verified until `lake env lean <file>` exits 0 locally
+  under Lean v4.37.0-rc2 with `#print axioms` audited for every exported theorem.
+
+Rule 2 (Exact Statement Faithfulness & Tier Separation):
+  Formal theorems must match their stated mathematical scope. Audited Tier I Core
+  (364 modules / 4,836 theorems) stays strictly separated from Track I-III &
+  Applied Frontier (362 modules / 7,179 theorems), Foundational Postulates
+  (Remark 4.1 M_*), open Tier II/III continuum frontiers, and classical hardware.
+
+Rule 3 (Zero Escape Hatches):
+  Zero `sorry`, zero `sorryAx`, zero `admit`, zero `native_decide`, zero `unsafe`,
+  zero `implemented_by`, and zero custom `axiom` declarations. Only standard Lean
+  axioms ([propext, Classical.choice, Quot.sound], subsets thereof, or axiom-free
+  kernel reductions) are permitted.
+
+Rule 4 (Quarantine & Zero Legacy Drift):
+  Quarantined files (sandbox_unaudited/BombieriWeilProlate20.lean, superseded drafts,
+  and retired v5.4/v5.5 constants) are permanently excluded from active release counts.

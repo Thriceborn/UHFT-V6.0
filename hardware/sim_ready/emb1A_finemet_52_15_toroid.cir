@@ -1,0 +1,15 @@
+* UHFT v6.0 Embodiment 1A — 52:15 Dual-Core Mirrored Mobius FINEMET FT-3M Power Toroid (50 Hz - 50 kHz)
+* Strictly Classical LF Electrodynamics (NEVER drive at UHF) — CERN-OHL-P-2.0 (Golden Shadow, 0 PII)
+* Horus damping: Z0 = 100 Ohm, Rs = 1.5625 Ohm -> Q = 64.0, eta = 1/64; Phi_A + Phi_B = 0
+Vin n_in 0 AC 10.0
+Rsrc n_in n1 1.0
+LpA n1 n_mid 2.704m Rser=0.08
+LpB n_mid n_load 2.704m Rser=0.08
+LsA n_sec 0 0.225m Rser=0.03
+LsB n_sec 0 0.225m Rser=0.03
+KcoreA LpA LsA 0.995
+KcoreB LpB LsB -0.995
+Rhorus n_sec 0 1.5625
+Rload n_load 0 100
+.ac dec 300 50 50k
+.end

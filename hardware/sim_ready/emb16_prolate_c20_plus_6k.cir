@@ -1,0 +1,17 @@
+* UHFT v6.0 Embodiment 16 — Modular Prolate Tower C_{20+6k} Cell-Insertion Filter Bank (k=2 -> C32 Demo)
+* Strictly Classical Passive Linear Circuit Theory — CERN-OHL-P-2.0 (Golden Shadow, 0 PII)
+* Blocks C32/C38/C44 elongation design-arounds; R_NS = (7+k)/6; Z_{20+6k}(-4) = (1-k)/(4k+2)
+Vin n_src 0 AC 1.0
+Rsrc n_src n_capN 50
+C_capN n_capN 0 300p
+L_in n_capN n_c1 0.1667u Rser=0.02
+* Cell 1 (6-node equatorial belt)
+C_c1 n_c1 0 600p
+L_c12 n_c1 n_c2 0.1667u Rser=0.02
+* Cell 2 (k=2 insertion -> C32; add identical cells for k=3,4,...)
+C_c2 n_c2 0 600p
+L_out n_c2 n_capS 0.1667u Rser=0.02
+C_capS n_capS 0 300p
+Rload n_capS 0 50
+.ac dec 400 1Meg 60Meg
+.end

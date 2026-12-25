@@ -1,0 +1,24 @@
+{
+  "title": "Unified Holoreversal Field Theory (UHFT v6.0) \u2014 Lean 4 Machine-Verified Corpus & Classical Defensive Prior Art (Ledger v76: 726 Modules, 12,015 Theorems)",
+  "upload_type": "software",
+  "publication_date": "2026-12-25",
+  "version": "6.0.0",
+  "creators": [
+    {
+      "name": "Golden Shadow"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-zero",
+  "keywords": [
+    "Lean 4",
+    "Mathlib4",
+    "Formal Verification",
+    "Spectral Graph Theory",
+    "C26(D3h)",
+    "Discrete EFT",
+    "Defensive Prior Art",
+    "CERN-OHL-P-2.0"
+  ],
+  "description": "UHFT v6.0 (v5.6.1 Canonical Invariants Locked \u00b7 Master Consolidated Ledger v76): 726 locally verified Lean v4.37.0-rc2 modules comprising 12,015 theorems with 0 sorryAx, 0 custom axioms, and strictly standard axioms ([propext, Classical.choice, Quot.sound]). Strictly segregates Audited Tier I Core (364 / 4,836) from Track I-III & Applied Frontier (362 / 7,179), excludes quarantined sandbox_unaudited/BombieriWeilProlate20.lean (1/20), bundles Embodiments 1A-34 classical defensive prior art (TD01-TD08, 20 runnable SPICE .cir decks, 10 vector schematics), and preserves explicit Tier II/III open frontiers under Hallelujah Protocol v2.0 (0 PII)."
+}

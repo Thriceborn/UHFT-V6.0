@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>UHFT v6.0 — Holographic Atlas Launcher (Desktop &amp; Mobile · Air-Gapped)</title>
+<style>
+  :root {
+    --bg: #030712;
+    --panel: #0b1222;
+    --border: #1e293b;
+    --gold: #f59e0b;
+    --cyan: #38bdf8;
+    --green: #34d399;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 25%, #0f1b38 0%, var(--bg) 72%);
+    color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    padding: 20px;
+  }
+  .wrap {
+    max-width: 780px; width: 100%; background: rgba(11,18,34,0.92);
+    border: 1px solid var(--border); border-radius: 14px; padding: 28px 26px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+  }
+  .kicker { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
+  h1 { margin: 0 0 8px 0; font-size: 24px; line-height: 1.25; }
+  .sub { color: var(--muted); font-size: 13.5px; line-height: 1.5; margin: 0 0 20px 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: #0f172a; border: 1px solid #26354d; border-radius: 10px; padding: 18px;
+    text-decoration: none; color: inherit; transition: border-color 0.15s, transform 0.15s;
+  }
+  .card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+  .card.recommended { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(245,158,11,0.35); }
+  .badge {
+    display: inline-block; font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 10.5px; padding: 3px 8px; border-radius: 999px; margin-bottom: 10px;
+    background: rgba(56,189,248,0.14); color: var(--cyan); border: 1px solid rgba(56,189,248,0.4);
+  }
+  .card.recommended .badge { background: rgba(245,158,11,0.16); color: var(--gold); border-color: rgba(245,158,11,0.45); }
+  .card h2 { margin: 0 0 6px 0; font-size: 17px; color: #ffffff; }
+  .card p { margin: 0 0 14px 0; font-size: 12.5px; line-height: 1.48; color: var(--muted); }
+  .cta {
+    display: inline-block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px;
+    font-weight: 700; color: #030712; background: var(--cyan); padding: 8px 12px;
+    border-radius: 6px; text-align: center;
+  }
+  .card.recommended .cta { background: var(--gold); }
+  .meta {
+    border-top: 1px solid var(--border); padding-top: 14px; font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 11px; color: var(--muted); line-height: 1.6;
+  }
+  .meta strong { color: var(--green); }
+  .bulkhead {
+    margin-top: 12px; padding: 10px 12px; border-radius: 8px;
+    background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.28);
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; color: #fde68a; line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="kicker">UHFT v6.0 · Master Consolidated Ledger v76 · 726 Modules / 12,015 Theorems</div>
+  <h1>Holographic Atlas — Public Crystal Edition</h1>
+  <p class="sub">
+    100% air-gapped offline WebGL2 gravitational-topology, Conformal Holoreversal (<code>r' = R_0^2 / r</code>),
+    and observational falsification atlas. Zero external scripts, zero trackers, zero PII.
+  </p>
+
+  <section class="grid">
+    <a class="card" id="card-desktop" href="./UHFT_v6.0_Holographic_Atlas_v76_PUBLIC_CRYSTAL_AIRGAPPED.html">
+      <div>
+        <span class="badge" id="badge-desktop">DESKTOP · FULL WORKSPACE</span>
+        <h2>Desktop Public Crystal Atlas</h2>
+        <p>Full dual-panel layout with rotating-frame 3x3 tidal Hessian saddle solver, Conformal Holoreversal lens, clickable 3D falsification pins, and 220k-star WebGL2 engine.</p>
+      </div>
+      <span class="cta">Launch Desktop Atlas &rarr;</span>
+    </a>
+
+    <a class="card" id="card-mobile" href="./UHFT_v6.0_Holographic_Atlas_v76_MOBILE_AIRGAPPED.html">
+      <div>
+        <span class="badge" id="badge-mobile">MOBILE · TOUCH OPTIMIZED</span>
+        <h2>Mobile Public Crystal Atlas</h2>
+        <p>Portrait-responsive touch interface with collapsible drawers, 1-finger orbit / 2-finger pinch zoom, touch-enabled 3D C26 cage, and mobile GPU star budget.</p>
+      </div>
+      <span class="cta">Launch Mobile Atlas &rarr;</span>
+    </a>
+  </section>
+
+  <div class="meta">
+    <div><strong>VERIFIED ANCHOR:</strong> Lean v4.37.0-rc2 · 726 Active Modules / 12,015 Theorems (Audited Tier I 364/4,836 + Track/Frontier 362/7,179; 0 sorryAx)</div>
+    <div><strong>STANDALONE PINS JSON:</strong> <a href="./uhft_v561_falsification_pins.json" style="color:#38bdf8;">uhft_v561_falsification_pins.json</a> · <strong>ATTRIBUTED TO:</strong> Golden Shadow (Hallelujah Protocol v2.0 · CC0-1.0 / MIT / CERN-OHL-P-2.0)</div>
+  </div>
+
+  <div class="bulkhead">
+    <strong>CLASSICAL &amp; EPISTEMIC BULKHEAD:</strong> Macroscopic laboratory hardware is decoupled from UV gravity by (F / M_*^2)^2 = 3.342e-98 at 1 T (&lt; 1e-64 bio). M_* = 3.269e16 GeV is explicitly tagged as a Foundational Postulate (Remark 4.1).
+  </div>
+</main>
+<script>
+(function () {
+  var isMobile = window.innerWidth <= 820 || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
+  var target = document.getElementById(isMobile ? "card-mobile" : "card-desktop");
+  var badge = document.getElementById(isMobile ? "badge-mobile" : "badge-desktop");
+  if (target) target.classList.add("recommended");
+  if (badge) badge.textContent = badge.textContent + " · RECOMMENDED FOR THIS DEVICE";
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+/-
+  UHFT Clean Candidate Modules (56 modules)
+  Standalone root module for local `lake build` verification.
+-/
+
+import ChiralOrthogonality
+import ConcaveApexNulling
+import D3hQuotient
+import GevreyDuhamel
+import Ostrogradsky
+import ProjectiveTorsion
+import RamanujanBound
+import UHFT_Deductions_Part11
+import UHFT_Deductions_Part16
+import UHFT_Deductions_Part17
+import UHFT_Deductions_Part18
+import UHFT_Deductions_Part19
+import UHFT_Deductions_Part20
+import UHFT_Deductions_Part21
+import UHFT_Deductions_Part23
+import UHFT_Deductions_Part25
+import UHFT_Deductions_Part27
+import UHFT_Deductions_Part28
+import UHFT_Deductions_Part29
+import UHFT_Deductions_Part30
+import UHFT_Deductions_Part31
+import UHFT_Deductions_Part32
+import UHFT_Deductions_Part33
+import UHFT_Deductions_Part34
+import UHFT_Deductions_Part35
+import UHFT_Deductions_Part36
+import UHFT_Deductions_Part37
+import UHFT_Deductions_Part38
+import UHFT_Deductions_Part39
+import UHFT_Deductions_Part40
+import UHFT_Deductions_Part41
+import UHFT_Deductions_Part42
+import UHFT_Deductions_Part43
+import UHFT_Deductions_Part44
+import UHFT_Deductions_Part45
+import UHFT_Deductions_Part46
+import UHFT_Deductions_Part47
+import UHFT_Deductions_Part48
+import UHFT_Deductions_Part49
+import UHFT_Deductions_Part50
+import UHFT_Deductions_Part51
+import UHFT_Deductions_Part52
+import UHFT_Deductions_Part65
+import UHFT_Deductions_Part66
+import UHFT_Deductions_Part77
+import UHFT_Deductions_Part78
+import UHFT_Deductions_Part79
+import UHFT_Deductions_Part80
+import UHFT_Deductions_Part82
+import UHFT_Deductions_Part84
+import UHFT_Deductions_Part87
+import UHFT_Deductions_Part94
+import UHFT_Deductions_Part95
+import UHFT_Final_Three_Frontiers
+import UHFT_Master_Equation
+import UHFT_Three_Unopened_Doors

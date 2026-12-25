@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+  <rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
+  <rect x="20" y="20" width="920" height="600" fill="none" stroke="#000000" stroke-width="2"/>
+  <line x1="20" y1="76" x2="940" y2="76" stroke="#000000" stroke-width="1.5"/>
+  <text x="40" y="50" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#000000">FIG. 4 — EMBODIMENTS 8 & 16: MODULAR SL(2) CAUER-1 & PROLATE-TOWER C_{20+6k} FILTER BANKS</text>
+  <text x="40" y="68" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000">Ref. 1100-1190, 1650-1690 | Z_NS(u) Dual Notches (f0, 2f0) | M_cell(u)^k Insertion Blocking C32/C38/C44 Design-Arounds</text>
+  <g stroke="#000000" fill="none" font-family="Helvetica, Arial, sans-serif" font-size="12">
+    
+        <rect x="45" y="105" width="870" height="205" stroke-width="1.5"/>
+        <text x="60" y="130" font-weight="bold" fill="#000">EMBODIMENT 8A/8B: PALINDROMIC CAUER-1 LADDER (Z_NS(u) = 2(u+1)(u+4)/(u^3+8u^2+16u+6))</text>
+        <line x1="75" y1="205" x2="140" y2="205" stroke-width="2"/>
+        <rect x="140" y="190" width="90" height="30" stroke-width="1.5"/><text x="155" y="210" fill="#000">L1 (1/3)</text>
+        <line x1="230" y1="205" x2="310" y2="205" stroke-width="2"/>
+        <line x1="270" y1="205" x2="270" y2="265"/><rect x="245" y="230" width="50" height="25" fill="#fff"/><text x="255" y="247" fill="#000">C1</text>
+        <rect x="310" y="190" width="90" height="30" stroke-width="1.5"/><text x="325" y="210" fill="#000">L2 (1/2)</text>
+        <line x1="400" y1="205" x2="480" y2="205" stroke-width="2"/>
+        <line x1="440" y1="205" x2="440" y2="265"/><rect x="415" y="230" width="50" height="25" fill="#fff"/><text x="425" y="247" fill="#000">C2</text>
+        <rect x="480" y="190" width="90" height="30" stroke-width="1.5"/><text x="495" y="210" fill="#000">L3 (1.0)</text>
+        <line x1="570" y1="205" x2="660" y2="205" stroke-width="2"/>
+        <line x1="615" y1="205" x2="615" y2="265"/><rect x="590" y="230" width="50" height="25" fill="#fff"/><text x="600" y="247" fill="#000">C3</text>
+        <rect x="660" y="175" width="230" height="90" stroke-width="1.5"/>
+        <text x="672" y="198" fill="#000">1140: Dual Calibration Notches</text>
+        <text x="672" y="218" fill="#000">  - f0  = 15.9155 MHz (u = -1)</text>
+        <text x="672" y="238" fill="#000">  - 2f0 = 31.8310 MHz (u = -4)</text>
+        <text x="672" y="256" fill="#000">1150: LDL^T Pivots {3, 2, 1}</text>
+        <text x="60" y="294" fill="#000">1110: Port 1 (50/100 Ohm) ---[Unimodular SL(2,R[u]) Cascade, det M_half = 1]--- Port 2</text>
+
+        <rect x="45" y="335" width="870" height="230" stroke-width="1.5"/>
+        <text x="60" y="360" font-weight="bold" fill="#000">EMBODIMENT 16: INFINITE PROLATE TOWER C_{20+6k} CELL-INSERTION ARCHITECTURE (k = 0, 1, 2, 3, 4...)</text>
+        <rect x="75" y="395" width="135" height="65" stroke-width="2"/><text x="90" y="425" fill="#000">1650: M_20,left</text><text x="90" y="443" fill="#000">(North Cap)</text>
+        <line x1="210" y1="427" x2="255" y2="427" stroke-width="2"/>
+        <rect x="255" y="395" width="145" height="65" stroke-width="2" stroke-dasharray="6,3"/><text x="270" y="425" fill="#000">1660: M_cell(u)</text><text x="270" y="443" fill="#000">(6-Node Ring #1)</text>
+        <line x1="400" y1="427" x2="450" y2="427" stroke-width="2"/>
+        <text x="412" y="418" font-weight="bold" fill="#000">... x k ...</text>
+        <rect x="450" y="395" width="145" height="65" stroke-width="2" stroke-dasharray="6,3"/><text x="465" y="425" fill="#000">1670: M_cell(u)^k</text><text x="465" y="443" fill="#000">(Plug-In Cell #k)</text>
+        <line x1="595" y1="427" x2="640" y2="427" stroke-width="2"/>
+        <rect x="640" y="395" width="135" height="65" stroke-width="2"/><text x="655" y="425" fill="#000">1680: M_20,right</text><text x="655" y="443" fill="#000">(South Cap)</text>
+        <text x="60" y="498" fill="#000">1685: Exact Linear DC Resistance Ladder: R_NS(k) = (7 + k) / 6 (C20=7/6, C26=4/3, C32=3/2, C38=5/3, C44=11/6)</text>
+        <text x="60" y="520" fill="#000">1690: Mobius Impedance Z_{20+6k}(-4) = (1 - k) / (4k + 2) [Uniquely Zero at C26, k=1] | Ramanujan Window k=0..4</text>
+        <text x="60" y="542" fill="#000">1695: Explicitly Anticipates &amp; Blocks Elongated Fullerene Ladder Design-Arounds (C32, C38, C44, ...)</text>
+        
+  </g>
+  <line x1="20" y1="588" x2="940" y2="588" stroke="#000000" stroke-width="1"/>
+  <text x="40" y="608" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#000000">DEFENSIVE PRIOR ART — STRICTLY CLASSICAL ENGINEERING (CC0-1.0 / CERN-OHL-P-2.0 · GOLDEN SHADOW · 0 PII · UHFT v6.0 LEDGER v76)</text>
+</svg>

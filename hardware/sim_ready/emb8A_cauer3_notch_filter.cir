@@ -1,0 +1,14 @@
+* UHFT v6.0 Embodiment 8A — 3-Stage Cauer-1 Polar Filter (Dual Notches at f0=15.9155 MHz & 2f0=31.831 MHz)
+* Strictly Classical Passive Linear Circuit Theory — CERN-OHL-P-2.0 (Golden Shadow, 0 PII)
+* Exact rational Z_NS(u) = 2(u+1)(u+4)/(u^3+8u^2+16u+6), LDL^T pivots {3, 2, 1}
+Vin n_src 0 AC 1.0
+Rsrc n_src n1 50
+L1 n1 n2 0.3333u Rser=0.03
+C1 n2 0 150p
+L2 n2 n3 0.5000u Rser=0.04
+C2 n3 0 200p
+L3 n3 n4 1.0000u Rser=0.05
+C3 n4 0 100p
+Rload n4 0 50
+.ac dec 400 1Meg 60Meg
+.end

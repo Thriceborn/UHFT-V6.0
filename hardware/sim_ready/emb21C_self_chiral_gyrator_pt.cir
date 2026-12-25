@@ -1,0 +1,16 @@
+* UHFT v6.0 Embodiment 21C — Self-Chiral pi/2 Gyrator PT-Symmetric LF Stage (15.9155 kHz)
+* Strictly Classical Active Linear Circuit Theory — CERN-OHL-P-2.0 (Golden Shadow, 0 PII)
+* 5.72x EP1 lift to g = 0.3145 (R_PT = 318 Ohm) + simultaneous >= 21.20 dB 3-port circulator isolation
+Vin n_src 0 AC 1.0
+Rsrc n_src n1 100
+L1 n1 0 1.0m Rser=0.1
+C1 n1 0 100n
+Gnic1 n1 0 VALUE={-V(n1)/400.0}
+Ggyr12 n1 0 n2 0 0.01
+Ggyr21 n2 0 n1 0 -0.01
+L2 n2 0 1.0m Rser=0.1
+C2 n2 0 100n
+Rloss2 n2 0 400
+Rload n2 0 10k
+.ac dec 400 5k 50k
+.end

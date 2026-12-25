@@ -1,0 +1,95 @@
+name: UHFT v6.0 Tier I & Hygiene Audit
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  quickstart-and-rule3:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run zero-dependency canonical quickstart (-W error)
+        run: python3 -W error scripts/uhft_quickstart.py
+
+      - name: Verify SHA256SUMS.txt integrity
+        run: |
+          if [ -f SHA256SUMS.txt ]; then
+            sha256sum -c SHA256SUMS.txt
+          fi
+
+      - name: Enforce Rule 3 static escape-hatch gate (0 sorry/admit/native_decide/custom axiom)
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          def strip_comments(text: str) -> str:
+              out = []
+              i, n, depth = 0, len(text), 0
+              while i < n:
+                  if depth == 0 and text[i:i+2] == "--":
+                      while i < n and text[i] != "\n":
+                          i += 1
+                  elif text[i:i+2] == "/-":
+                      depth += 1
+                      i += 2
+                  elif depth > 0 and text[i:i+2] == "-/":
+                      depth -= 1
+                      i += 2
+                  elif depth == 0:
+                      out.append(text[i])
+                      i += 1
+                  else:
+                      i += 1
+              return "".join(out)
+
+          pat = re.compile(r"\b(sorry|admit|native_decide|unsafe|implemented_by)\b|^[ \t]*axiom\b", re.M)
+          files = sorted(pathlib.Path("UHFT").rglob("*.lean"))
+          assert files, "No .lean files found under UHFT/"
+          hits = []
+          for p in files:
+              clean = strip_comments(p.read_text(encoding="utf-8", errors="replace"))
+              for m in pat.finditer(clean):
+                  hits.append((p.as_posix(), m.group(0)))
+          print(f"Audited {len(files)} Lean files; Rule 3 hits = {len(hits)}")
+          if hits:
+              for h in hits[:20]:
+                  print("  VIOLATION:", h)
+              sys.exit(1)
+          PY
+
+  lean4-tier1-core:
+    runs-on: ubuntu-latest
+    needs: quickstart-and-rule3
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & Lean v4.37.0-rc2
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib olean cache
+        run: lake exe cache get
+
+      - name: Compile Audited Tier I Core & Wave 13 with axiom check
+        run: |
+          set -euo pipefail
+          for f in UHFT/CoreAudit/*.lean UHFT/CoreAuditNext13/*.lean; do
+            echo "=== Auditing $f ==="
+            out=$(lake env lean "$f" 2>&1)
+            echo "$out"
+            if echo "$out" | grep -q "sorryAx"; then
+              echo "[FAIL] sorryAx detected in $f"
+              exit 1
+            fi
+          done

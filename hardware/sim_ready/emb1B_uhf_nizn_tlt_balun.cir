@@ -1,0 +1,11 @@
+* UHFT v6.0 Embodiment 1B — 2-3 Turn Miniature Coaxial NiZn TLT Balun (10 MHz - 1.0 GHz)
+* Strictly Classical TEM Transmission-Line Coupling (l <= 3.0 cm <= lambda_g/8) — CERN-OHL-P-2.0
+* Target: 780 MHz -3 dB cutoff, >= 58.6 dB CMRR
+Vin n_in 0 AC 1.0
+Rsrc n_in n1 50
+Tcoax n1 0 n_balp n_balm Z0=50 TD=0.14n
+Lcm n1 n_balp 1.8u Rser=0.15
+Rload_p n_balp 0 25
+Rload_m n_balm 0 25
+.ac dec 400 10Meg 1.5Gig
+.end

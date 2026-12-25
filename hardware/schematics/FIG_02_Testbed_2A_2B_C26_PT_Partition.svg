@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+  <rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
+  <rect x="20" y="20" width="920" height="600" fill="none" stroke="#000000" stroke-width="2"/>
+  <line x1="20" y1="76" x2="940" y2="76" stroke="#000000" stroke-width="1.5"/>
+  <text x="40" y="50" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#000000">FIG. 2 — TESTBEDS 2A & 2B: 26-NODE C26(D3h) sigma_h PARTITION & 2ND-ORDER LRC PT PHASE DIAGRAM</text>
+  <text x="40" y="68" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000">Ref. 500-690 | 10 North (+1) | 6 Neutral Equator (0) | 10 South (-1) · Passive 15.9155 MHz vs. Active LF 15.9155 kHz NIC</text>
+  <g stroke="#000000" fill="none" font-family="Helvetica, Arial, sans-serif" font-size="12">
+    
+        <rect x="45" y="100" width="430" height="465" stroke-width="1.5"/>
+        <text x="60" y="124" font-weight="bold" fill="#000">C26(D3h) 7-LAYER MIRROR PARTITION (V=26, E=39)</text>
+        <circle cx="260" cy="160" r="14" stroke-width="2"/><text x="252" y="164" fill="#000">N0</text>
+        <text x="295" y="164" fill="#000">510: North Pole (1 node, +1 Gain/Drive)</text>
+        <rect x="170" y="200" width="180" height="32" stroke-width="1.5"/><text x="182" y="220" fill="#000">520: Cap_N (3 nodes: 1,2,3)</text>
+        <rect x="120" y="255" width="280" height="32" stroke-width="1.5"/><text x="132" y="275" fill="#000">530: Mid_N (6 nodes: 4..9; 3 dimers)</text>
+        <line x1="65" y1="322" x2="455" y2="322" stroke-width="2" stroke-dasharray="8,4"/>
+        <rect x="120" y="306" width="280" height="32" fill="#fff" stroke-width="2"/><text x="135" y="326" font-weight="bold" fill="#000">540: sigma_h EQUATOR (6 neutral: 10..15)</text>
+        <rect x="120" y="360" width="280" height="32" stroke-width="1.5"/><text x="132" y="380" fill="#000">550: Mid_S (6 nodes: 16..21; 3 dimers)</text>
+        <rect x="170" y="415" width="180" height="32" stroke-width="1.5"/><text x="182" y="435" fill="#000">560: Cap_S (3 nodes: 22,23,24)</text>
+        <circle cx="260" cy="485" r="14" stroke-width="2"/><text x="249" y="489" fill="#000">S25</text>
+        <text x="295" y="489" fill="#000">570: South Pole (1 node, -1 Loss/Load)</text>
+        <line x1="260" y1="174" x2="260" y2="200"/><line x1="260" y1="232" x2="260" y2="255"/>
+        <line x1="260" y1="287" x2="260" y2="306"/><line x1="260" y1="338" x2="260" y2="360"/>
+        <line x1="260" y1="392" x2="260" y2="415"/><line x1="260" y1="447" x2="260" y2="471"/>
+        <text x="65" y="535" fill="#000">580: 2A Passive BOM: 26x 100 pF + 39x 1.0 uH (f0 = 15.9155 MHz)</text>
+        <text x="65" y="553" fill="#000">590: 2A Peaks: 11.09, 12.56, 19.28, 31.83, 37.03 MHz</text>
+
+        <rect x="495" y="100" width="420" height="465" stroke-width="1.5"/>
+        <text x="510" y="124" font-weight="bold" fill="#000">2B: 2ND-ORDER LRC PT DYNAMICS (15.9155 kHz)</text>
+        <text x="510" y="150" fill="#000">610: V'' + g_c * Gamma * V' + L_26 * V = 0 (g_c = Z_c / R_PT)</text>
+        <line x1="540" y1="370" x2="880" y2="370" stroke-width="1.5"/>
+        <line x1="540" y1="370" x2="540" y2="180" stroke-width="1.5"/>
+        <text x="720" y="392" fill="#000">Gain/Loss Parameter g_c</text>
+        <text x="505" y="210" fill="#000">Re(s)</text>
+        <line x1="540" y1="320" x2="700" y2="320" stroke-width="2"/>
+        <path d="M 700 320 Q 760 290, 860 215" stroke-width="2"/>
+        <path d="M 700 320 Q 760 350, 860 365" stroke-width="2" stroke-dasharray="5,3"/>
+        <circle cx="700" cy="320" r="5" fill="#000"/>
+        <text x="665" y="305" font-weight="bold" fill="#000">630: EP1 Bifurcation</text>
+        <rect x="520" y="410" width="375" height="135" stroke-width="1.5"/>
+        <text x="532" y="432" font-weight="bold" fill="#000">640: Verified 2nd-Order LRC Thresholds (1.0 mH / 100 nF):</text>
+        <text x="532" y="454" fill="#000">  - Polar-Only (1+1)  : g_circ,EP1 = 0.054954 (19/26 dark)</text>
+        <text x="532" y="474" fill="#000">  - Mid-Ring (6+6)    : g_circ,EP1 = 0.118267</text>
+        <text x="532" y="494" fill="#000">  - Full Hemisphere   : g_circ,EP1 = 0.0189</text>
+        <text x="532" y="516" fill="#000">650: Active Op-Amp NICs require GBW &gt;= 4.24 MHz</text>
+        <text x="532" y="534" fill="#000">660: Strictly Classical Linear Active Circuit Theory</text>
+        
+  </g>
+  <line x1="20" y1="588" x2="940" y2="588" stroke="#000000" stroke-width="1"/>
+  <text x="40" y="608" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#000000">DEFENSIVE PRIOR ART — STRICTLY CLASSICAL ENGINEERING (CC0-1.0 / CERN-OHL-P-2.0 · GOLDEN SHADOW · 0 PII · UHFT v6.0 LEDGER v76)</text>
+</svg>

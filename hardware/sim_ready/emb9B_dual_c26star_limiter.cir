@@ -1,0 +1,13 @@
+* UHFT v6.0 Embodiment 9B — Dual C26* Krein-Immune Non-Ringing Active Limiter (Delta_u = g^4 + 4 >= 4)
+* Strictly Classical Active Linear Circuit Theory — CERN-OHL-P-2.0 (Golden Shadow, 0 PII)
+* Zero parasitic ringing up to g_crit = 2.4152 (LF 15.9155 kHz scale)
+Vin n_src 0 AC 1.0
+Rsrc n_src n1 100
+L1 n1 n2 1.0m Rser=0.1
+C1 n1 0 100n
+C2 n2 0 100n
+Glim1 n1 0 VALUE={-V(n1)/100.0}
+Rloss2 n2 0 100
+Rload n2 0 10k
+.ac dec 400 2k 60k
+.end

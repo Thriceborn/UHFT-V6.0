@@ -1,0 +1,93 @@
+* UHFT v6.0 Embodiment 10A — Magnet-Free pi-Flux 26-Node C26(D3h) Gauge Circuit (S*H_pi*S = Q26)
+* Strictly Classical Passive Linear Circuit Theory — CERN-OHL-P-2.0 (Golden Shadow, 0 PII)
+* 30 Bipartite Backbone Edges (+1) + 9 Azimuthal pi-Flux Inverted Bifilar Transformers (K=-0.995)
+Vin n_src 0 AC 1.0
+Rsrc n_src n_in 50
+Cin n_in n0 1.5p
+C0 n0 0 100p
+C1 n1 0 100p
+C2 n2 0 100p
+C3 n3 0 100p
+C4 n4 0 100p
+C5 n5 0 100p
+C6 n6 0 100p
+C7 n7 0 100p
+C8 n8 0 100p
+C9 n9 0 100p
+C10 n10 0 100p
+C11 n11 0 100p
+C12 n12 0 100p
+C13 n13 0 100p
+C14 n14 0 100p
+C15 n15 0 100p
+C16 n16 0 100p
+C17 n17 0 100p
+C18 n18 0 100p
+C19 n19 0 100p
+C20 n20 0 100p
+C21 n21 0 100p
+C22 n22 0 100p
+C23 n23 0 100p
+C24 n24 0 100p
+C25 n25 0 100p
+L1 n0 n1 1.0u Rser=0.05
+L2 n0 n2 1.0u Rser=0.05
+L3 n0 n3 1.0u Rser=0.05
+L4 n1 n9 1.0u Rser=0.05
+L5 n1 n4 1.0u Rser=0.05
+L6 n2 n5 1.0u Rser=0.05
+L7 n2 n6 1.0u Rser=0.05
+L8 n3 n7 1.0u Rser=0.05
+L9 n3 n8 1.0u Rser=0.05
+Lp1 n4 0 1.0u Rser=0.05
+Ls1 n5 0 1.0u Rser=0.05
+Kpi1 Lp1 Ls1 -0.995
+Lp2 n6 0 1.0u Rser=0.05
+Ls2 n7 0 1.0u Rser=0.05
+Kpi2 Lp2 Ls2 -0.995
+Lp3 n8 0 1.0u Rser=0.05
+Ls3 n9 0 1.0u Rser=0.05
+Kpi3 Lp3 Ls3 -0.995
+L13 n4 n10 1.0u Rser=0.05
+L14 n5 n11 1.0u Rser=0.05
+L15 n6 n12 1.0u Rser=0.05
+L16 n7 n13 1.0u Rser=0.05
+L17 n8 n14 1.0u Rser=0.05
+L18 n9 n15 1.0u Rser=0.05
+Lp4 n11 0 1.0u Rser=0.05
+Ls4 n12 0 1.0u Rser=0.05
+Kpi4 Lp4 Ls4 -0.995
+Lp5 n13 0 1.0u Rser=0.05
+Ls5 n14 0 1.0u Rser=0.05
+Kpi5 Lp5 Ls5 -0.995
+Lp6 n15 0 1.0u Rser=0.05
+Ls6 n10 0 1.0u Rser=0.05
+Kpi6 Lp6 Ls6 -0.995
+L22 n10 n16 1.0u Rser=0.05
+L23 n11 n17 1.0u Rser=0.05
+L24 n12 n18 1.0u Rser=0.05
+L25 n13 n19 1.0u Rser=0.05
+L26 n14 n20 1.0u Rser=0.05
+L27 n15 n21 1.0u Rser=0.05
+Lp7 n16 0 1.0u Rser=0.05
+Ls7 n17 0 1.0u Rser=0.05
+Kpi7 Lp7 Ls7 -0.995
+Lp8 n18 0 1.0u Rser=0.05
+Ls8 n19 0 1.0u Rser=0.05
+Kpi8 Lp8 Ls8 -0.995
+Lp9 n20 0 1.0u Rser=0.05
+Ls9 n21 0 1.0u Rser=0.05
+Kpi9 Lp9 Ls9 -0.995
+L31 n22 n21 1.0u Rser=0.05
+L32 n22 n16 1.0u Rser=0.05
+L33 n23 n17 1.0u Rser=0.05
+L34 n23 n18 1.0u Rser=0.05
+L35 n24 n19 1.0u Rser=0.05
+L36 n24 n20 1.0u Rser=0.05
+L37 n25 n22 1.0u Rser=0.05
+L38 n25 n23 1.0u Rser=0.05
+L39 n25 n24 1.0u Rser=0.05
+Cout n25 n_out 1.5p
+Rload n_out 0 50
+.ac dec 400 5Meg 45Meg
+.end

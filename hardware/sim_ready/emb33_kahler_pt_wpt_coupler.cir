@@ -1,0 +1,16 @@
+* UHFT v6.0 Embodiment 33 — Zero-Stray-Flux (Phi_A+Phi_B=0) Kahler-PT Robust WPT Link (85 kHz SAE J2954)
+* Strictly Classical Maxwellian Inductive Coupling (eta < 100% strictly) — CERN-OHL-P-2.0
+.param k_link=0.20
+Vdrive n_drv 0 AC 10.0
+Rdrv n_drv n_tx 1.0
+Ctx n_tx n_tx_mid 100n
+LtxA n_tx_mid n_tx_b 35.0u Rser=0.08
+LtxB n_tx_b 0 35.0u Rser=0.08
+LrxA n_rx n_rx_b 35.0u Rser=0.08
+LrxB n_rx_b 0 35.0u Rser=0.08
+Crx n_rx n_load 100n
+Rload n_load 0 10.0
+K1 LtxA LrxA {k_link}
+K2 LtxB LrxB {k_link}
+.ac dec 300 40k 200k
+.end

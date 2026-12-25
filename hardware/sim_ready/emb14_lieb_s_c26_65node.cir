@@ -1,0 +1,154 @@
+* UHFT v6.0 Embodiment 14 — 65-Node Passive Lieb Subdivision S(C26) Flat-Band Filter
+* Strictly Classical Passive Linear Circuit Theory — CERN-OHL-P-2.0 (Golden Shadow, 0 PII)
+* 26 Vertex Nodes (n0..n25) + 39 Edge-Midpoint Nodes (n26..n64), 78 identical 1.0 uH links
+* Exact mid-band flat band at lambda=2 (f_flat = 22.508 MHz, multiplicity 13)
+Vin n_src 0 AC 1.0
+Rsrc n_src n_in 50
+Cin n_in n0 1.5p
+C0 n0 0 100p
+C1 n1 0 100p
+C2 n2 0 100p
+C3 n3 0 100p
+C4 n4 0 100p
+C5 n5 0 100p
+C6 n6 0 100p
+C7 n7 0 100p
+C8 n8 0 100p
+C9 n9 0 100p
+C10 n10 0 100p
+C11 n11 0 100p
+C12 n12 0 100p
+C13 n13 0 100p
+C14 n14 0 100p
+C15 n15 0 100p
+C16 n16 0 100p
+C17 n17 0 100p
+C18 n18 0 100p
+C19 n19 0 100p
+C20 n20 0 100p
+C21 n21 0 100p
+C22 n22 0 100p
+C23 n23 0 100p
+C24 n24 0 100p
+C25 n25 0 100p
+C26 n26 0 100p
+C27 n27 0 100p
+C28 n28 0 100p
+C29 n29 0 100p
+C30 n30 0 100p
+C31 n31 0 100p
+C32 n32 0 100p
+C33 n33 0 100p
+C34 n34 0 100p
+C35 n35 0 100p
+C36 n36 0 100p
+C37 n37 0 100p
+C38 n38 0 100p
+C39 n39 0 100p
+C40 n40 0 100p
+C41 n41 0 100p
+C42 n42 0 100p
+C43 n43 0 100p
+C44 n44 0 100p
+C45 n45 0 100p
+C46 n46 0 100p
+C47 n47 0 100p
+C48 n48 0 100p
+C49 n49 0 100p
+C50 n50 0 100p
+C51 n51 0 100p
+C52 n52 0 100p
+C53 n53 0 100p
+C54 n54 0 100p
+C55 n55 0 100p
+C56 n56 0 100p
+C57 n57 0 100p
+C58 n58 0 100p
+C59 n59 0 100p
+C60 n60 0 100p
+C61 n61 0 100p
+C62 n62 0 100p
+C63 n63 0 100p
+C64 n64 0 100p
+L1 n0 n26 1.0u Rser=0.05
+L2 n26 n1 1.0u Rser=0.05
+L3 n0 n27 1.0u Rser=0.05
+L4 n27 n2 1.0u Rser=0.05
+L5 n0 n28 1.0u Rser=0.05
+L6 n28 n3 1.0u Rser=0.05
+L7 n1 n29 1.0u Rser=0.05
+L8 n29 n9 1.0u Rser=0.05
+L9 n1 n30 1.0u Rser=0.05
+L10 n30 n4 1.0u Rser=0.05
+L11 n2 n31 1.0u Rser=0.05
+L12 n31 n5 1.0u Rser=0.05
+L13 n2 n32 1.0u Rser=0.05
+L14 n32 n6 1.0u Rser=0.05
+L15 n3 n33 1.0u Rser=0.05
+L16 n33 n7 1.0u Rser=0.05
+L17 n3 n34 1.0u Rser=0.05
+L18 n34 n8 1.0u Rser=0.05
+L19 n4 n35 1.0u Rser=0.05
+L20 n35 n5 1.0u Rser=0.05
+L21 n6 n36 1.0u Rser=0.05
+L22 n36 n7 1.0u Rser=0.05
+L23 n8 n37 1.0u Rser=0.05
+L24 n37 n9 1.0u Rser=0.05
+L25 n4 n38 1.0u Rser=0.05
+L26 n38 n10 1.0u Rser=0.05
+L27 n5 n39 1.0u Rser=0.05
+L28 n39 n11 1.0u Rser=0.05
+L29 n6 n40 1.0u Rser=0.05
+L30 n40 n12 1.0u Rser=0.05
+L31 n7 n41 1.0u Rser=0.05
+L32 n41 n13 1.0u Rser=0.05
+L33 n8 n42 1.0u Rser=0.05
+L34 n42 n14 1.0u Rser=0.05
+L35 n9 n43 1.0u Rser=0.05
+L36 n43 n15 1.0u Rser=0.05
+L37 n11 n44 1.0u Rser=0.05
+L38 n44 n12 1.0u Rser=0.05
+L39 n13 n45 1.0u Rser=0.05
+L40 n45 n14 1.0u Rser=0.05
+L41 n15 n46 1.0u Rser=0.05
+L42 n46 n10 1.0u Rser=0.05
+L43 n10 n47 1.0u Rser=0.05
+L44 n47 n16 1.0u Rser=0.05
+L45 n11 n48 1.0u Rser=0.05
+L46 n48 n17 1.0u Rser=0.05
+L47 n12 n49 1.0u Rser=0.05
+L48 n49 n18 1.0u Rser=0.05
+L49 n13 n50 1.0u Rser=0.05
+L50 n50 n19 1.0u Rser=0.05
+L51 n14 n51 1.0u Rser=0.05
+L52 n51 n20 1.0u Rser=0.05
+L53 n15 n52 1.0u Rser=0.05
+L54 n52 n21 1.0u Rser=0.05
+L55 n16 n53 1.0u Rser=0.05
+L56 n53 n17 1.0u Rser=0.05
+L57 n18 n54 1.0u Rser=0.05
+L58 n54 n19 1.0u Rser=0.05
+L59 n20 n55 1.0u Rser=0.05
+L60 n55 n21 1.0u Rser=0.05
+L61 n22 n56 1.0u Rser=0.05
+L62 n56 n21 1.0u Rser=0.05
+L63 n22 n57 1.0u Rser=0.05
+L64 n57 n16 1.0u Rser=0.05
+L65 n23 n58 1.0u Rser=0.05
+L66 n58 n17 1.0u Rser=0.05
+L67 n23 n59 1.0u Rser=0.05
+L68 n59 n18 1.0u Rser=0.05
+L69 n24 n60 1.0u Rser=0.05
+L70 n60 n19 1.0u Rser=0.05
+L71 n24 n61 1.0u Rser=0.05
+L72 n61 n20 1.0u Rser=0.05
+L73 n25 n62 1.0u Rser=0.05
+L74 n62 n22 1.0u Rser=0.05
+L75 n25 n63 1.0u Rser=0.05
+L76 n63 n23 1.0u Rser=0.05
+L77 n25 n64 1.0u Rser=0.05
+L78 n64 n24 1.0u Rser=0.05
+Cout n25 n_out 1.5p
+Rload n_out 0 50
+.ac dec 400 2Meg 45Meg
+.end

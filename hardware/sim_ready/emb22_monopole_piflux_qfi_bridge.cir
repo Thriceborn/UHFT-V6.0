@@ -1,0 +1,17 @@
+* UHFT v6.0 Embodiment 22 — Passive Dirac-Monopole pi-Flux Differential Metrology Bridge (19.04x QFI)
+* Strictly Classical Passive Linear Circuit Theory — CERN-OHL-P-2.0 (Golden Shadow, 0 PII)
+.param dC=1p
+Vin n_in 0 AC 1.0
+Rsrc n_in n_top 50
+La1 n_top n_a 1.0u Rser=0.05
+Ca n_a 0 {100p + dC}
+La2 n_a n_bot 1.0u Rser=0.05
+Lb_p n_top n_b1 1.0u Rser=0.05
+Lb_s n_b2 n_bot 1.0u Rser=0.05
+Kpi Lb_p Lb_s -0.995
+Cb1 n_b1 0 100p
+Cb2 n_b2 0 100p
+Rdiff n_a n_b2 1k
+Rterm n_bot 0 50
+.ac dec 400 5Meg 45Meg
+.end

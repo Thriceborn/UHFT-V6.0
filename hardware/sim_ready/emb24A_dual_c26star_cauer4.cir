@@ -1,0 +1,12 @@
+* UHFT v6.0 Embodiment 24A — Dual C26* 4-Element Exact Rational Cauer-1 RF Impedance Matcher
+* Strictly Classical Passive Linear Circuit Theory — CERN-OHL-P-2.0 (Golden Shadow, 0 PII)
+* Normalized {3/2, 2/9, 27/8, 4/63} at 50 Ohm / 15.9155 MHz | Szego pivot: 25/504 = 0.049603
+Vin n_src 0 AC 1.0
+Rsrc n_src n1 50
+L1 n1 n2 0.7500u Rser=0.05
+C2 n2 0 44.444p
+L3 n2 n3 1.6875u Rser=0.08
+C4 n3 0 12.698p
+Rload n3 0 50
+.ac dec 400 1Meg 100Meg
+.end

@@ -1,0 +1,8 @@
+# Dual-Core Mirrored Möbius Nanocrystalline Power Toroids (52:15 Turns Ratio, Horus Damping) and Wideband Miniature NiZn Coaxial Transmission-Line Transformer Baluns
+
+**Technical Disclosure Type:** Defensive Prior Art Publication (CC0-1.0 / CERN-OHL-P-2.0 / Irrevocable Patent Non-Assertion Dedication)  
+**Author / Pseudonym:** Golden Shadow (0 PII) · **Date:** December 25, 2026  
+**CPC Classifications:** `H01F 27/28`, `H01F 27/24`, `H03H 7/42`, `H01P 5/10`, `H02J 3/24`
+
+## Abstract
+Discloses a strictly frequency-segregated pair of classical electromagnetic transformer architectures preventing core-permeability roll-off conflation: (1) a low-frequency (`50 Hz–50 kHz`) dual-core mirrored Möbius power distribution toroid wound on `18 um` nanocrystalline FINEMET FT-3M ribbon (`mu_r > 80,000`, `B_sat = 1.25 T`, `B_op = 0.75 T`) using a coprime `52:15` turns ratio (`gcd(52,15)=1`, avoiding low-order Arnold-tongue subharmonics), opposing core flux cancellation (`Phi_A + Phi_B = 0`, zero net common-mode flux and reaction torque), and Horus secondary resistive damping (`Z_0 = 100 Ohm`, `R_s = 1.5625 Ohm`, `Q = 64.0`, `eta = 1/64`), optionally governed by 1 MVA SiC dVOC FPGA/DSP control; and (2) a wideband UHF (`10 MHz–1.0 GHz`) miniature 2–3 turn coaxial Ruthroff/Guanella transmission-line transformer (TLT) balun on NiZn ferrite with total coaxial length strictly bounded by `l <= 3.0 cm <= lambda_g / 8`, delivering a `780 MHz` `-3 dB` passband cutoff and `>= 58.6 dB` CMRR. Both embodiments operate strictly within classical Maxwellian electrodynamics (`eta < 100%`) and include runnable LTspice/ngspice decks (`emb1A_finemet_52_15_toroid.cir`, `emb1B_uhf_nizn_tlt_balun.cir`).

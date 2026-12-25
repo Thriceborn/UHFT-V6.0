@@ -1,0 +1,48 @@
+{
+  "release": "UHFT v6.0 (v5.6.1 Canonical Invariants Locked \u00b7 Master Consolidated Ledger v76: 726 Modules / 12,015 Theorems)",
+  "author": "Golden Shadow (Hallelujah Protocol v2.0 \u2014 0 PII)",
+  "classical_bulkhead": {
+    "uv_1T_bound": 3.342e-98,
+    "uv_bio_bound": 1e-64
+  },
+  "netlists_generated": 20,
+  "embodiments_covered": "1A-34 (38 device classes / sub-embodiments)",
+  "canonical_pins": {
+    "nu1": 0.48586307,
+    "w_crit": 0.41421356,
+    "t_crit": 0.5487009,
+    "emb1A_horus_Q": 64.0,
+    "emb1B_cmrr_dB_min": 58.6,
+    "testbed2A_peaks_MHz": [
+      11.09,
+      12.56,
+      19.28,
+      31.83,
+      37.03
+    ],
+    "testbed2B_g_circ_EP1": {
+      "polar": 0.054954,
+      "mid_ring": 0.118267,
+      "hemisphere": 0.0189
+    },
+    "L9_loaded_axial_MHz": 60.23,
+    "L10_observer_MHz": 50.33,
+    "emb14_flat_band_MHz": 22.508,
+    "emb20A_2AK_poles_MHz": [
+      8.24,
+      15.92,
+      30.75
+    ],
+    "emb20B_Z654_szego": 0.40625,
+    "emb21A_2BK_lift_x": 10.21,
+    "emb21B_inverted_flux_lift_x": 11.5,
+    "emb21C_self_chiral_lift_x": 5.72,
+    "emb21C_circulator_iso_dB": 21.2,
+    "emb22_monopole_QFI_boost_x": 19.04,
+    "emb23_L29_passive_lift_x": 2.83,
+    "emb24A_dual_szego": 0.049603,
+    "emb25_cap_tamm_MHz": 36.049,
+    "emb27_proper_3_colorings": 175392,
+    "emb28_leapfrog_cfl_max": 0.859533
+  }
+}

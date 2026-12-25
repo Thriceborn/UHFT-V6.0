@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.3.0-v6.0-ledger-v76",
+  "release_title": "UHFT v6.0 (v5.6.1 Canonical Invariants Locked \u00b7 Ledger v76)",
+  "author": "Golden Shadow (Hallelujah Protocol v2.0 \u2014 0 PII)",
+  "maxDistPct": 100,
+  "ledger_v76": {
+    "active_modules": 726,
+    "theorems": 12015,
+    "audited_tier_i": "364 / 4,836",
+    "track_and_frontier": "362 / 7,179",
+    "historical_frozen_v72": "658 / 10,711",
+    "quarantined_excluded": "1 / 20",
+    "sorry_ax": 0
+  },
+  "hard_falsification_pins": [
+    {
+      "id": "PIN-01",
+      "sector": "Pole-Plateau Inflation (p = 3.0, N_e = 60)",
+      "prediction": {
+        "n_s_analytic": 0.97333,
+        "n_s_numerical": 0.97338,
+        "r": 0.00174
+      },
+      "kill_shot": "r > 0.01 or n_s < 0.965 at > 5 sigma (CMB-S4 / LiteBIRD / Simons Obs.)",
+      "epistemic_tier": "Tier I Fixed Formula / Tier II Inflation"
+    },
+    {
+      "id": "PIN-02",
+      "sector": "Isotropic Cosmic Birefringence (Thawing ALP)",
+      "prediction": {
+        "beta_deg": 0.3,
+        "m_phi_log10_eV_upper": -28.5
+      },
+      "kill_shot": "Null beta = 0 at < 0.05 deg sensitivity (ACT DR6 / SO / LiteBIRD)",
+      "epistemic_tier": "Tier II Observational Pin"
+    },
+    {
+      "id": "PIN-03",
+      "sector": "Neutral Twin-Top Partner (Mirror Sector)",
+      "prediction": {
+        "m_twin_GeV": 2568.7,
+        "delta_h_VV_pct": -0.461
+      },
+      "kill_shot": "Exclusion of neutral top-partner Higgs-coupling shift at HL-LHC (14 TeV, 3 ab^-1)",
+      "epistemic_tier": "Tier I Arithmetic / Tier II UV Completion"
+    },
+    {
+      "id": "PIN-04",
+      "sector": "Compact-Object Ringdown & Echo Reflectivity",
+      "prediction": {
+        "GW250114_R_s_upper": 0.059,
+        "echo_comb_30Msun_ms": 101.24,
+        "delta_f_Hz": 9.88,
+        "gaia_dr4_targets": [
+          "BH15",
+          "BH3"
+        ]
+      },
+      "kill_shot": "Null echo reflectivity below floor in 3G GW detectors (ET / CE)",
+      "epistemic_tier": "Tier II Phenomenological Pin"
+    },
+    {
+      "id": "PIN-05",
+      "sector": "Proton Decay (Missing-Partner SU(5) Benchmark)",
+      "prediction": {
+        "tau_p_yr": 1.26e+37,
+        "alpha_GUT_inv": 44.0264
+      },
+      "kill_shot": "Discovery of p -> e+ pi0 below 1e35 yr at Hyper-Kamiokande excludes split-50 benchmark",
+      "epistemic_tier": "Tier II GUT Benchmark"
+    },
+    {
+      "id": "PIN-06",
+      "sector": "Classical Hardware VNA & Benchtop Reproducibility (1A-34)",
+      "prediction": {
+        "emb1A_Q": 64.0,
+        "emb1B_cmrr_dB_min": 58.6,
+        "testbed2A_peaks_MHz": [
+          11.09,
+          12.56,
+          19.28,
+          31.83,
+          37.03
+        ],
+        "testbed2B_g_circ_EP1_polar": 0.054954,
+        "L9_loaded_axial_MHz": 60.23,
+        "L10_observer_MHz": 50.33,
+        "emb20A_2AK_poles_MHz": [
+          8.24,
+          15.92,
+          30.75
+        ],
+        "emb22_monopole_QFI_boost_x": 19.04
+      },
+      "kill_shot": "Reproducible benchtop VNA deviation beyond +/-1% component tolerance bounds",
+      "epistemic_tier": "Classical Hardware (UV Bulkhead 3.342e-98 at 1 T)"
+    }
+  ]
+}

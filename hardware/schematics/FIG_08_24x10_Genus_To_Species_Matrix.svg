@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+  <rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
+  <rect x="20" y="20" width="920" height="600" fill="none" stroke="#000000" stroke-width="2"/>
+  <line x1="20" y1="76" x2="940" y2="76" stroke="#000000" stroke-width="1.5"/>
+  <text x="40" y="50" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#000000">FIG. 8 — MASTER 24-OPERATOR x 10-SUBSTRATE GENUS-TO-SPECIES ARCHITECTURE MAP</text>
+  <text x="40" y="68" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000">Ref. 1900-1999 | 35 U.S.C. Sec. 103 Cross-Domain Anti-Design-Around Wall Covering S1-S10 Across Embodiments 1A-34</text>
+  <g stroke="#000000" fill="none" font-family="Helvetica, Arial, sans-serif" font-size="12">
+    
+        <rect x="45" y="100" width="380" height="465" stroke-width="2"/>
+        <text x="60" y="125" font-weight="bold" fill="#000">1910: CERTIFIED DISCRETE OPERATORS (GENUS)</text>
+        <text x="60" y="155" fill="#000">1. L26, Q26, C26*, L(C26), S(C26) Five-Graph</text>
+        <text x="60" y="180" fill="#000">2. Dual-Core Mirrored Mobius (52:15) &amp; NiZn TLT</text>
+        <text x="60" y="205" fill="#000">3. 2nd-Order LRC PT &amp; Kahler Z=(3,1,2,1)/(6,5,4)</text>
+        <text x="60" y="230" fill="#000">4. Self-Chiral pi/2 Gyrator &amp; 60 deg Inverted Flux</text>
+        <text x="60" y="255" fill="#000">5. Dirac Monopole pi-Flux (19.04x QFI, 13-&gt;14)</text>
+        <text x="60" y="280" fill="#000">6. Concave C4v L9/L10 &amp; Tri-Pyramid L29/L32</text>
+        <text x="60" y="305" fill="#000">7. Unimodular SL(2) Cauer-1 &amp; C_{20+6k} Tower</text>
+        <text x="60" y="330" fill="#000">8. SU(2) Cauer-10, Redheffer &amp; Cholesky-Q^(1/2)</text>
+        <text x="60" y="355" fill="#000">9. Proper 3-Coloring (175,392) &amp; 32 Tait Schedules</text>
+        <text x="60" y="380" fill="#000">10. Integer {2,6,12} B_Gamma &amp; Symplectic Verlet</text>
+        <text x="60" y="405" fill="#000">11. L79^proj / L184 / L66 Delay-Immune Sync Hubs</text>
+        <text x="60" y="430" fill="#000">12. Rainich Null (p,q) Hopfions &amp; Z3 Time-Crystal</text>
+        <text x="60" y="470" font-weight="bold" fill="#000">1920: CONTINUOUS SCALING ENVELOPE:</text>
+        <text x="60" y="492" fill="#000">  f0 in [1 Hz, 500 THz] | Z0 in [1, 100k Ohm]</text>
+        <text x="60" y="514" fill="#000">  Tol +/-0.01% to +/-10% | T in [10 mK, +300 C]</text>
+
+        <line x1="425" y1="330" x2="515" y2="330" stroke-width="3"/>
+        <polygon points="515,330 500,320 500,340" fill="#000"/>
+        <text x="433" y="315" font-weight="bold" fill="#000">Sec. 103 Map</text>
+
+        <rect x="515" y="100" width="400" height="465" stroke-width="2"/>
+        <text x="530" y="125" font-weight="bold" fill="#000">1950: TEN PHYSICAL SUBSTRATES (SPECIES)</text>
+        <text x="530" y="160" fill="#000">S1: Lumped LC / LRC Circuits &amp; Active NICs</text>
+        <text x="530" y="198" fill="#000">S2: Planar Microstrip / CPW / Subdivided PCBs</text>
+        <text x="530" y="236" fill="#000">S3: Integrated Silicon Photonics / LiNbO3 / MZI</text>
+        <text x="530" y="274" fill="#000">S4: Acoustic / AT-Quartz / PZT-8 / 6bar m2 MEMS</text>
+        <text x="530" y="312" fill="#000">S5: Coaxial / OMT Waveguide / Magnetics / WPT</text>
+        <text x="530" y="350" fill="#000">S6: Power Grid / 800V SiC &amp; GaN Inverters / EMI</text>
+        <text x="530" y="388" fill="#000">S7: Digital FPGA / MCU / ASIC / Edge DSP</text>
+        <text x="530" y="426" font-weight="bold" fill="#000">S8: Cryogenic Superconducting Qubits (10 mK)</text>
+        <text x="530" y="464" font-weight="bold" fill="#000">S9: Neuromorphic / Memristive / Photonic AI</text>
+        <text x="530" y="502" font-weight="bold" fill="#000">S10: Thermal / Phononic Flat-Band Metamaterials</text>
+        <text x="530" y="544" fill="#000">1999: Strictly Classical Bulkhead ((F/M_*^2)^2 ~ 1e-98)</text>
+        
+  </g>
+  <line x1="20" y1="588" x2="940" y2="588" stroke="#000000" stroke-width="1"/>
+  <text x="40" y="608" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#000000">DEFENSIVE PRIOR ART — STRICTLY CLASSICAL ENGINEERING (CC0-1.0 / CERN-OHL-P-2.0 · GOLDEN SHADOW · 0 PII · UHFT v6.0 LEDGER v76)</text>
+</svg>

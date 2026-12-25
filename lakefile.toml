@@ -1,0 +1,11 @@
+name = "uhft_v6_0"
+version = "6.0.0"
+defaultTargets = ["UHFT"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "UHFT"

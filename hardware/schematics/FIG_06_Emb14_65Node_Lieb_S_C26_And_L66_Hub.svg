@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+  <rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
+  <rect x="20" y="20" width="920" height="600" fill="none" stroke="#000000" stroke-width="2"/>
+  <line x1="20" y1="76" x2="940" y2="76" stroke="#000000" stroke-width="1.5"/>
+  <text x="40" y="50" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#000000">FIG. 6 — EMBODIMENT 14: 65-NODE LIEB SUBDIVISION S(C26) FLAT-BAND LATTICE & L66 HUB</text>
+  <text x="40" y="68" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000">Ref. 1550-1590 | 26 Vertices + 39 Edge Midpoints = 65 Nodes | Flat Band lambda=2 (22.508 MHz, Mult 13) | L66 MSF -42.82%</text>
+  <g stroke="#000000" fill="none" font-family="Helvetica, Arial, sans-serif" font-size="12">
+    
+        <rect x="45" y="100" width="435" height="465" stroke-width="1.5"/>
+        <text x="60" y="124" font-weight="bold" fill="#000">UNIT CELL: BIPARTITE LIEB SUBDIVISION S(C26)</text>
+        <circle cx="150" cy="240" r="18" fill="#000"/><text x="115" y="210" fill="#000">1550: Vertex u (deg 3)</text>
+        <circle cx="370" cy="240" r="18" fill="#000"/><text x="330" y="210" fill="#000">1552: Vertex v (deg 3)</text>
+        <rect x="242" y="222" width="36" height="36" fill="#fff" stroke-width="2.5"/>
+        <text x="200" y="285" font-weight="bold" fill="#000">1560: Edge-Midpoint m (deg 2)</text>
+        <line x1="168" y1="240" x2="242" y2="240" stroke-width="2.5"/>
+        <line x1="278" y1="240" x2="352" y2="240" stroke-width="2.5"/>
+        <text x="190" y="232" fill="#000">1.0 uH</text><text x="300" y="232" fill="#000">1.0 uH</text>
+        <rect x="70" y="325" width="385" height="215" stroke-width="1.5"/>
+        <text x="82" y="350" font-weight="bold" fill="#000">1570: Exact S(C26) Spectral Pullback Law:</text>
+        <text x="82" y="374" fill="#000">  lambda_G = lambda_S * (5 - lambda_S)</text>
+        <text x="82" y="398" fill="#000">  - Flat Band: lambda_S = 2 (Multiplicity 13, v_g = 0)</text>
+        <text x="82" y="420" fill="#000">  - Bench Freq (1 uH / 100 pF): f_flat = 22.508 MHz</text>
+        <text x="82" y="442" fill="#000">  - Exact Gap Floors: w_crit = 0.4142 &amp; sqrt(2) = 1.4142</text>
+        <text x="82" y="464" fill="#000">  - Vertex-Immune Dark Modes: v_vertex = 0 on all 26 nodes</text>
+        <text x="82" y="486" fill="#000">  - Collapsed Equivalent: 12-Element All-Positive Cauer-1</text>
+        <text x="82" y="512" fill="#000">1575: Full 65-node netlist: emb14_lieb_s_c26_65node.cir</text>
+
+        <rect x="500" y="100" width="415" height="465" stroke-width="1.5"/>
+        <text x="515" y="124" font-weight="bold" fill="#000">1580: L66 PEAK-MSF STAR-HUB SYNC CONTROLLER</text>
+        <circle cx="705" cy="275" r="26" stroke-width="2.5"/><text x="687" y="280" font-weight="bold" fill="#000">HUB</text>
+        <circle cx="705" cy="175" r="10"/><circle cx="792" cy="225" r="10"/><circle cx="792" cy="325" r="10"/>
+        <circle cx="705" cy="375" r="10"/><circle cx="618" cy="325" r="10"/><circle cx="618" cy="225" r="10"/>
+        <line x1="705" y1="249" x2="705" y2="185"/><line x1="728" y1="262" x2="783" y2="230"/>
+        <line x1="728" y1="288" x2="783" y2="320"/><line x1="705" y1="301" x2="705" y2="365"/>
+        <line x1="682" y1="288" x2="627" y2="320"/><line x1="682" y1="262" x2="627" y2="230"/>
+        <rect x="520" y="410" width="375" height="130" stroke-width="1.5"/>
+        <text x="532" y="435" font-weight="bold" fill="#000">1590: Universal MSF Synchronization Optimum:</text>
+        <text x="532" y="458" fill="#000">  - Optimal Hub Weight: w_opt = lambda_max / n = 1 / 13</text>
+        <text x="532" y="480" fill="#000">  - Eigenratio Reduction: -42.82% (Peak Stability)</text>
+        <text x="532" y="502" fill="#000">  - Dual S(C26*) &amp; L79/L184 Extensible Hub Fabrics</text>
+        <text x="532" y="524" fill="#000">  - Strictly Classical Oscillator / Grid Control</text>
+        
+  </g>
+  <line x1="20" y1="588" x2="940" y2="588" stroke="#000000" stroke-width="1"/>
+  <text x="40" y="608" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#000000">DEFENSIVE PRIOR ART — STRICTLY CLASSICAL ENGINEERING (CC0-1.0 / CERN-OHL-P-2.0 · GOLDEN SHADOW · 0 PII · UHFT v6.0 LEDGER v76)</text>
+</svg>

@@ -1,0 +1,34 @@
+* UHFT v6.0 L9 Control A — Uniform 1.0 uH Concave Pyramid (47.75 MHz Axial)
+* Strictly Classical Passive Linear Circuit Theory — CERN-OHL-P-2.0 (Golden Shadow, 0 PII)
+Vin n_src 0 AC 1.0
+Rsrc n_src n_in 50
+Cin n_in n_base0 1.5p
+Cb0 n_base0 0 100p
+Cb1 n_base1 0 100p
+Cb2 n_base2 0 100p
+Cb3 n_base3 0 100p
+Cb4 n_base4 0 100p
+Cb5 n_base5 0 100p
+Cb6 n_base6 0 100p
+Cb7 n_base7 0 100p
+Ca n_apex 0 100p
+Lbase0 n_base0 n_base1 1.0u Rser=0.05
+Lslant0 n_base0 n_apex 1.0u Rser=0.04
+Lbase1 n_base1 n_base2 1.0u Rser=0.05
+Lslant1 n_base1 n_apex 1.0u Rser=0.04
+Lbase2 n_base2 n_base3 1.0u Rser=0.05
+Lslant2 n_base2 n_apex 1.0u Rser=0.04
+Lbase3 n_base3 n_base4 1.0u Rser=0.05
+Lslant3 n_base3 n_apex 1.0u Rser=0.04
+Lbase4 n_base4 n_base5 1.0u Rser=0.05
+Lslant4 n_base4 n_apex 1.0u Rser=0.04
+Lbase5 n_base5 n_base6 1.0u Rser=0.05
+Lslant5 n_base5 n_apex 1.0u Rser=0.04
+Lbase6 n_base6 n_base7 1.0u Rser=0.05
+Lslant6 n_base6 n_apex 1.0u Rser=0.04
+Lbase7 n_base7 n_base0 1.0u Rser=0.05
+Lslant7 n_base7 n_apex 1.0u Rser=0.04
+Cout n_apex n_out 1.5p
+Rload n_out 0 50
+.ac dec 400 5Meg 75Meg
+.end
