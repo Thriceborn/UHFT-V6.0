@@ -3440,5 +3440,205 @@ function loop(now) {
 requestAnimationFrame(loop);
 })();
 </script>
+
+<script id="uhft-desktop-pinch-zoom">
+(function () {
+  if (window.__uhftAtlasPinchV2) return;
+  window.__uhftAtlasPinchV2 = true;
+
+  var atlas = document.getElementById("atlasCanvas");
+  if (!atlas) return;
+  atlas.style.touchAction = "none";
+
+  var STEP_WHEEL = true;
+  var hasStateZoom = (typeof state === "object" && state !== null && typeof state.zoom === "number");
+  var wheelTarget = atlas;
+  var wheelWorks = false;
+  var zoomInIncreases = true;
+
+  function makeWheel(dy, cx, cy) {
+    return new WheelEvent("wheel", {
+      deltaY: dy, deltaMode: 0,
+      clientX: cx, clientY: cy,
+      bubbles: true, cancelable: true
+    });
+  }
+
+  if (hasStateZoom) {
+    var z0 = state.zoom;
+    atlas.dispatchEvent(makeWheel(-100, 180, 320));
+    if (Math.abs(state.zoom - z0) > 1e-9) {
+      wheelWorks = true;
+      wheelTarget = atlas;
+      zoomInIncreases = (state.zoom > z0);
+      state.zoom = z0;
+    } else {
+      window.dispatchEvent(makeWheel(-100, 180, 320));
+      if (Math.abs(state.zoom - z0) > 1e-9) {
+        wheelWorks = true;
+        wheelTarget = window;
+        zoomInIncreases = (state.zoom > z0);
+        state.zoom = z0;
+      }
+    }
+  }
+
+  var pinchActive = false;
+  var pinchDist = 0;
+  var logAcc = 0;
+  var guardUntil = 0;
+  var activePtrs = {};
+  var ptrCount = 0;
+
+  function cancelOrbitDrag() {
+    var upMouse = new MouseEvent("mouseup", { bubbles: true, cancelable: true });
+    upMouse.__uhftSynth = true;
+    atlas.dispatchEvent(upMouse);
+    if (window.PointerEvent) {
+      Object.keys(activePtrs).forEach(function (pid) {
+        var upPtr = new PointerEvent("pointerup", {
+          pointerId: Number(pid), pointerType: "touch", isPrimary: true,
+          bubbles: true, cancelable: true
+        });
+        upPtr.__uhftSynth = true;
+        atlas.dispatchEvent(upPtr);
+      });
+    }
+  }
+
+  function applyZoomRatio(ratio, cx, cy) {
+    if (!isFinite(ratio) || ratio <= 0 || Math.abs(ratio - 1) < 0.0005) return;
+    if (STEP_WHEEL) {
+      logAcc += Math.log(ratio);
+      var stepThresh = 0.065;
+      while (Math.abs(logAcc) >= stepThresh) {
+        var dir = logAcc > 0 ? -1 : 1;
+        wheelTarget.dispatchEvent(makeWheel(dir * 120, cx, cy));
+        logAcc += dir * stepThresh;
+      }
+      if (hasStateZoom && !wheelWorks) {
+        var mStep = zoomInIncreases ? ratio : (1 / ratio);
+        state.zoom = Math.max(0.15, Math.min(22.0, state.zoom * mStep));
+      }
+    } else {
+      var dy = -Math.log(ratio) * 900.0;
+      wheelTarget.dispatchEvent(makeWheel(dy, cx, cy));
+      if (hasStateZoom && !wheelWorks) {
+        var mult = zoomInIncreases ? ratio : (1 / ratio);
+        state.zoom = Math.max(0.15, Math.min(22.0, state.zoom * mult));
+      }
+    }
+  }
+
+  window.__uhftZoomStep = function (dy) {
+    var r = atlas.getBoundingClientRect();
+    var cx = r.left + r.width * 0.5;
+    var cy = r.top + r.height * 0.5;
+    wheelTarget.dispatchEvent(makeWheel(dy, cx, cy));
+    if (hasStateZoom && !wheelWorks) {
+      var ratio = dy < 0 ? 1.18 : (1 / 1.18);
+      var mult = zoomInIncreases ? ratio : (1 / ratio);
+      state.zoom = Math.max(0.15, Math.min(22.0, state.zoom * mult));
+    }
+  };
+
+  ["gesturestart", "gesturechange", "gestureend"].forEach(function (ev) {
+    atlas.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false });
+  });
+
+  window.addEventListener("pointerdown", function (e) {
+    if (e.__uhftSynth || e.pointerType !== "touch") return;
+    if (e.target === atlas || ptrCount > 0) {
+      activePtrs[e.pointerId] = true;
+      ptrCount = Object.keys(activePtrs).length;
+      if (ptrCount >= 2) {
+        cancelOrbitDrag();
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    }
+  }, { passive: false, capture: true });
+
+  window.addEventListener("pointermove", function (e) {
+    if (e.__uhftSynth || e.pointerType !== "touch") return;
+    if (pinchActive || ptrCount >= 2 || performance.now() < guardUntil) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  }, { passive: false, capture: true });
+
+  function clearPtr(e) {
+    if (e.__uhftSynth) return;
+    if (activePtrs[e.pointerId]) {
+      delete activePtrs[e.pointerId];
+      ptrCount = Object.keys(activePtrs).length;
+    }
+    if (pinchActive || performance.now() < guardUntil) {
+      e.stopImmediatePropagation();
+    }
+  }
+  window.addEventListener("pointerup", clearPtr, { capture: true });
+  window.addEventListener("pointercancel", clearPtr, { capture: true });
+
+  window.addEventListener("touchstart", function (e) {
+    var onAtlas = (e.target === atlas) || pinchActive || ptrCount > 0;
+    if (onAtlas && e.touches.length >= 2) {
+      pinchActive = true;
+      pinchDist = Math.hypot(
+        e.touches[1].clientX - e.touches[0].clientX,
+        e.touches[1].clientY - e.touches[0].clientY
+      );
+      logAcc = 0;
+      cancelOrbitDrag();
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  }, { passive: false, capture: true });
+
+  window.addEventListener("touchmove", function (e) {
+    if (pinchActive && e.touches.length >= 2) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var d = Math.hypot(
+        e.touches[1].clientX - e.touches[0].clientX,
+        e.touches[1].clientY - e.touches[0].clientY
+      );
+      if (pinchDist > 6 && d > 6) {
+        var mx = (e.touches[0].clientX + e.touches[1].clientX) * 0.5;
+        var my = (e.touches[0].clientY + e.touches[1].clientY) * 0.5;
+        applyZoomRatio(d / pinchDist, mx, my);
+      }
+      pinchDist = d;
+    } else if (pinchActive || performance.now() < guardUntil) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  }, { passive: false, capture: true });
+
+  function endPinch(e) {
+    if (e.touches.length === 0) {
+      activePtrs = {};
+      ptrCount = 0;
+    }
+    if (pinchActive && e.touches.length < 2) {
+      pinchActive = false;
+      pinchDist = 0;
+      logAcc = 0;
+      guardUntil = performance.now() + 160;
+      cancelOrbitDrag();
+      e.stopImmediatePropagation();
+    }
+  }
+  window.addEventListener("touchend", endPinch, { passive: false, capture: true });
+  window.addEventListener("touchcancel", endPinch, { passive: false, capture: true });
+
+  window.addEventListener("click", function (e) {
+    if (performance.now() < guardUntil && e.target === atlas) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  }, { capture: true });
+})();
+</script>
 </body>
 </html>
