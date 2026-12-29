@@ -1,115 +1,956 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>UHFT v6.0 — Spectral Atlas Launcher (Desktop &amp; Mobile · Air-Gapped)</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>UHFT v6.0 &middot; Spectral Atlas Launcher (Ledger v76 &middot; Air-Gapped)</title>
 <style>
-  :root {
-    --bg: #030712;
-    --panel: #0b1222;
-    --border: #1e293b;
-    --gold: #f59e0b;
-    --cyan: #38bdf8;
-    --green: #34d399;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(circle at 50% 25%, #0f1b38 0%, var(--bg) 72%);
-    color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-    padding: 20px;
-  }
-  .wrap {
-    max-width: 780px; width: 100%; background: rgba(11,18,34,0.92);
-    border: 1px solid var(--border); border-radius: 14px; padding: 28px 26px;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
-  }
-  .kicker { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
-  h1 { margin: 0 0 8px 0; font-size: 24px; line-height: 1.25; }
-  .sub { color: var(--muted); font-size: 13.5px; line-height: 1.5; margin: 0 0 20px 0; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
-  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
-  .card {
-    display: flex; flex-direction: column; justify-content: space-between;
-    background: #0f172a; border: 1px solid #26354d; border-radius: 10px; padding: 18px;
-    text-decoration: none; color: inherit; transition: border-color 0.15s, transform 0.15s;
-  }
-  .card:hover { border-color: var(--cyan); transform: translateY(-2px); }
-  .card.recommended { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(245,158,11,0.35); }
-  .badge {
-    display: inline-block; font-family: ui-monospace, Menlo, Consolas, monospace;
-    font-size: 10.5px; padding: 3px 8px; border-radius: 999px; margin-bottom: 10px;
-    background: rgba(56,189,248,0.14); color: var(--cyan); border: 1px solid rgba(56,189,248,0.4);
-  }
-  .card.recommended .badge { background: rgba(245,158,11,0.16); color: var(--gold); border-color: rgba(245,158,11,0.45); }
-  .card h2 { margin: 0 0 6px 0; font-size: 17px; color: #ffffff; }
-  .card p { margin: 0 0 14px 0; font-size: 12.5px; line-height: 1.48; color: var(--muted); }
-  .cta {
-    display: inline-block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px;
-    font-weight: 700; color: #030712; background: var(--cyan); padding: 8px 12px;
-    border-radius: 6px; text-align: center;
-  }
-  .card.recommended .cta { background: var(--gold); }
-  .meta {
-    border-top: 1px solid var(--border); padding-top: 14px; font-family: ui-monospace, Menlo, Consolas, monospace;
-    font-size: 11px; color: var(--muted); line-height: 1.6;
-  }
-  .meta strong { color: var(--green); }
-  .bulkhead {
-    margin-top: 12px; padding: 10px 12px; border-radius: 8px;
-    background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.28);
-    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; color: #fde68a; line-height: 1.45;
-  }
+:root {
+  --bg-void: #02040a;
+  --bg-deep: #060c1c;
+  --glass: rgba(7, 13, 28, 0.76);
+  --glass-hi: rgba(10, 18, 38, 0.88);
+  --gold-hi: #fff3c4;
+  --gold: #eed79a;
+  --gold-mid: #c9a44c;
+  --gold-rim: rgba(238, 215, 154, 0.36);
+  --cyan: #38bdf8;
+  --cyan-hi: #bae6fd;
+  --violet: #c084fc;
+  --emerald: #34d399;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --dim: #64748b;
+  --font-serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  min-height: 100%;
+  background: radial-gradient(ellipse at 50% 18%, #0b1630 0%, #040814 54%, #020308 100%);
+  color: var(--text);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+#crystalBg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  z-index: 0;
+  cursor: grab;
+}
+#crystalBg:active { cursor: grabbing; }
+
+.prism-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 24%, rgba(238, 215, 154, 0.07) 0%, transparent 48%),
+    radial-gradient(circle at 18% 72%, rgba(56, 189, 248, 0.06) 0%, transparent 46%),
+    radial-gradient(circle at 82% 72%, rgba(192, 132, 252, 0.06) 0%, transparent 46%),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(1, 3, 9, 0.78) 100%);
+}
+
+.shell {
+  position: relative;
+  z-index: 2;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: max(22px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  pointer-events: none;
+}
+.shell a, .shell button, .card, .crystal-stage-pill { pointer-events: auto; }
+
+/* Header & Sculpted Champagne-Gold Title */
+.hero {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding-top: 4px;
+}
+.top-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: rgba(8, 14, 30, 0.82);
+  border: 1px solid var(--gold-rim);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  box-shadow: 0 0 22px rgba(238, 215, 154, 0.12);
+}
+.kicker-gem {
+  width: 7px;
+  height: 7px;
+  background: var(--gold-hi);
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px var(--gold);
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 820px;
+}
+.hairline {
+  flex: 1;
+  height: 1px;
+  max-width: 150px;
+  background: linear-gradient(90deg, transparent 0%, rgba(201, 164, 76, 0.78) 88%, var(--gold-hi) 100%);
+  position: relative;
+}
+.hairline.right {
+  background: linear-gradient(270deg, transparent 0%, rgba(201, 164, 76, 0.78) 88%, var(--gold-hi) 100%);
+}
+.hairline::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px rgba(238, 215, 154, 0.7);
+}
+.hairline.right::after {
+  right: auto;
+  left: -3px;
+}
+
+h1.atlas-title {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 5.2vw, 48px);
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  line-height: 1.08;
+  background: linear-gradient(180deg, #fff8dc 0%, #eed79a 45%, #b98f36 78%, #f5e2a8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(238, 215, 154, 0.22));
+}
+
+.hero-sub {
+  max-width: 690px;
+  font-size: clamp(12.5px, 1.6vw, 14px);
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+.hero-sub strong { color: var(--gold); font-weight: 600; }
+
+.field-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 2px;
+}
+.f-chip {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3.5px 9.5px;
+  border-radius: 6px;
+  background: rgba(8, 15, 32, 0.76);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  color: var(--muted);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.f-chip b.g { color: var(--gold); }
+.f-chip b.c { color: var(--cyan); }
+.f-chip b.v { color: var(--violet); }
+.f-chip b.e { color: var(--emerald); }
+
+/* Center Crystal Viewport Spacer so the 3D C26(D3h) Fullerene breathes cleanly */
+.crystal-window {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 122px;
+}
+.crystal-stage-pill {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 9.8px;
+  letter-spacing: 0.06em;
+  color: rgba(238, 215, 154, 0.82);
+  background: rgba(5, 10, 22, 0.62);
+  border: 1px solid rgba(238, 215, 154, 0.24);
+  padding: 3.5px 11px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  user-select: none;
+}
+
+/* Faceted Crystalline Edition Cards */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 760px) {
+  .cards-grid { grid-template-columns: 1fr; gap: 14px; }
+  .hairline { display: none; }
+  .crystal-window { min-height: 96px; }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 20px 18px;
+  text-decoration: none;
+  color: var(--text);
+  background:
+    linear-gradient(145deg, rgba(16, 27, 54, 0.82) 0%, rgba(6, 11, 24, 0.90) 65%, rgba(10, 18, 38, 0.86) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  border-radius: 16px;
+  /* Subtle crystalline corner bevel */
+  clip-path: polygon(
+    14px 0%, calc(100% - 14px) 0%, 100% 14px,
+    100% calc(100% - 14px), calc(100% - 14px) 100%,
+    14px 100%, 0% calc(100% - 14px), 0% 14px
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 16px 42px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 243, 196, 0.16);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    rgba(238, 215, 154, 0.11) 0%,
+    transparent 34%,
+    transparent 66%,
+    rgba(56, 189, 248, 0.10) 100%
+  );
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+.card:hover, .card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.8),
+    0 0 26px rgba(238, 215, 154, 0.18),
+    inset 0 1px 0 rgba(255, 243, 196, 0.35);
+  outline: none;
+}
+.card.recommended {
+  border-color: rgba(238, 215, 154, 0.62);
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.75),
+    0 0 28px rgba(238, 215, 154, 0.15),
+    inset 0 0 0 1px rgba(238, 215, 154, 0.22);
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.edition-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 3.5px 9px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.tag-gold {
+  background: rgba(238, 215, 154, 0.14);
+  color: var(--gold);
+  border: 1px solid rgba(238, 215, 154, 0.44);
+}
+.tag-cyan {
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--cyan);
+  border: 1px solid rgba(56, 189, 248, 0.44);
+}
+.rec-badge {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8.5px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--emerald);
+  border: 1px solid rgba(52, 211, 153, 0.48);
+}
+.card.recommended .rec-badge { display: inline-block; }
+
+.card-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 8px;
+}
+.facet-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(238, 215, 154, 0.35);
+  color: var(--gold);
+  box-shadow: inset 0 0 12px rgba(238, 215, 154, 0.12);
+}
+.card-mobile .facet-icon {
+  border-color: rgba(56, 189, 248, 0.42);
+  color: var(--cyan);
+  box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.14);
+}
+.card h2 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #fff8e6;
+}
+.card-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.card-desc {
+  font-size: 12.6px;
+  line-height: 1.54;
+  color: #cbd5e1;
+}
+
+.spec-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5.5px;
+}
+.sp {
+  font-family: var(--font-mono);
+  font-size: 9.6px;
+  padding: 3px 7.5px;
+  border-radius: 5px;
+  background: rgba(4, 9, 22, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.20);
+  color: #dbeafe;
+}
+.sp-em {
+  color: var(--emerald);
+  border-color: rgba(52, 211, 153, 0.34);
+}
+.sp-gd {
+  color: var(--gold);
+  border-color: rgba(238, 215, 154, 0.34);
+}
+
+.launch-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9.5px 13px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background 0.16s ease, box-shadow 0.16s ease;
+}
+.cta-gold {
+  background: linear-gradient(135deg, rgba(238, 215, 154, 0.22) 0%, rgba(185, 143, 54, 0.26) 100%);
+  color: var(--gold-hi);
+  border: 1px solid rgba(238, 215, 154, 0.52);
+}
+.card:hover .cta-gold {
+  background: linear-gradient(135deg, rgba(238, 215, 154, 0.34) 0%, rgba(185, 143, 54, 0.38) 100%);
+  box-shadow: 0 0 18px rgba(238, 215, 154, 0.22);
+}
+.cta-cyan {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.20) 0%, rgba(16, 185, 129, 0.20) 100%);
+  color: var(--cyan-hi);
+  border: 1px solid rgba(56, 189, 248, 0.52);
+}
+.card:hover .cta-cyan {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.32) 0%, rgba(16, 185, 129, 0.30) 100%);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
+}
+
+/* Ledger v76 Invariant & Epistemic Bulkhead Crystal Footer */
+.ledger-deck {
+  background: rgba(6, 11, 25, 0.80);
+  border: 1px solid rgba(238, 215, 154, 0.24);
+  border-radius: 13px;
+  padding: 12px 15px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ledger-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+.ledger-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.l-badge {
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 9.5px;
+}
+.lb-gold {
+  background: rgba(238, 215, 154, 0.14);
+  color: var(--gold);
+  border: 1px solid rgba(238, 215, 154, 0.38);
+}
+.lb-cyan {
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--cyan);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+}
+.lb-em {
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--emerald);
+  border: 1px solid rgba(52, 211, 153, 0.38);
+}
+.bulkhead-note {
+  font-size: 10.6px;
+  line-height: 1.48;
+  color: var(--muted);
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  padding-top: 7px;
+}
+.bulkhead-note strong { color: var(--gold); font-weight: 600; }
+.bulkhead-note .mono { font-family: var(--font-mono); color: var(--cyan); font-size: 9.8px; }
 </style>
 </head>
 <body>
-<main class="wrap">
-  <div class="kicker">UHFT v6.0 · Master Consolidated Ledger v76 · 726 Modules / 12,015 Theorems</div>
-  <h1>Spectral Atlas — Public Crystal Edition</h1>
-  <p class="sub">
-    100% air-gapped offline WebGL2 gravitational-topology, Conformal Holoreversal (<code>r' = R_0^2 / r</code>),
-    and observational falsification atlas. Zero external scripts, zero trackers, zero PII.
-  </p>
+<canvas id="crystalBg" aria-hidden="true"></canvas>
+<div class="prism-vignette" aria-hidden="true"></div>
 
-  <section class="grid">
-    <a class="card" id="card-desktop" href="./UHFT_v6.0_Holographic_Atlas_v76_PUBLIC_CRYSTAL_AIRGAPPED.html">
+<main class="shell">
+  <header class="hero">
+    <div class="top-kicker">
+      <span class="kicker-gem"></span>
+      <span>UHFT v6.0 &middot; Master Consolidated Ledger v76 &middot; Air-Gapped</span>
+      <span class="kicker-gem"></span>
+    </div>
+
+    <div class="title-row">
+      <span class="hairline left" aria-hidden="true"></span>
+      <h1 class="atlas-title">Spectral Atlas</h1>
+      <span class="hairline right" aria-hidden="true"></span>
+    </div>
+
+    <p class="hero-sub">
+      Zero-dependency 3D spectral-geometry &amp; astrophysical field observatory anchored on the
+      26-vertex <strong>C<sub>26</sub>(D<sub>3h</sub>)</strong> fullerene Laplacian, logarithmic fractal scale descent,
+      and Gaia DR4 / 2026 cosmological falsification pins.
+    </p>
+
+    <div class="field-ribbon">
+      <span class="f-chip"><b class="g">Q(&nu;1)</b> &nu;1 = 0.48586307 &middot; &epsilon; = 0.01342457</span>
+      <span class="f-chip"><b class="c">Q(&radic;2)</b> w_crit = &radic;2 &minus; 1 &middot; Ramanujan [3&plusmn;2&radic;2]</span>
+      <span class="f-chip"><b class="g">Q(&radic;5)</b> &phi;-Fractal Descent &middot; L_* = 8.621340</span>
+      <span class="f-chip"><b class="v">Q(&radic;&minus;3)</b> Z3 Chiral &sigma;_h Parity &middot; r' = R0&sup2;/r</span>
+    </div>
+  </header>
+
+  <div class="crystal-window">
+    <div class="crystal-stage-pill">C26(D3h) 26-Vertex / 39-Edge Spectral Crystal &amp; 19-Circle Metatron Lattice &middot; Drag Sky to Orbit</div>
+  </div>
+
+  <section class="cards-grid" aria-label="Select Spectral Atlas Edition">
+    <a class="card card-desktop" id="cardDesktop" href="./UHFT_v6.0_Holographic_Atlas_v76_PUBLIC_CRYSTAL_AIRGAPPED.html?v=4">
       <div>
-        <span class="badge" id="badge-desktop">DESKTOP · FULL WORKSPACE</span>
-        <h2>Desktop Public Crystal Atlas</h2>
-        <p>Full dual-panel layout with rotating-frame 3x3 tidal Hessian saddle solver, Conformal Holoreversal lens, clickable 3D falsification pins, and 220k-star WebGL2 engine.</p>
+        <div class="card-top">
+          <span class="edition-tag tag-gold">Public Crystal &middot; Desktop</span>
+          <span class="rec-badge" id="recDesktop">Detected Device</span>
+        </div>
+        <div class="card-title-wrap">
+          <div class="facet-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7"></polygon>
+              <line x1="12" y1="2" x2="12" y2="22"></line>
+              <line x1="3" y1="7" x2="21" y2="17"></line>
+              <line x1="21" y1="7" x2="3" y2="17"></line>
+            </svg>
+          </div>
+          <div>
+            <h2>Launch Desktop Atlas</h2>
+            <div class="card-sub">Workstation, Laptop &amp; Wide-Viewport WebGL2 HUD</div>
+          </div>
+        </div>
       </div>
-      <span class="cta">Launch Desktop Atlas &rarr;</span>
+
+      <p class="card-desc">
+        Full dual-panel workstation layout with 220k procedural WebGL2 stars, live 3D tidal Hessian eigenvalues,
+        Gaia DR4 26 dormant black holes, Conformal Holoreversal lens, and Cinema Full-Screen mode.
+      </p>
+
+      <div class="spec-pills">
+        <span class="sp sp-gd">50 AU &rarr; 46.5 Gly (5 Scales)</span>
+        <span class="sp">Dual Inspector Panels</span>
+        <span class="sp">3D C26 Micro-Cage</span>
+        <span class="sp sp-em">Cinema Full [F]</span>
+      </div>
+
+      <div class="launch-cta cta-gold">
+        <span>Enter Public Crystal Edition</span>
+        <span>&rarr;</span>
+      </div>
     </a>
 
-    <a class="card" id="card-mobile" href="./UHFT_v6.0_Holographic_Atlas_v76_MOBILE_AIRGAPPED.html">
+    <a class="card card-mobile" id="cardMobile" href="./UHFT_v6.0_Holographic_Atlas_v76_MOBILE_AIRGAPPED.html?v=4">
       <div>
-        <span class="badge" id="badge-mobile">MOBILE · TOUCH OPTIMIZED</span>
-        <h2>Mobile Public Crystal Atlas</h2>
-        <p>Portrait-responsive touch interface with collapsible drawers, 1-finger orbit / 2-finger pinch zoom, touch-enabled 3D C26 cage, and mobile GPU star budget.</p>
+        <div class="card-top">
+          <span class="edition-tag tag-cyan">Mobile Crystal &middot; Touch v4</span>
+          <span class="rec-badge" id="recMobile">Recommended for Touch</span>
+        </div>
+        <div class="card-title-wrap">
+          <div class="facet-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect>
+              <circle cx="12" cy="11" r="3.2"></circle>
+              <line x1="10" y1="18.2" x2="14" y2="18.2"></line>
+            </svg>
+          </div>
+          <div>
+            <h2>Launch Mobile Atlas</h2>
+            <div class="card-sub">iOS, Android &amp; Tablet Safe-Area Touch Edition</div>
+          </div>
+        </div>
       </div>
-      <span class="cta">Launch Mobile Atlas &rarr;</span>
+
+      <p class="card-desc">
+        Streamlined touch HUD with capture-phase 2-finger pinch-to-zoom, floating +/&minus; thumb zoom pill,
+        edge-to-edge Full-Screen toggle, slide-over Layers &amp; Physics drawers, and 6-button crystal dock.
+      </p>
+
+      <div class="spec-pills">
+        <span class="sp sp-em">2-Finger Pinch Zoom</span>
+        <span class="sp sp-em">Full-Screen HUD Toggle</span>
+        <span class="sp">+ / &minus; Thumb Pill</span>
+        <span class="sp sp-gd">6-Button Crystal Dock</span>
+      </div>
+
+      <div class="launch-cta cta-cyan">
+        <span>Enter Mobile Crystal Edition</span>
+        <span>&rarr;</span>
+      </div>
     </a>
   </section>
 
-  <div class="meta">
-    <div><strong>VERIFIED ANCHOR:</strong> Lean v4.37.0-rc2 · 726 Active Modules / 12,015 Theorems (Audited Tier I 364/4,836 + Track/Frontier 362/7,179; 0 sorryAx)</div>
-    <div><strong>STANDALONE PINS JSON:</strong> <a href="./uhft_v561_falsification_pins.json" style="color:#38bdf8;">uhft_v561_falsification_pins.json</a> · <strong>ATTRIBUTED TO:</strong> Golden Shadow (Hallelujah Protocol v2.0 · CC0-1.0 / MIT / CERN-OHL-P-2.0)</div>
-  </div>
-
-  <div class="bulkhead">
-    <strong>CLASSICAL &amp; EPISTEMIC BULKHEAD:</strong> Macroscopic laboratory hardware is decoupled from UV gravity by (F / M_*^2)^2 = 3.342e-98 at 1 T (&lt; 1e-64 bio). M_* = 3.269e16 GeV is explicitly tagged as a Foundational Postulate (Remark 4.1).
-  </div>
+  <footer class="ledger-deck">
+    <div class="ledger-row">
+      <div class="ledger-badges">
+        <span class="l-badge lb-gold">LEDGER v76: 726 MODULES / 12,015 THEOREMS</span>
+        <span class="l-badge lb-cyan">AUDITED TIER I: 364 / 4,836 (0 sorryAx)</span>
+        <span class="l-badge lb-em">AIR-GAPPED &middot; 0 EXTERNAL URLS &middot; 0 PII</span>
+      </div>
+      <span>Lean v4.37.0-rc2 &middot; Golden Shadow (CC0-1.0 / MIT)</span>
+    </div>
+    <div class="bulkhead-note">
+      <strong>Epistemic Bulkhead:</strong> At all macroscopic &amp; astrophysical scales
+      (<span class="mono">r &gg; &ell;_* = 6.0365e-31 cm</span>; <span class="mono">M_* = 3.269e16 GeV</span> Postulate, Remark 4.1),
+      <span class="mono">erf(M_* r/2) = 1</span> and metric&ndash;gauge suppression satisfies
+      <span class="mono">(F/M_*&sup2;)&sup2; = 3.342e-98</span> at <span class="mono">1 T</span> (<span class="mono">&lt; 10^-64</span> bio).
+      Cosmic orbits, Gaia DR4 binaries &amp; classical hardware follow standard GR / Maxwell dynamics; conformal inversion is a geometric projection lens.
+    </div>
+  </footer>
 </main>
+
 <script>
 (function () {
-  var isMobile = window.innerWidth <= 820 || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
-  var target = document.getElementById(isMobile ? "card-mobile" : "card-desktop");
-  var badge = document.getElementById(isMobile ? "badge-mobile" : "badge-desktop");
-  if (target) target.classList.add("recommended");
-  if (badge) badge.textContent = badge.textContent + " · RECOMMENDED FOR THIS DEVICE";
+  /* 1. Device Auto-Detection & Local file: Protocol Link Guard */
+  var isTouchMobile = (window.innerWidth <= 860) ||
+    ((navigator.maxTouchPoints || 0) > 1 && window.innerWidth <= 1180);
+  var cardD = document.getElementById("cardDesktop");
+  var cardM = document.getElementById("cardMobile");
+  if (isTouchMobile && cardM) {
+    cardM.classList.add("recommended");
+  } else if (cardD) {
+    cardD.classList.add("recommended");
+  }
+
+  /* Preserve ?v=4 cache-buster on web hosts while keeping local file: clicks clean */
+  if (window.location.protocol === "file:") {
+    [cardD, cardM].forEach(function (el) {
+      if (!el) return;
+      var raw = el.getAttribute("href") || "";
+      var qIdx = raw.indexOf("?");
+      if (qIdx > 0) el.setAttribute("href", raw.slice(0, qIdx));
+    });
+  }
+
+  /* 2. Spectral Fractal Crystalline Canvas: 19-Circle Metatron Lattice + Exact 26-Node / 39-Edge C26(D3h) Cage */
+  var cv = document.getElementById("crystalBg");
+  if (!cv) return;
+  var ctx = cv.getContext("2d");
+  var W = 1, H = 1, dpr = 1;
+  var stars = [];
+
+  function initStars() {
+    stars = [];
+    var count = Math.min(210, Math.max(95, Math.floor((W * H) / 7200)));
+    var s = 26076;
+    function rnd() {
+      s = (s * 1664525 + 1013904223) % 4294967296;
+      return s / 4294967296;
+    }
+    var cols = ["#fff3c4", "#eed79a", "#bae6fd", "#38bdf8", "#e9d5ff"];
+    for (var i = 0; i < count; i++) {
+      stars.push({
+        x: rnd(),
+        y: rnd(),
+        r: 0.45 + rnd() * 1.35,
+        a: 0.20 + rnd() * 0.65,
+        ph: rnd() * Math.PI * 2,
+        col: cols[Math.floor(rnd() * cols.length)]
+      });
+    }
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, window.innerWidth);
+    H = Math.max(1, window.innerHeight);
+    cv.width = Math.floor(W * dpr);
+    cv.height = Math.floor(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    initStars();
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  /* Build Exact 26-Vertex, 39-Edge C26(D3h) Fullerene Coordinates & Parity (+1 Gold, 0 Cyan, -1 Violet) */
+  var verts = [];
+  var deg = Math.PI / 180;
+  /* 0: North polar apex (+1) */
+  verts.push({ x: 0, y: 1.28, z: 0, p: 1 });
+  /* 1..3: Upper N1 trio (+1) */
+  var k, a1, a2, aEq;
+  for (k = 0; k < 3; k++) {
+    a1 = k * 120 * deg;
+    verts.push({ x: 0.68 * Math.cos(a1), y: 1.00, z: 0.68 * Math.sin(a1), p: 1 });
+  }
+  /* 4..9: Upper N2 6-ring (+1) */
+  var n2Deg = [36, 84, 156, 204, 276, 324];
+  for (k = 0; k < 6; k++) {
+    a2 = n2Deg[k] * deg;
+    verts.push({ x: 1.09 * Math.cos(a2), y: 0.52, z: 1.09 * Math.sin(a2), p: 1 });
+  }
+  /* 10..15: Neutral sigma_h equatorial 6-ring (0) */
+  var eqDeg = [22, 98, 142, 218, 262, 338];
+  for (k = 0; k < 6; k++) {
+    aEq = eqDeg[k] * deg;
+    verts.push({ x: 1.22 * Math.cos(aEq), y: 0.0, z: 1.22 * Math.sin(aEq), p: 0 });
+  }
+  /* 16..21: Lower S2 6-ring (-1) */
+  for (k = 0; k < 6; k++) {
+    a2 = n2Deg[k] * deg;
+    verts.push({ x: 1.09 * Math.cos(a2), y: -0.52, z: 1.09 * Math.sin(a2), p: -1 });
+  }
+  /* 22..24: Lower S1 trio (-1) */
+  for (k = 0; k < 3; k++) {
+    a1 = k * 120 * deg;
+    verts.push({ x: 0.68 * Math.cos(a1), y: -1.00, z: 0.68 * Math.sin(a1), p: -1 });
+  }
+  /* 25: South polar apex (-1) */
+  verts.push({ x: 0, y: -1.28, z: 0, p: -1 });
+
+  /* Exact 39 Cubic Edges (12 Pentagons + 3 Equatorial Hexagons) */
+  var edges = [
+    [0,1],[0,2],[0,3],
+    [1,9],[1,4],[2,5],[2,6],[3,7],[3,8],
+    [4,5],[6,7],[8,9],
+    [4,10],[5,11],[6,12],[7,13],[8,14],[9,15],
+    [15,10],[11,12],[13,14],
+    [10,16],[11,17],[12,18],[13,19],[14,20],[15,21],
+    [16,17],[18,19],[20,21],
+    [22,21],[22,16],[23,17],[23,18],[24,19],[24,20],
+    [25,22],[25,23],[25,24]
+  ];
+
+  /* 3 Equatorial Hexagon Facets + 6 Polar Pentagon Facets for Translucent Crystalline Shading */
+  var faces = [
+    [4, 5, 11, 17, 16, 10],
+    [6, 7, 13, 19, 18, 12],
+    [8, 9, 15, 21, 20, 14],
+    [0, 1, 4, 5, 2],
+    [0, 2, 6, 7, 3],
+    [0, 3, 8, 9, 1],
+    [25, 22, 16, 17, 23],
+    [25, 23, 18, 19, 24],
+    [25, 24, 20, 21, 22]
+  ];
+
+  var yaw = 0.42, pitch = 0.28;
+  var velYaw = 0.0032, velPitch = 0.0;
+  var dragging = false, lx = 0, ly = 0;
+
+  cv.addEventListener("pointerdown", function (e) {
+    dragging = true;
+    lx = e.clientX;
+    ly = e.clientY;
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    var dx = e.clientX - lx;
+    var dy = e.clientY - ly;
+    lx = e.clientX;
+    ly = e.clientY;
+    yaw += dx * 0.0065;
+    pitch = Math.max(-1.25, Math.min(1.25, pitch + dy * 0.0065));
+    velYaw = dx * 0.0008;
+    velPitch = dy * 0.0004;
+  });
+  window.addEventListener("pointerup", function () { dragging = false; });
+  window.addEventListener("pointercancel", function () { dragging = false; });
+
+  var PHI_INV = 0.6180339887;
+  var W_CRIT = 0.4142135624;
+
+  function drawFractalMetatron(cx, cy, baseR, t) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(t * 0.035);
+
+    /* Outer Golden & Silver Spectral Rings */
+    var rings = [baseR * 1.62, baseR * 1.0, baseR * PHI_INV, baseR * W_CRIT];
+    for (var ri = 0; ri < rings.length; ri++) {
+      ctx.beginPath();
+      ctx.arc(0, 0, rings[ri], 0, Math.PI * 2);
+      ctx.strokeStyle = ri % 2 === 0 ? "rgba(238, 215, 154, 0.10)" : "rgba(56, 189, 248, 0.09)";
+      ctx.lineWidth = ri === 1 ? 1.1 : 0.8;
+      ctx.stroke();
+    }
+
+    /* 19-Circle Flower-of-Life Lattice (1 Center + 6 Inner Hex + 12 Outer Metatron) */
+    var r0 = baseR * 0.34;
+    var centers = [[0, 0]];
+    var i, ang, ang2;
+    for (i = 0; i < 6; i++) {
+      ang = (i * Math.PI) / 3;
+      centers.push([r0 * Math.cos(ang), r0 * Math.sin(ang)]);
+    }
+    for (i = 0; i < 6; i++) {
+      ang = (i * Math.PI) / 3;
+      ang2 = ang + Math.PI / 6;
+      centers.push([2 * r0 * Math.cos(ang), 2 * r0 * Math.sin(ang)]);
+      centers.push([Math.sqrt(3) * r0 * Math.cos(ang2), Math.sqrt(3) * r0 * Math.sin(ang2)]);
+    }
+
+    ctx.lineWidth = 0.75;
+    for (i = 0; i < centers.length; i++) {
+      ctx.beginPath();
+      ctx.arc(centers[i][0], centers[i][1], r0, 0, Math.PI * 2);
+      ctx.strokeStyle = i < 7 ? "rgba(238, 215, 154, 0.095)" : "rgba(56, 189, 248, 0.065)";
+      ctx.stroke();
+    }
+
+    /* D3h 6-Fold Crystalline Cleavage Rays & Recursive Fractal Hexagons */
+    for (i = 0; i < 6; i++) {
+      ang = (i * Math.PI) / 3;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(baseR * 1.62 * Math.cos(ang), baseR * 1.62 * Math.sin(ang));
+      ctx.strokeStyle = "rgba(238, 215, 154, 0.075)";
+      ctx.stroke();
+    }
+
+    var scales = [1.0, PHI_INV, PHI_INV * PHI_INV, W_CRIT * PHI_INV];
+    for (var si = 0; si < scales.length; si++) {
+      var hr = baseR * 1.02 * scales[si];
+      ctx.beginPath();
+      for (i = 0; i <= 6; i++) {
+        ang = (i * Math.PI) / 3 + (si % 2) * (Math.PI / 6);
+        var hx = hr * Math.cos(ang), hy = hr * Math.sin(ang);
+        if (i === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+      }
+      ctx.strokeStyle = si % 2 === 0 ? "rgba(238, 215, 154, 0.13)" : "rgba(192, 132, 252, 0.10)";
+      ctx.lineWidth = 0.9;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function render(now) {
+    var t = now * 0.001;
+    ctx.clearRect(0, 0, W, H);
+
+    /* Starfield */
+    for (var si = 0; si < stars.length; si++) {
+      var st = stars[si];
+      var tw = st.a * (0.68 + 0.32 * Math.sin(t * 1.5 + st.ph));
+      ctx.globalAlpha = tw;
+      ctx.fillStyle = st.col;
+      ctx.beginPath();
+      ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1.0;
+
+    /* Position Crystal Stage centered between Hero & Cards */
+    var cx = W * 0.5;
+    var cy = W <= 760 ? Math.min(285, H * 0.34) : Math.min(305, H * 0.35);
+    var baseR = Math.min(W, H) * (W <= 760 ? 0.34 : 0.28);
+
+    drawFractalMetatron(cx, cy, baseR, t);
+
+    if (!dragging) {
+      yaw += velYaw;
+      velYaw += (0.0032 - velYaw) * 0.03;
+      pitch += velPitch;
+      velPitch *= 0.94;
+    }
+
+    var cyaw = Math.cos(yaw), syaw = Math.sin(yaw);
+    var cp = Math.cos(pitch), sp = Math.sin(pitch);
+    var scale3D = Math.min(W, H) * (W <= 760 ? 0.145 : 0.132);
+    var fov = 4.2;
+
+    var proj = [];
+    var i;
+    for (i = 0; i < verts.length; i++) {
+      var v = verts[i];
+      var x1 = v.x * cyaw - v.z * syaw;
+      var z1 = v.x * syaw + v.z * cyaw;
+      var y2 = v.y * cp - z1 * sp;
+      var z2 = v.y * sp + z1 * cp;
+      var persp = fov / (fov - z2 * 0.55);
+      proj.push({
+        sx: cx + x1 * scale3D * persp,
+        sy: cy - y2 * scale3D * persp,
+        z: z2,
+        persp: persp,
+        p: v.p
+      });
+    }
+
+    /* Translucent Crystalline Facet Fill */
+    for (var fi = 0; fi < faces.length; fi++) {
+      var fc = faces[fi];
+      var zAvg = 0;
+      ctx.beginPath();
+      for (var j = 0; j < fc.length; j++) {
+        var pt = proj[fc[j]];
+        zAvg += pt.z;
+        if (j === 0) ctx.moveTo(pt.sx, pt.sy); else ctx.lineTo(pt.sx, pt.sy);
+      }
+      ctx.closePath();
+      zAvg /= fc.length;
+      if (fi < 3) {
+        ctx.fillStyle = zAvg > 0 ? "rgba(56, 189, 248, 0.055)" : "rgba(56, 189, 248, 0.022)";
+      } else if (fi < 6) {
+        ctx.fillStyle = zAvg > 0 ? "rgba(238, 215, 154, 0.065)" : "rgba(238, 215, 154, 0.024)";
+      } else {
+        ctx.fillStyle = zAvg > 0 ? "rgba(192, 132, 252, 0.055)" : "rgba(192, 132, 252, 0.022)";
+      }
+      ctx.fill();
+    }
+
+    /* Sort & Draw 39 Edges Depth-Back-to-Front */
+    var eOrder = [];
+    for (i = 0; i < edges.length; i++) {
+      var ea = proj[edges[i][0]], eb = proj[edges[i][1]];
+      eOrder.push({ idx: i, z: (ea.z + eb.z) * 0.5 });
+    }
+    eOrder.sort(function (a, b) { return a.z - b.z; });
+
+    for (i = 0; i < eOrder.length; i++) {
+      var e = edges[eOrder[i].idx];
+      var pa = proj[e[0]], pb = proj[e[1]];
+      var depthAlpha = Math.max(0.18, Math.min(0.88, 0.48 + eOrder[i].z * 0.28));
+      var pSum = pa.p + pb.p;
+      if (pSum > 0) {
+        ctx.strokeStyle = "rgba(238, 215, 154, " + depthAlpha.toFixed(3) + ")";
+      } else if (pSum < 0) {
+        ctx.strokeStyle = "rgba(192, 132, 252, " + depthAlpha.toFixed(3) + ")";
+      } else {
+        ctx.strokeStyle = "rgba(56, 189, 248, " + depthAlpha.toFixed(3) + ")";
+      }
+      ctx.lineWidth = eOrder[i].z > 0 ? 1.45 : 0.9;
+      ctx.beginPath();
+      ctx.moveTo(pa.sx, pa.sy);
+      ctx.lineTo(pb.sx, pb.sy);
+      ctx.stroke();
+    }
+
+    /* Sort & Draw 26 Nodes with Parity Glow */
+    var vOrder = [];
+    for (i = 0; i < proj.length; i++) vOrder.push(proj[i]);
+    vOrder.sort(function (a, b) { return a.z - b.z; });
+
+    for (i = 0; i < vOrder.length; i++) {
+      var nd = vOrder[i];
+      var nr = Math.max(1.8, 2.9 * nd.persp);
+      var col = nd.p > 0 ? "#eed79a" : (nd.p === 0 ? "#38bdf8" : "#c084fc");
+      ctx.globalAlpha = Math.max(0.32, Math.min(0.98, 0.62 + nd.z * 0.26));
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.arc(nd.sx, nd.sy, nr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1.0;
+
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
 })();
 </script>
 </body>
