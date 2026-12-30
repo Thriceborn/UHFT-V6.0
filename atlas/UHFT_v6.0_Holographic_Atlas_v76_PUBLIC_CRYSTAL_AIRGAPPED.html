@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>UHFT v6.0 Spectral Atlas — Public Crystal Edition (Ledger v76 · Air-Gapped)</title>
+<title>UHFT v6.0 Spectral Atlas — Public Crystal Edition (Ledger v83 · 8-Scale Air-Gapped)</title>
 <style>
 :root {
   --bg: #02050e;
@@ -315,6 +315,48 @@ select.sel {
   .panel-right { display: none; }
   #searchInput { width: 112px; }
 }
+
+.tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; }
+.drawer-hdr {
+  font-family: var(--font-mono); font-size: 8.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  border-top: 1px solid rgba(56, 189, 248, 0.18); padding-top: 5px; margin-top: 2px;
+  display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+}
+.drawer-hdr:hover { filter: brightness(1.2); }
+.drawer-body { display: flex; flex-direction: column; gap: 5px; }
+.drawer-body.folded { display: none; }
+#scaleRulerBar {
+  position: fixed; top: 56px; left: 50%; transform: translateX(-50%);
+  z-index: 26; background: rgba(6, 12, 26, 0.88); backdrop-filter: blur(10px);
+  border: 1px solid rgba(168, 85, 247, 0.45); border-radius: 999px;
+  padding: 3.5px 12px; font-family: var(--font-mono); font-size: 9px;
+  color: #e2e8f0; display: none; align-items: center; gap: 10px; white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+}
+#scaleRulerBar.show { display: flex; }
+#drillPill {
+  position: fixed; bottom: 48px; right: 14px; z-index: 32;
+  background: rgba(8, 16, 34, 0.94); border: 1px solid var(--gold);
+  color: var(--gold); font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+  padding: 6px 12px; border-radius: 999px; cursor: pointer; display: none;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.7);
+}
+#drillPill.show { display: inline-flex; align-items: center; gap: 6px; }
+#prefaceModal {
+  position: fixed; inset: 0; z-index: 58;
+  background: rgba(2, 5, 14, 0.80); backdrop-filter: blur(7px);
+  display: none; align-items: center; justify-content: center; padding: 14px;
+}
+#prefaceModal.show { display: flex; }
+body.uhft-mobile-edition #scaleRulerBar {
+  top: auto; bottom: calc(var(--mob-dock-h) + 40px); max-width: calc(100vw - 16px);
+  overflow-x: auto; font-size: 8.2px; padding: 3px 8px;
+}
+body.uhft-mobile-edition #drillPill {
+  bottom: calc(var(--mob-dock-h) + 74px); right: 56px; font-size: 9.2px;
+}
+
 </style>
 </head>
 <body>
@@ -327,23 +369,27 @@ select.sel {
     <div class="emblem">H</div>
     <div>
       <div class="brand-title">UHFT v6.0 Spectral Atlas <span style="color:var(--gold);font-weight:600;">Public Crystal</span></div>
-      <div class="brand-sub">UHFT v6.0 &middot; Ledger v76 (726 / 12,015) &middot; Air-Gapped 0-PII</div>
+      <div class="brand-sub">UHFT v6.0 &middot; Ledger v83 (748 / 12,258) &middot; 8-Scale Air-Gapped 0-PII</div>
     </div>
   </div>
 
   <div class="pill-group" id="scalePills">
-    <button class="pill pill-em" data-scale="solar">Solar System (50 AU)</button>
-    <button class="pill" data-scale="local">Local Bubble (65 ly)</button>
-    <button class="pill" data-scale="orion">Linear Orion (1,800 ly)</button>
-    <button class="pill active" data-scale="galactic">Galactic (50 kly)</button>
-    <button class="pill" data-scale="universe">Log Universe (46.5 Gly)</button>
+    <button class="pill pill-gold" data-scale="cislunar" title="Key 1: Earth-Moon &amp; Sun-Earth L1/L2">1&middot;Cislunar</button>
+    <button class="pill pill-em" data-scale="solar" title="Key 2: Solar System 50-200 AU">2&middot;Solar 50AU</button>
+    <button class="pill pill-gold" data-scale="neighbors" title="Key 3: 42 Nearest Systems (15 ly) + Exoplanet Fly-In">3&middot;Systems 15ly</button>
+    <button class="pill" data-scale="local" title="Key 4: Local Bubble (65 ly)">4&middot;Bubble 65ly</button>
+    <button class="pill" data-scale="orion" title="Key 5: Linear Orion (1,800 ly)">5&middot;Orion 1.8k</button>
+    <button class="pill pill-gold" data-scale="spiralarm" title="Key 6: Orion-Cygnus Spiral Arm &amp; Radcliffe Wave (10 kly)">6&middot;Spiral 10k</button>
+    <button class="pill active" data-scale="galactic" title="Key 7: Milky Way Galaxy (50 kly)">7&middot;Galaxy 50k</button>
+    <button class="pill" data-scale="universe" title="Key 8: Comoving Horizon (46.5 Gly)">8&middot;Cosmos 46.5G</button>
   </div>
 
   <div class="pill-group" id="camPills">
     <div class="search-wrap">
-      <input type="text" id="searchInput" placeholder="Search JWST, Roman, BH21, BH15..." autocomplete="off" />
+      <input type="text" id="searchInput" placeholder="Search Moon, Barnard, ED138, BH21, Radcliffe..." autocomplete="off" />
       <div id="searchResults"></div>
     </div>
+    <button class="btn" id="btnPreface">Preface</button>
     <button class="btn btn-gold" id="btnTour">&#9654; Tour</button>
     <button class="btn btn-violet" id="btnC26">C26 Seed</button>
     <button class="pill pill-gold active" data-cam="oblique">3D</button>
@@ -387,6 +433,90 @@ select.sel {
       <label class="chk" title="Non-gravitational EM/plasma structures: Local Bubble, Radcliffe Wave, Galactic B-field, CMB E->B"><input type="checkbox" id="chkEmFields" />EM/Plasma Fields</label>
     </div>
 
+
+    <div class="ctrl" id="cislunarRow" style="display:none;">
+      <div class="ctrl-top"><span>Cislunar Viewport &amp; Disc Scale</span><span class="ctrl-val" style="color:var(--gold)">&mu;=0.01215</span></div>
+      <div class="subtoggle">
+        <button type="button" class="sub-btn active" id="btnCis520">520k km (EM L1&ndash;L5)</button>
+        <button type="button" class="sub-btn" id="btnCis1800">1.8M km (+SE L1/L2)</button>
+      </div>
+      <div class="subtoggle" style="margin-top:3px;">
+        <button type="button" class="sub-btn active" id="btnCis5x">5x Discs (Clear)</button>
+        <button type="button" class="sub-btn" id="btnCis1x">1x True Scale</button>
+      </div>
+      <label class="chk" style="margin-top:3px;"><input type="checkbox" id="chkSolarTide" checked />Bicircular Solar Tidal Shear</label>
+      <div class="mono" id="cisReadout" style="font-size:8.2px; color:var(--cyan);">EMB: 4,671 km (0.732 R_E) &middot; Light: 1.28 s</div>
+    </div>
+
+    <div class="ctrl" id="neighborsRow" style="display:none;">
+      <div class="ctrl-top"><span>15 ly Systems &amp; Planetary Fly-In</span><span class="ctrl-val" style="color:var(--emerald)">42 Sys</span></div>
+      <select id="selExoHost" class="sel">
+        <option value="">-- 15 ly 3D Interstellar View (Double-Click Star) --</option>
+        <option value="proxima">Proxima / Alpha Centauri (4.25 ly &middot; b, d)</option>
+        <option value="barnard">Barnard's Star (5.96 ly &middot; 4-Planet d, b, c, e)</option>
+        <option value="lalande">Lalande 21185 (8.31 ly &middot; b, c)</option>
+        <option value="eps_eri_n">Epsilon Eridani (10.50 ly &middot; Aegir + Belts)</option>
+        <option value="gj887">Gliese 887 (10.72 ly &middot; 4-Planet e, b, c, d)</option>
+        <option value="ross128">Ross 128 (11.01 ly &middot; Temperate b)</option>
+        <option value="eps_indi">Epsilon Indi A (11.87 ly &middot; Super-Jup b, e=0.40)</option>
+        <option value="tau_ceti_n">Tau Ceti (11.91 ly &middot; g, h, e, f + Disk)</option>
+        <option value="gj1061">GJ 1061 (11.98 ly &middot; b, c, d HZ Chain)</option>
+        <option value="yz_ceti">YZ Ceti (12.12 ly &middot; Compact b, c, d)</option>
+        <option value="luyten">Luyten's Star (12.35 ly &middot; c, HZ b)</option>
+        <option value="teegarden">Teegarden's Star (12.50 ly &middot; HZ b, c, d)</option>
+        <option value="wolf1061">Wolf 1061 (14.05 ly &middot; b, HZ c, d)</option>
+        <option value="gj876">Gliese 876 (15.20 ly &middot; 4:2:1 Laplace d, c, b, e)</option>
+      </select>
+      <div class="mono" style="font-size:8.2px; color:var(--muted);">Classical Keplerian/tidal mechanics (M sin i noted on RV planets).</div>
+    </div>
+
+    <div class="ctrl" id="spiralRow" style="display:none;">
+      <div class="ctrl-top"><span>Radcliffe Wave 3D Z-Exaggeration</span><span class="ctrl-val" id="valRadZ" style="color:var(--cyan)">2.5x</span></div>
+      <input type="range" id="sldRadZ" min="1.0" max="5.0" step="0.5" value="2.5" />
+      <label class="chk" style="margin-top:2px;"><input type="checkbox" id="chkPitchTwist" checked />2026 Arm (-11.5&deg;) vs Radcliffe (-27.5&deg;) Twist</label>
+      <div class="mono" style="font-size:8.2px; color:var(--muted);">Switch Top vs Edge/3D to see vertical &plusmn;500 ly damped wave.</div>
+    </div>
+
+    <div class="drawer-hdr" id="hdrCh1" style="color:var(--gold);"><span>Ch I &middot; Derived Dynamics (Live Math)</span><span>&#9662;</span></div>
+    <div class="drawer-body" id="bodyCh1">
+      <div class="chk-grid">
+        <label class="chk" title="Cauchy-Green Finite-Time Lyapunov Exponent chaos &amp; BLT transport ridges"><input type="checkbox" id="chkFtle" />FTLE Chaos Ridges</label>
+        <label class="chk" title="Relativistic light-travel rings (1.28s Moon -> z=1.6 turnaround) &amp; +-100 kyr proper-motion time scrubber"><input type="checkbox" id="chkLightCone" />Light-Cone &amp; &Delta;t</label>
+        <label class="chk" title="3D Roche disruption spheres &amp; triaxial Sun-Alpha Cen Oort watershed"><input type="checkbox" id="chkTidal3D" />3D Roche / Oort</label>
+        <label class="chk" title="Multi-band GW strain: mHz LISA (BH4), nHz PTA Hellings-Downs arcs &amp; Hz GW250114"><input type="checkbox" id="chkGwMesh" />GW / PTA Mesh</label>
+      </div>
+      <div class="ctrl" id="kinTimeRow" style="display:none;">
+        <div class="ctrl-top"><span>6D Kinematic Epoch (&plusmn;100 kyr)</span><span class="ctrl-val" id="valEpochKyr" style="color:var(--gold)">J2000 (0 kyr)</span></div>
+        <input type="range" id="sldEpochKyr" min="-50" max="100" step="1" value="0" />
+        <div class="mono" style="font-size:8.1px; color:var(--cyan);">Barnard's Star closest approach: ~3.75 ly at +9.8 kyr</div>
+      </div>
+    </div>
+
+    <div class="drawer-hdr" id="hdrCh2" style="color:var(--cyan);"><span>Ch II &middot; Late-2026 Empirical Layers</span><span>&#9662;</span></div>
+    <div class="drawer-body" id="bodyCh2">
+      <div class="chk-grid">
+        <label class="chk" title="Dec 8, 2026 NASA IMAP windsock heliosphere, narrow ENA ribbon, central tail &amp; LIC/G-Cloud overlap"><input type="checkbox" id="chkImapHelio" />IMAP Windsock/LIC</label>
+        <label class="chk" title="Vera C. Rubin 2026 ED138, Saturn L4 Trojan 2019 UO14 &amp; 3:2 / 2:1 / 12:7 Kuiper resonances"><input type="checkbox" id="chkRubinKuiper" />Rubin 2026 ED138</label>
+        <label class="chk" title="Gaia DR4 BH21 6.46 mas wobble ellipse, Halo Streams (Sgr/GD-1/Pal 5) &amp; 3D warped LMC"><input type="checkbox" id="chkGaiaWobble" />DR4 Wobble/Streams</label>
+        <label class="chk" title="DESI DR2 BAO standard-ruler shells (r_d=150 Mpc) &amp; Laniakea-Shapley-Dipole Repeller flows"><input type="checkbox" id="chkDesiFlows" />DESI BAO &amp; Flows</label>
+      </div>
+    </div>
+
+    <div class="drawer-hdr" id="hdrCh3" style="color:#c084fc;"><span>Ch III &middot; UHFT Ledger v83 Gates</span><span>&#9662;</span></div>
+    <div class="drawer-body" id="bodyCh3">
+      <div class="chk-grid">
+        <label class="chk" title="59-decade continuous scale-extinction ruler tracking u = r/(2 ell_*), continuous n_eff(r) &amp; log10 delta_G"><input type="checkbox" id="chkScaleRuler" />59-Decade Ruler</label>
+        <label class="chk" title="Wall 2 Sprint S1 Discrete-EFT BH Echo Gate &amp; 0.6158 mg PRBH Greybody Slider"><input type="checkbox" id="chkBhEchoGate" />S1 BH Echo / PRBH</label>
+        <label class="chk" title="Q61 Early-Universe Horizon Ladder, Q59 4-Form 0.0 GeV^4 Shield &amp; Q75 Curvaton SIGW"><input type="checkbox" id="chkWall4Cosmo" />Q61/Q75 4-Form</label>
+        <label class="chk" title="Local Bubble 3D Planck/starlight polarimetry B-field drapes (Non-Gravitational EM)"><input type="checkbox" id="chkPolBField" />3D Polarimetry B</label>
+      </div>
+      <div class="ctrl" id="prbhRow" style="display:none;">
+        <div class="ctrl-top"><span>Sprint S1 PRBH Mass (M / M_ext)</span><span class="ctrl-val" id="valPrbh" style="color:#c084fc">1.004x (0.618 mg)</span></div>
+        <input type="range" id="sldPrbh" min="1.000" max="1.350" step="0.002" value="1.004" />
+        <div class="mono" id="prbhReadout" style="font-size:8.1px; color:var(--emerald);">P_reg/P_Schw = 5.09e-4 &middot; u_ext = 1.5112 &middot; P_{kappa_PW M_*}</div>
+      </div>
+    </div>
+
     <div class="ctrl" id="orionSimRow" style="display:none;">
       <div class="ctrl-top"><span>Betelgeuse Mass (Supernova Sim)</span><span class="ctrl-val" id="valBetel" style="color:var(--rose)">100% (18 M&odot;)</span></div>
       <input type="range" id="sldBetel" min="0" max="100" step="1" value="100" />
@@ -398,7 +528,7 @@ select.sel {
       <select id="selSolarFrame" class="sel">
         <option value="jupiter">Sun &ndash; Jupiter (5.20 AU &middot; L4/L5 Trojans + Lucy)</option>
         <option value="earth">Sun &ndash; Earth (1.00 AU &middot; JWST + Roman L2)</option>
-        <option value="saturn">Sun &ndash; Saturn (9.58 AU &middot; R_H = 0.436 AU)</option>
+        <option value="saturn">Sun &ndash; Saturn (9.58 AU &middot; L4 Trojan 2019 UO14)</option>
       </select>
       <div class="ctrl-top" style="margin-top:4px;"><span>Orbital Time Rate</span><span class="ctrl-val" id="valTimeRate">1.0x</span></div>
       <input type="range" id="sldTimeRate" min="0.2" max="15.0" step="0.2" value="1.0" />
@@ -467,7 +597,8 @@ select.sel {
       <button class="tab-btn" data-tab="kerr">Kerr</button>
       <button class="tab-btn" data-tab="rot">NFW v(R)</button>
       <button class="tab-btn" data-tab="ds">4-Tower</button>
-      <button class="tab-btn" data-tab="desi">DESI DE</button>
+      <button class="tab-btn" data-tab="desi">DESI/4F</button>
+      <button class="tab-btn" data-tab="sigw">Q75 SIGW</button>
     </div>
 
     <div class="subtoggle" id="bhModelToggle">
@@ -510,15 +641,15 @@ select.sel {
 
     <div class="info-card">
       <div style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:4px;">
-        <span class="badge">LEDGER v76: 726 / 12,015</span>
+        <span class="badge">LEDGER v83: 748 / 12,258</span>
         <span class="badge badge-violet">TIER I: 364 / 4,836</span>
-        <span class="badge badge-amber">Q1&ndash;Q58: 58 / 1,160</span>
+        <span class="badge badge-amber">Q1&ndash;Q80: 384 / 7,422</span>
       </div>
-      <strong>Audited Tier I</strong> (<span class="mono">78/78</span> waves, <span class="mono">0</span> warn) separated from Track I&ndash;III &amp; Frontier (<span class="mono">362/7,179</span>), Archived v72 (<span class="mono">658/10,711</span>) &amp; Quarantined (<span class="mono">1/20</span>) &middot; <span class="mono">Lean v4.37.0-rc2</span>.<br/>
+      <strong>Audited Tier I</strong> (<span class="mono">78/78</span> waves, <span class="mono">0</span> warn) separated from Track I&ndash;III &amp; Frontier (<span class="mono">384/7,422</span>; v82 <span class="mono">746/12,230</span> + BatchK <span class="mono">Q78&ndash;Q80</span>), Archived v72 (<span class="mono">658/10,711</span>) &amp; Quarantined (<span class="mono">1/20</span>) &middot; <span class="mono">Lean v4.37.0-rc2</span>.<br/>
       <span class="mono" style="color:var(--cyan)">&nu;1=0.48586307 &middot; &epsilon;=0.01342457 &middot; &kappa;_PW=(2&radic;2+1)/6</span><br/>
       <span class="mono" style="color:var(--gold)">M_*=3.269e16 GeV (Postulate) &middot; L_*=8.621340</span><br/>
-      <span class="mono" style="color:var(--emerald)">p=3.0: n_s=0.97333 (0.97338), r=0.00174</span><br/>
-      <span class="mono" style="color:var(--muted); font-size:8.4px;">Pins SHA-256: <b id="pinsSha" style="color:var(--cyan)">computing...</b></span>
+      <span class="mono" style="color:var(--emerald)">p=3.0: n_s=0.97333 (0.97338), r=0.00174 &middot; 4-Form 0.0 leak</span><br/>
+      <span class="mono" style="color:var(--muted); font-size:8.4px;">Golden Shadow &middot; Hallelujah Protocol v2.0 &middot; SHA: <b id="pinsSha" style="color:var(--cyan)">computing...</b></span>
     </div>
 
     <div class="btn-row">
@@ -545,11 +676,14 @@ select.sel {
 
 <!-- Cinema Full-Screen Floating Pill Bar -->
 <div id="cinemaBar">
-  <button class="pill pill-em" data-cscale="solar">50 AU</button>
-  <button class="pill" data-cscale="local">65 ly</button>
-  <button class="pill" data-cscale="orion">1.8 kly</button>
-  <button class="pill active" data-cscale="galactic">50 kly</button>
-  <button class="pill" data-cscale="universe">46.5 Gly</button>
+  <button class="pill pill-gold" data-cscale="cislunar">1&middot;EM</button>
+  <button class="pill pill-em" data-cscale="solar">2&middot;50AU</button>
+  <button class="pill pill-gold" data-cscale="neighbors">3&middot;15ly</button>
+  <button class="pill" data-cscale="local">4&middot;65ly</button>
+  <button class="pill" data-cscale="orion">5&middot;1.8k</button>
+  <button class="pill pill-gold" data-cscale="spiralarm">6&middot;10k</button>
+  <button class="pill active" data-cscale="galactic">7&middot;50k</button>
+  <button class="pill" data-cscale="universe">8&middot;46.5G</button>
   <button class="btn" id="btnCinWells">Wells</button>
   <button class="btn" id="btnCinFabric">Fabric</button>
   <button class="btn" id="btnCinSaddles">Saddles</button>
@@ -557,27 +691,69 @@ select.sel {
   <button class="btn" id="btnCinDM">DM</button>
   <button class="btn" id="btnCinLens">Lens</button>
   <button class="btn" id="btnCinEM">EM/Shock</button>
+  <button class="btn btn-gold" id="btnCinFtle">FTLE</button>
   <button class="btn btn-violet" id="btnCinHolo">Holo 0%</button>
   <button class="btn btn-gold" id="btnCinPlay">Pause</button>
   <button class="btn btn-em" id="btnCinExit">Exit Full [F]</button>
 </div>
 
-<!-- Optional 3D C26(D3h) Seed Micro-View Modal -->
+<!-- 59-Decade Scale-Extinction & Kempf Band-Limit Ruler -->
+<div id="scaleRulerBar">
+  <span style="color:#c084fc;font-weight:700;">59-DECADE RULER</span>
+  <span>Span: <b id="srSpan" style="color:var(--gold)">50 kly</b></span>
+  <span>u = r/(2&ell;_*): <b id="srU" style="color:var(--cyan)">3.92e52</b></span>
+  <span>Cont. n_eff(r): <b id="srNeff" style="color:var(--emerald)">28.25</b></span>
+  <span>UV &Delta;G/G: <b id="srDeltaG" style="color:var(--rose)">10^(-6.67e104) = 0</b></span>
+</div>
+
+<!-- Contextual Zoom Drill-Down / Back Pill -->
+<button type="button" id="drillPill"></button>
+
+<!-- Upgraded 3-Tab Discrete Spectral & Hardware Isomorphism Modal (C26 / 2B-K / BatchK Q78-Q80) -->
 <div id="c26Modal">
   <div class="modal-box">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
       <div>
-        <div style="font-size:13px;font-weight:700;color:var(--text);">Discrete Spectral Seed: C<sub>26</sub>(D<sub>3h</sub>) Cage</div>
-        <div class="mono" style="font-size:9px;color:var(--cyan);">26 Vertices &middot; 39 Edges &middot; 15 Faces &middot; &nu;1 = 0.48586307 &middot; Audited Tier I</div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--text);" id="c26ModalTitle">Discrete Spectral Seed: C<sub>26</sub>(D<sub>3h</sub>) &amp; Hardware Isomorphisms</div>
+        <div class="mono" style="font-size:8.8px;color:var(--cyan);">Ledger v83 (748 / 12,258) &middot; &nu;1 = 0.48586307 &middot; Classical Hardware &eta; &lt; 1</div>
       </div>
       <button class="btn" id="btnC26Close">Close [ESC]</button>
     </div>
-    <canvas id="c26Canvas" width="520" height="264"></canvas>
-    <div class="info-card">
+    <div class="subtoggle" id="c26TabBar">
+      <button type="button" class="sub-btn active" data-c26tab="c26">C26(D3h) + Q67 Galois</button>
+      <button type="button" class="sub-btn" data-c26tab="2bk">2B-K Peierls (Q72)</button>
+      <button type="button" class="sub-btn" data-c26tab="q78">D6h 12-Ring (Q78/Q80)</button>
+    </div>
+    <canvas id="c26Canvas" width="520" height="258"></canvas>
+    <div class="info-card" id="c26ModalNote">
       <strong>Scale Separation Bulkhead:</strong> This 26-node fullerene cage anchors UHFT's discrete spectral core
-      (<span class="mono">&sigma;_h</span> mirror partition: 10 north / 6 equator / 10 south; 9 azimuthal dimers; <span class="mono">H_160 = 5&times;32</span> at even leapfrog <span class="mono">k=0</span>).
-      It does <strong>not</strong> act directly on stars, planets, or spacecraft&mdash;macroscopic cosmic orbits obey classical GR/Newtonian gravity behind the
-      <span class="mono" style="color:var(--gold)">(F/M_*&sup2;)&sup2; = 3.342e-98</span> decoupling wall.
+      (<span class="mono">&sigma;_h</span>: 10 north / 6 equator / 10 south; Q67 non-abelian <span class="mono">S_3</span> polar disc <span class="mono">564, 148</span> disjoint from abelian <span class="mono">C_3</span> chiral <span class="mono">13&sup2;, 9&sup2;</span>).
+      Macroscopic cosmic orbits obey classical GR/Newtonian gravity behind <span class="mono" style="color:var(--gold)">(F/M_*&sup2;)&sup2; = 3.342e-98</span>.
+    </div>
+  </div>
+</div>
+
+<!-- Air-Gapped Preface & Epistemic Architecture Modal -->
+<div id="prefaceModal">
+  <div class="modal-box" style="max-height:86vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--gold);">UHFT v6.0 Spectral Atlas &mdash; 8-Scale &amp; 3-Channel Architecture</div>
+        <div class="mono" style="font-size:8.8px;color:var(--cyan);">Golden Shadow &middot; Hallelujah Protocol v2.0 (0 PII) &middot; CC0-1.0 / MIT / CERN-OHL-P-2.0</div>
+      </div>
+      <button class="btn" id="btnPrefaceClose">Close [ESC]</button>
+    </div>
+    <div class="info-card">
+      <strong>What Makes This Atlas Different:</strong> Unlike catalog-only sky browsers, this single air-gapped HTML instrument solves rotating-frame <span class="mono">&nabla;&Phi;_eff = 0</span>, the <span class="mono">3&times;3</span> tidal Hessian <span class="mono">H_ij</span>, Cauchy&ndash;Green <strong>FTLE transport ridges</strong>, and <strong>Conformal Holoreversal</strong> (<span class="mono">r' = R0&sup2;/r</span>) live across <strong>8 origin-rebased scales</strong> (520,000 km Cislunar out to 46.5 Gly) with zero external URLs.
+    </div>
+    <div class="info-card">
+      <strong>Three Strictly Separated Layer Channels (Left Panel):</strong><br/>
+      &bull; <strong style="color:var(--gold)">Channel I (Derived Math):</strong> Live FTLE chaos/BLT manifolds, relativistic light-cone rings + &plusmn;100 kyr Barnard's Star time scrubber, 3D Roche/Oort spheres, and LISA/PTA/LVK GW mesh.<br/>
+      &bull; <strong style="color:var(--cyan)">Channel II (Late-2026 Empirical):</strong> Dec 2, 2026 Gaia DR4 26 dormant BHs (BH21 650 ly BH-WD, BH15 37 M&odot;, 3D warped LMC), Dec 8 NASA IMAP windsock heliosphere &amp; Roman at L2, Vera C. Rubin <span class="mono">2026 ED138</span>, Saturn L4 Trojan <span class="mono">2019 UO14</span>, and DESI DR2 BAO shells.<br/>
+      &bull; <strong style="color:#c084fc">Channel III (UHFT Ledger v83):</strong> 59-decade <span class="mono">log10 &delta;_G(r)</span> ruler (continuous <span class="mono">n_eff</span>; retired integer rungs blocked), Wall 2 Sprint S1 BH Echo &amp; <span class="mono">0.6158 mg</span> PRBH slider (scoped to Kempf <span class="mono">P_{&kappa;_PW M_*}</span>, respecting Woodard arXiv:2602.16190v2), Wall 4 <span class="mono">Q59/Q61/Q75</span> 4-Form &amp; Curvaton SIGW shells, and <span class="mono">BatchK Q78&ndash;Q80</span> <span class="mono">Z[&radic;3]</span> <span class="mono">D_6h</span> fault-tolerant ring dock (Wall 5 orthogonal to Alp&ouml;ge&ndash;Claude arXiv:2612.09198v1).
+    </div>
+    <div class="info-card">
+      <strong>Controls:</strong> Keys <span class="mono">1&ndash;8</span> switch scales &middot; Double-click Earth, Sun&ndash;Arm, or any 15 ly exoplanet star (or press <span class="mono">Enter</span> / <span class="mono">Backspace</span>) to drill in/out &middot; <span class="mono">F</span> toggles Full-Screen Cinema Mode.
     </div>
   </div>
 </div>
@@ -595,12 +771,12 @@ select.sel {
 
 <script type="application/json" id="uhft-falsification-pins">
 {
-  "schema_version": "6.0.0-v76-public-crystal",
+  "schema_version": "6.0.0-v82-v83-spectral-gold-8scales",
   "framework_version": "UHFT v6.0 (v5.6.1 Canonical Invariants Locked)",
-  "ledger_version": "v76",
-  "ledger_state": "UNFROZEN_CONSOLIDATED_MASTER",
-  "consolidated_date": "2026-12-24",
-  "release_date": "2026-12-25",
+  "ledger_version": "v83 (v82 Full Atlas Patch Baseline Synced)",
+  "ledger_state": "VERIFIED_CONSOLIDATED_MASTER",
+  "consolidated_date": "2026-12-30",
+  "release_date": "2026-12-30",
   "author": "Golden Shadow",
   "protocol": "Hallelujah Protocol v2.0 (0 PII)",
   "licenses": [
@@ -611,14 +787,15 @@ select.sel {
   "lean_verification": {
     "lean_version": "v4.37.0-rc2",
     "lake_version": "5.0.0-src+97c12b4",
-    "active_modules": 726,
-    "theorems": 12015,
+    "active_modules": 748,
+    "theorems": 12258,
+    "v82_milestone": "746 active modules / 12,230 verified theorems (Q1-Q78)",
     "audited_tier_i_modules": 364,
     "audited_tier_i_theorems": 4836,
     "promoted_waves_1_to_13": "78/78 (1,560 theorems, 0 warnings)",
-    "track_i_ii_iii_and_frontier_modules": 362,
-    "track_i_ii_iii_and_frontier_theorems": 7179,
-    "q_series": "Q1-Q58 VERIFIED (58 modules / 1,160 theorems, 0 warnings)",
+    "track_i_ii_iii_and_frontier_modules": 384,
+    "track_i_ii_iii_and_frontier_theorems": 7422,
+    "q_series": "Q1-Q80 VERIFIED (Batches A-K, 0 warnings, std axioms [propext, Classical.choice, Quot.sound] only)",
     "historical_frozen_v72_archive": "658 modules / 10,711 theorems",
     "quarantined_modules": 1,
     "quarantined_theorems": 20,
@@ -633,6 +810,7 @@ select.sel {
     "M_star_status": "Foundational Postulate (Remark 4.1)",
     "ell_star_cm": 6.0365e-31,
     "L_star": 8.62134,
+    "c_star_slepian": 5548.8,
     "w_crit": 0.4142135623730951,
     "kappa_PW": 0.6380711874576983,
     "kappa_PW_sq": 0.4071348402636155,
@@ -658,137 +836,33 @@ select.sel {
     "w_photon_quintic": 1.98927,
     "qnm_quality_boost": 1.248385,
     "davies_peak_y": 3.0,
-    "kempf_uv_protection_factor": 195.0
+    "kempf_uv_protection_factor": 195.0,
+    "sprint_s1_gaussian_prbh_M_ext_mg": 0.6158,
+    "sprint_s1_u_ext": 1.511219,
+    "sprint_s1_inv_m_eff": 1.259989
   },
-  "point_pins": [
-    {
-      "id": "sol_origin",
-      "name": "Solar System / Classical Bulkhead Origin",
-      "scale": "solar",
-      "regime": "Classical Celestial Mechanics",
-      "distance": "0 AU",
-      "prediction": "erf(M_* r/2) = 1 identically; lab UV bulkhead (F/M_*^2)^2 = 3.342e-98 at 1 T (< 1e-64 bio)"
-    },
-    {
-      "id": "gaia_bh21",
-      "name": "Gaia BH21 (DR4 Closest Dormant BH + White Dwarf)",
-      "scale": "orion",
-      "mass_Msun": 10.0,
-      "spin_a": 0.0,
-      "distance": "650 ly (200 pc)",
-      "echo_delay_ms": 33.6,
-      "echo_freq_Hz": 29.8,
-      "notes": "Gaia DR4 Dec 2, 2026 record-closest dormant black hole; first unambiguous BH + white-dwarf binary."
-    },
-    {
-      "id": "gaia_bh1",
-      "name": "Gaia BH1",
-      "scale": "orion",
-      "mass_Msun": 9.62,
-      "spin_a": 0.0,
-      "distance": "1,560 ly",
-      "echo_delay_ms": 32.27,
-      "echo_freq_Hz": 30.99
-    },
-    {
-      "id": "gaia_bh2",
-      "name": "Gaia BH2",
-      "scale": "galactic",
-      "mass_Msun": 8.94,
-      "spin_a": 0.0,
-      "distance": "3,800 ly",
-      "echo_delay_ms": 29.97,
-      "echo_freq_Hz": 33.37
-    },
-    {
-      "id": "gaia_bh3",
-      "name": "Gaia BH3 (DR4 Revised 31 Msun)",
-      "scale": "galactic",
-      "mass_Msun": 31.0,
-      "spin_a": 0.0,
-      "distance": "1,926 ly",
-      "echo_delay_ms": 105.4,
-      "echo_freq_Hz": 9.49,
-      "notes": "DR3 32.7 Msun (111.3 ms / 8.99 Hz) refined to 31 Msun in Gaia DR4."
-    },
-    {
-      "id": "gaia_bh4",
-      "name": "Gaia BH4 (DR4 Tight 1.88 d Binary)",
-      "scale": "galactic",
-      "mass_Msun": 11.5,
-      "spin_a": 0.0,
-      "distance": "4,200 ly",
-      "echo_delay_ms": 38.7,
-      "echo_freq_Hz": 25.8,
-      "notes": "Short 1.88-day orbit (~10 million km separation) with unexplained weak X-ray emission."
-    },
-    {
-      "id": "gaia_bh15",
-      "name": "Gaia BH15 (DR4 Heaviest Stellar BH: 37 Msun)",
-      "scale": "galactic",
-      "mass_Msun": 37.0,
-      "spin_a": 0.0,
-      "distance": "9,000 ly",
-      "echo_delay_ms": 126.09,
-      "echo_freq_Hz": 7.93,
-      "notes": "7.2-yr metal-poor giant companion; heaviest known stellar-origin BH in Milky Way (Gaia DR4)."
-    },
-    {
-      "id": "sgr_a",
-      "name": "Sagittarius A* (Galactic Center SMBH)",
-      "scale": "galactic",
-      "mass_Msun": 4297000.0,
-      "spin_a": 0.9,
-      "distance": "26.6 kly",
-      "echo_delay_s": 27390.0,
-      "echo_freq_uHz": 36.5,
-      "kerr_F": 1.6471
-    },
-    {
-      "id": "m87_star",
-      "name": "M87* (Virgo Cluster SMBH)",
-      "scale": "universe",
-      "mass_Msun": 6500000000.0,
-      "spin_a": 0.9,
-      "distance": "53.5 Mly",
-      "echo_delay_days": 515.4,
-      "echo_freq_nHz": 22.46,
-      "kerr_F": 1.6471
-    }
-  ],
-  "cosmological_shells": [
-    {
-      "id": "gw250114",
-      "name": "GW250114 Ringdown Shell",
-      "radius_Gly": 1.14,
-      "spin_a": 0.6725,
-      "kerr_F": 1.1756,
-      "reflectivity_gate": "|R_s| < 0.059 (90% CL); smooth Hayward/Gaussian core predicts |R_s|_cl -> 0"
-    },
-    {
-      "id": "desi_dr2",
-      "name": "DESI DR2 / Euclid Dynamic Dark-Sector Shell",
-      "radius_Gly": 15.0,
-      "sum_m_nu_eV": 0.06004,
-      "f_twin_GeV": 2568.6,
-      "apparent_phantom_crossing": "Ghost-free w_phi >= -1, c_s^2 = 1; w_eff < -1 iff Delta_rho_DM < -2K in beta_c in [-0.10, -0.08], fifth-force [1.0128, 1.0200]",
-      "open_wall": "Wall 4: bare IR rho_DE = 2.56e-47 GeV^4 not derived from first principles"
-    },
-    {
-      "id": "cmb_lss",
-      "name": "CMB Last-Scattering Surface",
-      "radius_Gly": 46.5,
-      "inflation_p": 3.0,
-      "n_s": 0.97333,
-      "n_s_num": 0.97338,
-      "r": 0.00174,
-      "birefringence_deg": 0.3,
-      "benchmark_2026": "ACT DR6 beta = 0.215 +/- 0.074 deg; Planck/WMAP = 0.342 +/- 0.094 deg"
-    }
+  "batch_d_to_k_frontier_gates": {
+    "kaloper_padilla_4form_radiative_leak_GeV4": 0.0,
+    "c26_galois_dichotomy_Q67": "Non-abelian S3 polar cubics (disc 564, 148) disjoint from abelian C3 chiral cubics (disc 13^2, 9^2)",
+    "eisenstein_kahler_Q68": "Delta(P_k) = (9*(k^2 - k + 1))^2 for all integer k",
+    "testbed_2bk_ep1_Q72": 0.561148,
+    "d6h_ring_3dof_Q78": "det3(G_full)=6912, single-fault det3=5184=72^2, all 66 double-faults >= 3696-96*sqrt(3) > 0, 9 zero-wrench dark modes",
+    "pade_delay_separatrix_Q79": "Quintic Pade delay Routh-Hurwitz & Vieta dynamic capture separatrix",
+    "d3d_6dof_ring_Q80": "det6(G6)=47775744=6912^2, double-fault det6 in {6635520, 10616832, 11943936} > 0"
+  },
+  "scales_8_ladder": [
+    "1: cislunar (520k km - 1.8M km \u00b7 EM L1-L5 + SE L1/L2 IMAP/JWST/Roman)",
+    "2: solar (50 AU - 200 AU \u00b7 Planets, 2019 UO14, Rubin 2026 ED138, IMAP Windsock Heliosphere)",
+    "3: neighbors (15 ly + 0.01-30 AU Fly-In \u00b7 42 Nearest 3D Systems + 15 Multi-Planet Hosts)",
+    "4: local (65 ly \u00b7 Local Bubble Polarimetry B-Field + LIC/G-Cloud Overlap)",
+    "5: orion (1,800 ly \u00b7 Orion OB1, Betelgeuse Sim, Gaia BH21 650 ly BH-WD + BH1)",
+    "6: spiralarm (10,000 ly \u00b7 Orion-Cygnus Arm, 3D Radcliffe Wave, Pitch-Twist, BH3/BH15, 24 PTA Pulsars)",
+    "7: galactic (50,000 ly \u00b7 Bar Saddles, Sgr A*, 26 Gaia DR4 BHs, 3D Warped LMC, Halo Streams)",
+    "8: universe (46.5 Gly Log \u00b7 GW250114, DESI DR2 BAO + 4-Form, Q61/Q75 SIGW, CMB Birefringence)"
   ],
   "five_open_bedrock_walls": [
     "Wall 1: Remark 4.1 UV scale postulate M_* = 3.269e16 GeV",
-    "Wall 2: Nonlinear curved Lorentzian QG outside Kempf PW_Lambda (vs. Woodard arXiv:2602.16190v2)",
+    "Wall 2: Nonlinear curved Lorentzian QG outside Kempf PW_Lambda (vs. Woodard arXiv:2602.16190v2; LCF core restriction arXiv:2610.23924)",
     "Wall 3: UV Kahler origin of the 9 O(1) quark Yukawa couplings",
     "Wall 4: Bare numeric IR dark energy density rho_DE = 2.56e-47 GeV^4",
     "Wall 5: Tier III L_* -> inf asymptotic spectral transfer (orthogonal to Alpoge-Claude arXiv:2612.09198v1)"
@@ -911,12 +985,12 @@ const MISSIONS_2026 = [
 function buildGaiaDR4BHs() {
   const rng = mulberry32(20261202);
   const bhs = [
-    { id: "gaia_bh21", name: "Gaia BH21 (DR4 Closest)", scale: "orion", galX: 93, galY: 2.5, galZ: 1.5, orX: 48, orY: -26, orZ: 10, mass: 10.0, dist: "650 ly", prior: false, col: "#f43f5e", info: "Gaia DR4 Dec 2, 2026: Closest known dormant black hole (~200 pc / 650 ly) paired with a white-dwarf companion. Echo ~33.6 ms (29.8 Hz)." },
+    { id: "gaia_bh21", name: "Gaia BH21 (DR4 Closest)", scale: "orion", galX: 93, galY: 2.5, galZ: 1.5, orX: 48, orY: -26, orZ: 10, mass: 10.24, dist: "650 ly", prior: false, col: "#f43f5e", orSpX: 11, orSpY: -6, orSpZ: 2, info: "Gaia DR4 Dec 2, 2026: Record-closest confirmed dormant BH (~199 pc / 650 ly, 10.24 Msun + 0.37 Msun WD, P=172.78 d, 6.46 mas wobble; Dec 4 BH27 preprint pending peer review). Echo ~34.4 ms (29.1 Hz)." },
     { id: "gaia_bh1", name: "Gaia BH1", scale: "orion", galX: 88, galY: 14, galZ: 5, orX: -94, orY: 72, orZ: 18, mass: 9.62, dist: "1,560 ly", prior: true, col: "#f59e0b", info: "Prior Gaia discovery: 9.62 Msun dormant BH in Ophiuchus. UHFT Schwarzschild echo 32.27 ms (30.99 Hz)." },
     { id: "gaia_bh2", name: "Gaia BH2", scale: "galactic", galX: 78, galY: -22, galZ: 4, mass: 8.94, dist: "3,800 ly", prior: true, col: "#f59e0b", info: "Prior Gaia discovery: 8.94 Msun dormant BH with red-giant companion. Echo 29.97 ms (33.37 Hz)." },
-    { id: "gaia_bh3", name: "Gaia BH3 (DR4 31 Msun)", scale: "galactic", galX: 102, galY: 16, galZ: 8, mass: 31.0, dist: "1,926 ly", prior: true, col: "#f59e0b", info: "Prior Gaia metal-poor halo BH (32.7 Msun DR3 -> refined 31 Msun in DR4). Echo 105.4 ms (9.49 Hz)." },
+    { id: "gaia_bh3", name: "Gaia BH3 (DR4 31 Msun)", scale: "galactic", galX: 102, galY: 16, galZ: 8, mass: 31.0, dist: "1,926 ly", spX: -28, spY: 36, spZ: 12, prior: true, col: "#f59e0b", info: "Prior Gaia metal-poor halo BH (32.7 Msun DR3 -> refined 31 Msun in DR4). Echo 105.4 ms (9.49 Hz)." },
     { id: "gaia_bh4", name: "Gaia BH4 (1.88 d Binary)", scale: "galactic", galX: 84, galY: 28, galZ: -5, mass: 11.5, dist: "4,200 ly", prior: false, col: "#fb7185", info: "Gaia DR4 tight 1.88-day orbit (~10M km separation) exhibiting unexplained weak X-rays. Echo 38.7 ms (25.8 Hz)." },
-    { id: "gaia_bh15", name: "Gaia BH15 (DR4 37 Msun)", scale: "galactic", galX: 64, galY: 56, galZ: 12, mass: 37.0, dist: "9,000 ly", prior: false, col: "#f43f5e", info: "Gaia DR4 record-heaviest stellar-origin Milky Way BH: 37 Msun with metal-poor giant (7.2 yr orbit). Echo 126.09 ms (7.93 Hz)." }
+    { id: "gaia_bh15", name: "Gaia BH15 (DR4 37 Msun)", scale: "galactic", galX: 64, galY: 56, galZ: 12, mass: 37.4, dist: "9,000 ly", spX: -84, spY: 118, spZ: 22, prior: false, col: "#f43f5e", info: "Gaia DR4 record-heaviest stellar-origin Milky Way BH: 37 Msun with metal-poor giant (7.2 yr orbit). Echo 126.09 ms (7.93 Hz)." }
   ];
   const labels = [
     "BH5","BH6","BH7","BH8","BH9","BH10","BH11","BH12","BH13","BH14",
@@ -1037,6 +1111,278 @@ const SCALES = {
   }
 };
 
+
+// Late-2026 Additions: Vera C. Rubin 2026 ED138, Ceres, Makemake, Eris + IMAP L1
+SOLAR_PLANETS.push(
+  { id: "ceres", name: "Ceres (Main Belt)", au: 2.77, r: 78, period: 4.60, col: "#94a3b8", sz: 2.5, incl: 0.18, ecc: 0.08, phase: 1.4, info: "2.77 AU · Largest Main-Belt dwarf planet near the H2O frost line." },
+  { id: "ed138", name: "2026 ED138 (Rubin TNO)", au: 43.09, r: 205, period: 282.7, col: "#fda4af", sz: 3.1, incl: 0.426, ecc: 0.1387, phase: 5.42, isRubin: true, info: "43.09 AU (q=37.11 AU, i=24.43 deg, ~46.7 AU now) · Vera C. Rubin Observatory first dwarf-planet candidate (Oct 2026, ~612-1,590 km), near Neptune 12:7 resonance." },
+  { id: "makemake", name: "Makemake", au: 45.4, r: 209, period: 306.2, col: "#fbcfe8", sz: 2.7, incl: 0.50, ecc: 0.16, phase: 2.6, isRubin: true, info: "45.4 AU · Classical hot Kuiper Belt dwarf planet (i=29 deg)." },
+  { id: "eris", name: "Eris & Dysnomia", au: 67.9, r: 220, period: 559.0, col: "#f1f5f9", sz: 3.0, incl: 0.77, ecc: 0.44, phase: 0.55, isRubin: true, info: "67.9 AU · Massive scattered-disc dwarf planet (i=44 deg)." }
+);
+
+MISSIONS_2026.push(
+  { id: "imap", name: "NASA IMAP (Sun-Earth L1)", scale: "solar", anchor: "earth_L1", col: "#2dd4bf", info: "Sun-Earth L1 (~1.48M km sunward) · Dec 8, 2026 AGU first results mapped elongated windsock heliosphere, narrow ENA ribbon, central heliotail & LIC/G-Cloud overlap." },
+  { id: "uo14", name: "2019 UO14 (Saturn L4 Trojan)", scale: "solar", anchor: "sat_L4", col: "#fcd34d", info: "9.80 AU (i=32.8 deg, e=0.236) · First confirmed Saturn L4 Trojan asteroid co-orbiting 60 deg ahead of Saturn." }
+);
+
+// 42 Nearest Star & Brown-Dwarf Systems within ~15.2 ly (True 3D J2000 light-year coordinates + km/s velocities)
+// Format: [id, name, x_ly, y_ly, z_ly, mass_Msun, tempK, vx_kms, vy_kms, vz_kms, exoKey, note]
+const NEIGHBOR_RAW = [
+  ["sol_15", "Solar System (Sol)", 0.0, 0.0, 0.0, 1.00, 5778, 0, 0, 0, "", "G2V anchor inside LIC / G-Cloud overlap; Oort watershed saddle with Alpha Centauri at ~2.15 ly."],
+  ["proxima", "Proxima Centauri", -1.55, -1.18, -3.77, 0.122, 3042, -21.7, 20.4, 11.2, "proxima", "4.2465 ly · M5.5Ve flare star; hosts temperate Proxima b (0.0486 AU, 11.19 d) & sub-Earth d (0.0289 AU, 5.12 d). Double-click to enter planetary sub-zoom."],
+  ["acen_ab", "Alpha Centauri A & B", -1.64, -1.36, -3.84, 1.988, 5790, -21.4, 19.8, 12.1, "proxima", "4.344 ly · G2V Rigil Kentaurus (1.079 Msun) + K1V Toliman (0.909 Msun) 79.9-yr binary."],
+  ["barnard", "Barnard's Star", -0.06, -5.94, 0.49, 0.162, 3195, -14.2, 108.6, 86.1, "barnard", "5.963 ly · Fastest proper-motion M4V star (closest approach ~3.75 ly in ~9.8 kyr); confirmed 4-planet sub-Earth chain d, b, c, e (2.34-6.74 d). Double-click to inspect."],
+  ["luhman16", "Luhman 16 A & B", -4.64, -3.12, -3.33, 0.062, 2450, -24.1, 12.0, -8.5, "", "6.503 ly · Closest L7.5 + T0.5 binary brown-dwarf system."],
+  ["wise0855", "WISE 0855-0714", -3.96, -5.91, -0.97, 0.007, 2400, -32.0, -18.0, -11.0, "", "7.43 ly · Coldest known free-floating Y4 sub-brown dwarf (~250-260 K)."],
+  ["wolf359", "Wolf 359 (CN Leonis)", -7.42, 2.13, 1.24, 0.11, 2800, -41.0, -23.0, -16.0, "", "7.856 ly · Active M6.5Ve flare star in Leo."],
+  ["lalande", "Lalande 21185 (HD 95735)", -6.34, 1.88, 5.01, 0.39, 3601, -46.2, -12.8, -74.0, "lalande", "8.307 ly · Quiet M2V red dwarf with inner super-Earth b (12.94 d) & outer Neptune c (2.94 AU). Double-click to inspect."],
+  ["sirius_n", "Sirius A & B", -1.61, 8.07, -2.47, 3.08, 9940, -7.6, -12.2, -11.5, "", "8.60 ly · A1V main-sequence star (2.06 Msun) + DA2 white dwarf (1.02 Msun)."],
+  ["luyten726", "Luyten 726-8 (BL/UV Ceti + GJ 65 b)", 7.72, 2.41, -3.28, 0.20, 2700, 39.0, -18.0, -19.0, "", "8.73 ly · Archetypal M5.5Ve flare binary; Gaia DR4 astrometric Neptune candidate GJ 65 A b."],
+  ["ross154", "Ross 154 (V1216 Sgr)", 1.92, -8.72, -3.91, 0.17, 3340, -11.0, -4.0, -8.0, "", "9.69 ly · Young M3.5Ve flare dwarf in Sagittarius."],
+  ["ross248", "Ross 248 (HH And)", 7.45, -1.32, 7.11, 0.12, 2799, -32.0, -75.0, 10.0, "", "10.30 ly · M5.5Ve red dwarf (approaches ~3.0 ly in ~36 kyr)."],
+  ["eps_eri_n", "Epsilon Eridani (Ran)", 6.24, 8.28, -1.73, 0.82, 5084, 15.5, 7.2, -19.8, "eps_eri_n", "10.50 ly · Young K2V solar analogue with Jovian planet Aegir (3.53 AU) & two asteroid belts. Double-click to inspect."],
+  ["gj887", "Gliese 887 (Lacaille 9352)", 8.39, -3.21, -5.85, 0.489, 3688, -98.0, -14.0, -46.0, "gj887", "10.72 ly · Brightest M-dwarf in sky; 2026 4-planet suite e, b, c, d (4.42-50.77 d). Double-click to inspect."],
+  ["ross128", "Ross 128 (FI Vir)", -10.95, 0.98, 0.16, 0.168, 3192, -22.0, -12.0, -18.0, "ross128", "11.01 ly · Quiet M4V dwarf hosting temperate Earth-mass Ross 128 b (0.0496 AU, 9.87 d). Double-click to inspect."],
+  ["ez_aqr", "EZ Aquarii A/B/C", 9.48, -4.62, -4.18, 0.33, 2750, -52.0, -12.0, 26.0, "", "11.27 ly · Compact triple M5Ve red-dwarf system."],
+  ["61cyg", "61 Cygni A & B", 6.46, -6.12, 7.18, 1.33, 4520, -94.0, -53.0, -8.0, "", "11.40 ly · Historic K5V + K7V astrometric binary."],
+  ["procyon_n", "Procyon A & B", -4.69, 10.35, 1.07, 2.08, 6530, -4.1, -9.2, -18.8, "", "11.46 ly · F5IV-V subgiant + DQZ white dwarf."],
+  ["str2398", "Struve 2398 A & B", 2.05, -6.18, 9.48, 0.58, 3450, -28.0, -16.0, 31.0, "", "11.49 ly · M3V + M3.5V visual binary in Draco."],
+  ["groom34", "Groombridge 34 (GX/GQ And)", 8.71, 0.89, 7.72, 0.58, 3600, 40.0, -12.0, -14.0, "", "11.62 ly · M1.5V + M3.5V binary hosting super-Earth GJ 15 A b & outer c."],
+  ["dx_cnc", "DX Cancri", -5.92, 9.74, 2.66, 0.09, 2840, -12.0, -24.0, -6.0, "", "11.68 ly · Ultracool M6.5Ve flare dwarf."],
+  ["eps_indi", "Epsilon Indi A + Ba/Bb", 5.65, -3.26, -9.85, 0.88, 4630, -78.5, -39.2, 4.1, "eps_indi", "11.87 ly · K5V star with JWST-imaged cold super-Jupiter Eps Indi A b (28.4 AU, e=0.40) + T1/T6 brown-dwarf binary. Double-click to inspect."],
+  ["tau_ceti_n", "Tau Ceti", 10.29, 5.01, -3.26, 0.783, 5344, -18.4, 29.5, 13.0, "tau_ceti_n", "11.91 ly · Nearest single G8V solar analogue; outer debris disk & 4 radial-velocity super-Earth candidates. Double-click to inspect."],
+  ["gj1061", "GJ 1061", 4.55, 8.05, -7.56, 0.12, 2953, -8.0, -21.0, 14.0, "gj1061", "11.98 ly · M5.5V dwarf with 3-planet terrestrial chain b, c, d (c & d in Habitable Zone). Double-click to inspect."],
+  ["yz_ceti", "YZ Ceti", 11.42, 2.38, -3.38, 0.13, 3056, 18.0, -52.0, 12.0, "yz_ceti", "12.12 ly · M4.5V star with compact 3-sub-Earth chain b, c, d (2.02, 3.06, 4.66 d) & radio star-planet interaction. Double-click to inspect."],
+  ["luyten", "Luyten's Star (GJ 273)", -4.32, 11.45, 1.88, 0.26, 3382, 16.0, -64.0, -14.0, "luyten", "12.35 ly · Quiet M3.5V dwarf; inner planet c (4.72 d) & habitable-zone super-Earth GJ 273 b (18.65 d). Double-click to inspect."],
+  ["teegarden", "Teegarden's Star", 9.42, 7.64, 3.06, 0.097, 2904, -68.0, -72.0, -24.0, "teegarden", "12.50 ly · Quiet M7V ultracool dwarf with 2 habitable-zone Earth-mass planets b (4.91 d), c (11.41 d) & outer d (26.1 d). Double-click to inspect."],
+  ["kapteyn", "Kapteyn's Star", 1.98, 9.52, -8.46, 0.28, 3570, 21.0, -288.0, -52.0, "", "12.83 ly · Ancient Galactic-halo M1VI subdwarf (~11.5 Gyr)."],
+  ["lac8760", "Lacaille 8760 (AX Mic)", 7.45, -6.58, -8.18, 0.60, 3800, -56.0, -18.0, 28.0, "", "12.95 ly · Luminous M0V red dwarf."],
+  ["scr1845", "SCR 1845-6357 A & B", 1.88, -6.82, -10.95, 0.14, 2700, 14.0, -32.0, -11.0, "", "13.05 ly · M8.5V red dwarf + T6 brown dwarf."],
+  ["kruger60", "Kruger 60 A & B", 4.62, -6.92, 10.35, 0.45, 3300, -26.0, -14.0, -8.0, "", "13.07 ly · M3V + M4V flare binary in Cepheus."],
+  ["den1048", "DENIS J1048-3956", -8.32, -7.24, -7.12, 0.08, 2500, -18.0, -22.0, -9.0, "", "13.19 ly · Ultracool M8.5V dwarf."],
+  ["ross614", "Ross 614 (V577 Mon) A & B", -5.24, 12.31, -0.78, 0.33, 3200, 18.0, -19.0, 8.0, "", "13.36 ly · Astrometric M4.5V + M8V binary."],
+  ["ugps0722", "UGPS J0722-0540", -4.85, 12.42, -1.32, 0.015, 2400, -12.0, 14.0, -9.0, "", "13.43 ly · Cool T9 brown dwarf."],
+  ["wolf1061", "Wolf 1061 (GJ 628)", -1.68, -13.52, -3.38, 0.294, 3342, -14.0, -22.0, -19.0, "wolf1061", "14.05 ly · M3.5V host of 3 super-Earths b, HZ c (17.87 d) & d. Double-click to inspect."],
+  ["vmaanen", "Van Maanen's Star", 13.78, 2.52, 1.32, 0.67, 6130, 26.0, -188.0, -112.0, "", "14.07 ly · Closest solitary DZ8 white dwarf."],
+  ["gl1", "Gliese 1", 10.65, 1.24, -9.42, 0.48, 3560, -76.0, -98.0, -34.0, "", "14.23 ly · Metal-poor M1.5V red dwarf."],
+  ["tz_ari", "TZ Arietis (L 1159-16)", 12.92, 6.18, 3.22, 0.14, 3150, 28.0, -48.0, -16.0, "", "14.58 ly · M4.5Ve flare star with outer Jovian planet."],
+  ["wolf424", "Wolf 424 A & B", -14.42, -1.28, 2.18, 0.26, 2800, -34.0, -18.0, -12.0, "", "14.59 ly · Tight M5.5Ve binary."],
+  ["gl687", "Gliese 687", -0.58, -5.85, 13.58, 0.41, 3413, -29.0, -31.0, -14.0, "", "14.84 ly · M3V dwarf with warm & cold Neptune planets."],
+  ["gl674", "Gliese 674", 0.32, -11.42, -9.56, 0.35, 3400, -18.0, -28.0, -12.0, "", "14.84 ly · M3V dwarf with 4.69 d eccentric Neptune."],
+  ["gj876", "Gliese 876", 13.92, -3.52, -5.02, 0.37, 3271, 14.0, -38.0, -18.0, "gj876", "15.20 ly · Classic M4V host of 4:2:1 Laplace-resonant giant chain c, b, e + inner super-Earth d. Double-click to inspect."]
+];
+
+// 14 Confirmed Nearby Multi-Planet Sub-Zoom Architectures (au, period_d, mass_label, ecc, col)
+const EXO_HOSTS = {
+  proxima: {
+    name: "Proxima Centauri System (4.25 ly)", starM: 0.122, tempK: 3042, hz: [0.042, 0.082], lockAu: 0.095, maxAu: 0.10,
+    planets: [
+      { id: "prox_d", name: "Proxima d (0.26 M_E)", au: 0.0289, p: 5.12, e: 0.04, col: "#cbd5e1", sz: 3.4, info: "0.0289 AU · 5.12 d · Ultra-light sub-Earth interior to HZ (M sin i >= 0.26 M_E)." },
+      { id: "prox_b", name: "Proxima b (1.07 M_E · HZ)", au: 0.0486, p: 11.186, e: 0.02, col: "#34d399", sz: 4.8, info: "0.0486 AU · 11.19 d · Nearest habitable-zone terrestrial planet (tidally synchronized)." }
+    ]
+  },
+  barnard: {
+    name: "Barnard's Star 4-Planet Chain (5.96 ly)", starM: 0.162, tempK: 3195, hz: [0.056, 0.108], lockAu: 0.11, maxAu: 0.11,
+    planets: [
+      { id: "barn_d", name: "Barnard d (0.26 M_E)", au: 0.0188, p: 2.3402, e: 0.04, col: "#fda4af", sz: 3.4, info: "0.0188 AU · 2.340 d · Innermost confirmed sub-Earth (M sin i = 0.263 M_E)." },
+      { id: "barn_b", name: "Barnard b (0.30 M_E)", au: 0.0229, p: 3.1542, e: 0.03, col: "#fb7185", sz: 3.6, info: "0.0229 AU · 3.154 d · ESPRESSO-confirmed sub-Earth (M sin i = 0.299 M_E)." },
+      { id: "barn_c", name: "Barnard c (0.34 M_E)", au: 0.0274, p: 4.1244, e: 0.03, col: "#fcd34d", sz: 3.8, info: "0.0274 AU · 4.124 d · Sub-Earth (M sin i = 0.335 M_E); classical compact chain." },
+      { id: "barn_e", name: "Barnard e (0.19 M_E)", au: 0.0381, p: 6.7392, e: 0.04, col: "#93c5fd", sz: 3.2, info: "0.0381 AU · 6.739 d · Mars-mass outer chain member (M sin i = 0.193 M_E)." }
+    ]
+  },
+  lalande: {
+    name: "Lalande 21185 System (8.31 ly)", starM: 0.39, tempK: 3601, hz: [0.14, 0.28], lockAu: 0.18, maxAu: 3.2,
+    planets: [
+      { id: "lal_b", name: "Lalande 21185 b (2.7 M_E)", au: 0.0788, p: 12.94, e: 0.06, col: "#fb923c", sz: 4.5, info: "0.0788 AU · 12.94 d · Warm super-Earth." },
+      { id: "lal_c", name: "Lalande 21185 c (13.6 M_E)", au: 2.94, p: 2946.0, e: 0.13, col: "#60a5fa", sz: 6.2, info: "2.94 AU · 8.07 yr · Cold outer Neptune analogue." }
+    ]
+  },
+  eps_eri_n: {
+    name: "Epsilon Eridani System (10.50 ly)", starM: 0.82, tempK: 5084, hz: [0.54, 1.05], lockAu: 0.08, maxAu: 4.2,
+    planets: [
+      { id: "aegir", name: "Eps Eridani b / Aegir (0.66 M_J)", au: 3.53, p: 2689.0, e: 0.07, col: "#f59e0b", sz: 7.4, ring: true, info: "3.53 AU · 7.36 yr · Young Jovian planet sculpting inner (3 AU) & outer (20 AU) debris belts." }
+    ]
+  },
+  gj887: {
+    name: "Gliese 887 4-Planet System (10.72 ly)", starM: 0.489, tempK: 3688, hz: [0.19, 0.38], lockAu: 0.21, maxAu: 0.42,
+    planets: [
+      { id: "gj887_e", name: "GJ 887 e (1.5 M_E)", au: 0.042, p: 4.42, e: 0.03, col: "#fda4af", sz: 4.0, info: "0.042 AU · 4.42 d · 2026 inner rocky planet." },
+      { id: "gj887_b", name: "GJ 887 b (4.2 M_E)", au: 0.068, p: 9.26, e: 0.04, col: "#fb923c", sz: 4.9, info: "0.068 AU · 9.26 d · Inner super-Earth." },
+      { id: "gj887_c", name: "GJ 887 c (7.6 M_E)", au: 0.120, p: 21.79, e: 0.05, col: "#fcd34d", sz: 5.5, info: "0.120 AU · 21.79 d · Warm super-Earth near inner HZ edge." },
+      { id: "gj887_d", name: "GJ 887 d (6.1 M_E · HZ)", au: 0.212, p: 50.77, e: 0.07, col: "#34d399", sz: 5.2, info: "0.212 AU · 50.77 d · Habitable-zone super-Earth." }
+    ]
+  },
+  ross128: {
+    name: "Ross 128 System (11.01 ly)", starM: 0.168, tempK: 3192, hz: [0.048, 0.096], lockAu: 0.10, maxAu: 0.11,
+    planets: [
+      { id: "ross128_b", name: "Ross 128 b (1.40 M_E · HZ)", au: 0.0496, p: 9.866, e: 0.11, col: "#34d399", sz: 4.9, info: "0.0496 AU · 9.87 d · Temperate Earth-sized planet around a quiet M4V host." }
+    ]
+  },
+  eps_indi: {
+    name: "Epsilon Indi A System (11.87 ly)", starM: 0.76, tempK: 4630, hz: [0.45, 0.88], lockAu: 0.08, maxAu: 32.0,
+    planets: [
+      { id: "eindi_b", name: "Eps Indi A b (6.3 M_J · JWST)", au: 28.4, p: 16500.0, e: 0.40, col: "#f59e0b", sz: 8.0, info: "28.4 AU (e=0.40) · Directly imaged by JWST MIRI (~275 K cold super-Jupiter)." }
+    ]
+  },
+  tau_ceti_n: {
+    name: "Tau Ceti System (11.91 ly)", starM: 0.783, tempK: 5344, hz: [0.68, 1.26], lockAu: 0.07, maxAu: 1.6,
+    planets: [
+      { id: "tcet_g", name: "Tau Ceti g (1.75 M_E)", au: 0.133, p: 20.0, e: 0.06, col: "#fda4af", sz: 4.2, info: "0.133 AU · 20.0 d · Inner RV super-Earth candidate." },
+      { id: "tcet_h", name: "Tau Ceti h (1.83 M_E)", au: 0.243, p: 49.4, e: 0.23, col: "#fcd34d", sz: 4.3, info: "0.243 AU · 49.4 d · Warm RV super-Earth candidate." },
+      { id: "tcet_e", name: "Tau Ceti e (3.93 M_E · Inner HZ)", au: 0.538, p: 162.9, e: 0.18, col: "#34d399", sz: 5.0, info: "0.538 AU · 162.9 d · Inner HZ edge super-Earth candidate." },
+      { id: "tcet_f", name: "Tau Ceti f (3.93 M_E · Outer HZ)", au: 1.334, p: 636.1, e: 0.16, col: "#38bdf8", sz: 5.0, info: "1.334 AU · 636.1 d · Outer HZ super-Earth candidate interior to massive debris disk." }
+    ]
+  },
+  gj1061: {
+    name: "GJ 1061 System (11.98 ly)", starM: 0.12, tempK: 2953, hz: [0.034, 0.068], lockAu: 0.08, maxAu: 0.08,
+    planets: [
+      { id: "gj1061_b", name: "GJ 1061 b (1.37 M_E)", au: 0.021, p: 3.204, e: 0.05, col: "#fb923c", sz: 4.4, info: "0.021 AU · 3.20 d · Inner rocky planet." },
+      { id: "gj1061_c", name: "GJ 1061 c (1.74 M_E · HZ)", au: 0.035, p: 6.689, e: 0.04, col: "#34d399", sz: 4.7, info: "0.035 AU · 6.69 d · Inner habitable-zone terrestrial planet." },
+      { id: "gj1061_d", name: "GJ 1061 d (1.64 M_E · HZ)", au: 0.054, p: 13.03, e: 0.08, col: "#38bdf8", sz: 4.6, info: "0.054 AU · 13.03 d · Outer habitable-zone terrestrial planet." }
+    ]
+  },
+  yz_ceti: {
+    name: "YZ Ceti Compact Chain (12.12 ly)", starM: 0.13, tempK: 3056, hz: [0.040, 0.078], lockAu: 0.085, maxAu: 0.08,
+    planets: [
+      { id: "yz_b", name: "YZ Ceti b (0.70 M_E)", au: 0.0163, p: 2.021, e: 0.04, col: "#fda4af", sz: 3.9, info: "0.0163 AU · 2.02 d · Sub-Earth driving coherent radio star-planet magnetic interaction." },
+      { id: "yz_c", name: "YZ Ceti c (1.14 M_E)", au: 0.0216, p: 3.060, e: 0.02, col: "#fcd34d", sz: 4.5, info: "0.0216 AU · 3.06 d · Near 3:2 classical period ratio with b." },
+      { id: "yz_d", name: "YZ Ceti d (1.09 M_E)", au: 0.0285, p: 4.656, e: 0.05, col: "#93c5fd", sz: 4.4, info: "0.0285 AU · 4.66 d · Near 3:2 classical period ratio with c." }
+    ]
+  },
+  luyten: {
+    name: "Luyten's Star / GJ 273 (12.35 ly)", starM: 0.26, tempK: 3382, hz: [0.088, 0.175], lockAu: 0.14, maxAu: 0.19,
+    planets: [
+      { id: "gj273_c", name: "GJ 273 c (1.18 M_E)", au: 0.0365, p: 4.723, e: 0.04, col: "#fb923c", sz: 4.3, info: "0.0365 AU · 4.72 d · Warm Earth-mass planet." },
+      { id: "gj273_b", name: "GJ 273 b (2.89 M_E · HZ)", au: 0.0911, p: 18.65, e: 0.10, col: "#34d399", sz: 5.1, info: "0.0911 AU · 18.65 d · Habitable-zone super-Earth." }
+    ]
+  },
+  teegarden: {
+    name: "Teegarden's Star System (12.50 ly)", starM: 0.097, tempK: 2904, hz: [0.024, 0.049], lockAu: 0.065, maxAu: 0.065,
+    planets: [
+      { id: "tee_b", name: "Teegarden b (1.16 M_E · HZ)", au: 0.0259, p: 4.906, e: 0.03, col: "#34d399", sz: 4.6, info: "0.0259 AU · 4.91 d · High Earth-Similarity-Index HZ planet." },
+      { id: "tee_c", name: "Teegarden c (1.05 M_E · HZ)", au: 0.0455, p: 11.416, e: 0.04, col: "#38bdf8", sz: 4.5, info: "0.0455 AU · 11.42 d · Outer habitable-zone Earth-mass planet." },
+      { id: "tee_d", name: "Teegarden d (0.82 M_E)", au: 0.0791, p: 26.13, e: 0.07, col: "#c4b5fd", sz: 4.1, info: "0.0791 AU · 26.13 d · Cold sub-Earth exterior to HZ." }
+    ]
+  },
+  wolf1061: {
+    name: "Wolf 1061 System (14.05 ly)", starM: 0.294, tempK: 3342, hz: [0.10, 0.20], lockAu: 0.15, maxAu: 0.52,
+    planets: [
+      { id: "w1061_b", name: "Wolf 1061 b (1.91 M_E)", au: 0.0375, p: 4.887, e: 0.05, col: "#fb923c", sz: 4.5, info: "0.0375 AU · 4.89 d · Inner rocky super-Earth." },
+      { id: "w1061_c", name: "Wolf 1061 c (3.41 M_E · HZ)", au: 0.089, p: 17.87, e: 0.11, col: "#34d399", sz: 5.1, info: "0.089 AU · 17.87 d · Inner habitable-zone super-Earth." },
+      { id: "w1061_d", name: "Wolf 1061 d (7.7 M_E)", au: 0.47, p: 217.2, e: 0.20, col: "#60a5fa", sz: 5.7, info: "0.47 AU · 217.2 d · Cold mini-Neptune." }
+    ]
+  },
+  gj876: {
+    name: "Gliese 876 Laplace Chain (15.20 ly)", starM: 0.37, tempK: 3271, hz: [0.12, 0.24], lockAu: 0.16, maxAu: 0.38,
+    planets: [
+      { id: "gj876_d", name: "GJ 876 d (6.8 M_E)", au: 0.0208, p: 1.938, e: 0.08, col: "#fda4af", sz: 4.8, info: "0.0208 AU · 1.94 d · Hot super-Earth." },
+      { id: "gj876_c", name: "GJ 876 c (0.71 M_J · 4:2:1)", au: 0.1296, p: 30.09, e: 0.25, col: "#fcd34d", sz: 7.0, info: "0.130 AU · 30.1 d · Inner giant in classical 4:2:1 Laplace mean-motion resonance." },
+      { id: "gj876_b", name: "GJ 876 b (2.28 M_J · 4:2:1)", au: 0.2083, p: 61.12, e: 0.03, col: "#f59e0b", sz: 8.2, info: "0.208 AU · 61.1 d · Habitable-zone gas giant anchoring Laplace chain." },
+      { id: "gj876_e", name: "GJ 876 e (14.6 M_E · 4:2:1)", au: 0.3343, p: 124.26, e: 0.05, col: "#60a5fa", sz: 5.8, info: "0.334 AU · 124.3 d · Outer Uranus-mass Laplace chain member." }
+    ]
+  }
+};
+
+// 24 Flagship Millisecond Pulsars for NANOGrav/IPTA Hellings-Downs Quadrupole Mesh (10 kly & 50 kly)
+const PTA_PULSARS = (() => {
+  const rng = mulberry32(20261229);
+  const names = [
+    "J1909-3744","J1713+0747","J0437-4715","B1937+21","J0030+0451","J1614-2230",
+    "J1744-1134","J0613-0200","J1012+5307","J1600-3053","J1918-0642","J2145-0750",
+    "J2317+1439","J1455-3330","J1024-0719","J1857+0943","J2010-1323","J1640+2224",
+    "J1738+0333","J2241-5236","J0751+1807","J1832-0836","J1946+3417","J0900-3144"
+  ];
+  return names.map((nm, idx) => {
+    const a = (idx / names.length) * Math.PI * 2 + (rng() - 0.5) * 0.25;
+    const rArm = 26 + rng() * 135;
+    return {
+      id: "psr_" + idx,
+      name: "PSR " + nm,
+      sx: rArm * Math.cos(a), sy: rArm * Math.sin(a), sz: (rng() - 0.5) * 28,
+      gx: 96 + 0.34 * rArm * Math.cos(a), gy: 0.34 * rArm * Math.sin(a), gz: (rng() - 0.5) * 11
+    };
+  });
+})();
+
+function getCislunarMasses() {
+  const wide = state.cisWide; // false = 520k km (1 unit = 3,333 km), true = 1.8M km (1 unit = 10,000 km)
+  const kmPerU = wide ? 10000.0 : 3333.33;
+  const dEM = 384400.0 / kmPerU; // 115.32 or 38.44 scene units
+  const mu = 0.01215058;
+  const ang = state.simTime * 0.52;
+  const ecc = 0.0554;
+  const rOrb = dEM * (1 - ecc * ecc) / (1 + ecc * Math.cos(ang));
+  // Earth-Moon Barycenter at (0,0,0): Earth wobbles at -mu*rOrb (~4,671 km = 0.732 R_E)
+  const ex = -mu * rOrb * Math.cos(ang), ey = -mu * rOrb * Math.sin(ang);
+  const mx = (1 - mu) * rOrb * Math.cos(ang);
+  const my = (1 - mu) * rOrb * Math.sin(ang) * Math.cos(0.0897);
+  const mz = (1 - mu) * rOrb * Math.sin(ang) * Math.sin(0.0897);
+  const discMult = state.cis5x ? 5.0 : 1.0;
+  const rEarth = Math.max(2.6, (6378.1 / kmPerU) * discMult);
+  const rMoon = Math.max(1.8, (1737.4 / kmPerU) * discMult);
+  const list = [
+    { id: "earth_cis", name: "Earth (EMB @ 0.732 R_E)", x: ex, y: ey, z: 0, m: 81.30, col: "#38bdf8", sz: rEarth, info: "R_E = 6,378.1 km (23.44 deg tilt) · Earth wobbles 4,671 km around the interior Earth-Moon Barycenter over 27.32 d. Double-click to zoom out to Solar 50 AU." },
+    { id: "moon_cis", name: "The Moon (1.28 Light-Sec)", x: mx, y: my, z: mz, m: 1.00, col: "#e2e8f0", sz: rMoon, ang, info: "384,400 km (R_M = 1,737.4 km, e = 0.0554, i = 5.14 deg) · Classical tidal spin-orbit synchronization; M_E/M_M = 81.3 clears Routh 24.96 threshold stabilizing L4/L5 Kordylewski dust." }
+  ];
+  return list;
+}
+
+function getNeighborsMasses() {
+  if (state.exoHost && EXO_HOSTS[state.exoHost]) {
+    const sys = EXO_HOSTS[state.exoHost];
+    const rgb = kelvinToRGB(sys.tempK);
+    const sCol = `rgb(${(rgb[0]*255)|0},${(rgb[1]*255)|0},${(rgb[2]*255)|0})`;
+    const list = [
+      { id: "exo_star", name: sys.name, x: 0, y: 0, z: 0, m: 36.0, col: sCol, sz: 9.2, info: `Host Star (${sys.starM} Msun, ${sys.tempK} K) · Classical Keplerian sub-zoom (0.01 - ${sys.maxAu} AU). Press Backspace or select '-- 15 ly View --' to return.` }
+    ];
+    for (let i = 0; i < sys.planets.length; i++) {
+      const p = sys.planets[i];
+      const rSc = 28 + 158 * Math.pow(p.au / sys.maxAu, 0.52);
+      const ang = (i * 1.7) + (state.simTime * 1.85) / Math.pow(Math.max(1.5, p.p), 0.55);
+      const rEff = rSc * (1 - p.e * p.e) / (1 + p.e * Math.cos(ang));
+      list.push({
+        id: p.id, name: p.name, x: rEff * Math.cos(ang), y: rEff * Math.sin(ang), z: 0,
+        r: rSc, ecc: p.e, ang, m: i === 0 ? 1.8 : 1.2, col: p.col, sz: p.sz, ring: !!p.ring, info: p.info
+      });
+    }
+    return list;
+  }
+  // 15 ly 3D Interstellar View (1 ly = 13.5 scene units; 1.0227e-3 ly per km/s per kyr)
+  const sc = 13.5;
+  const dtKyr = state.layers.lightCone ? state.epochKyr : 0;
+  const kyrToLy = 1.022712e-3;
+  return NEIGHBOR_RAW.map(row => {
+    const xLy = row[2] + row[7] * dtKyr * kyrToLy;
+    const yLy = row[3] + row[8] * dtKyr * kyrToLy;
+    const zLy = row[4] + row[9] * dtKyr * kyrToLy;
+    const dLy = Math.hypot(xLy, yLy, zLy);
+    const rgb = kelvinToRGB(row[6]);
+    const col = row[10] ? "#34d399" : `rgb(${(rgb[0]*255)|0},${(rgb[1]*255)|0},${(rgb[2]*255)|0})`;
+    return {
+      id: row[0], name: row[1],
+      x: xLy * sc, y: yLy * sc, z: zLy * sc,
+      x0: row[2] * sc, y0: row[3] * sc, z0: row[4] * sc,
+      vx: row[7], vy: row[8], vz: row[9],
+      m: Math.max(0.25, row[5] * 3.8),
+      col, sz: Math.max(3.2, Math.min(7.8, 3.6 + Math.pow(row[5], 0.36) * 2.4)),
+      exoKey: row[10],
+      info: `${dLy.toFixed(2)} ly at epoch ${dtKyr >= 0 ? "+" : ""}${dtKyr} kyr · ${row[11]}`
+    };
+  });
+}
+
+function getSpiralArmMasses() {
+  return [
+    { id: "sun_sp", name: "Solar System (Local Bubble Edge)", x: 0, y: 0, z: 0, m: 3.2, col: "#fbbf24", sz: 6.2, info: "Inner edge of the ~3,500 ly wide Orion-Cygnus Local Arm inside the Local Bubble cavity. Double-click to enter Bubble 65 ly." },
+    { id: "orion_sp", name: "Orion OB1 / Radcliffe South Crest", x: 32, y: -18, z: -12 * state.radZ, m: 14.0, col: "#f472b6", sz: 7.4, info: "1,350 ly · Southern trough of the 9,000-ly undulating Radcliffe Wave." },
+    { id: "cygnus_x", name: "Cygnus X Star-Forming Complex", x: 18, y: 98, z: 4, m: 24.0, col: "#38bdf8", sz: 8.6, info: "~4,600 ly · Massive OB2 / molecular reservoir anchoring the Orion-Cygnus Local Arm." },
+    { id: "ceph_sp", name: "Cepheus / North America Crest", x: -16, y: 62, z: 11 * state.radZ, m: 12.5, col: "#2dd4bf", sz: 6.8, info: "~2,600 ly · Northern vertical crest of the Radcliffe Wave above the Galactic midplane." },
+    { id: "perseus_w3", name: "Perseus Arm (W3/W4/W5 + Cas OB)", x: -116, y: 74, z: -3, m: 28.0, col: "#60a5fa", sz: 8.4, info: "~6,500 ly · Outer neighboring major spiral arm across the Perseus inter-arm gulf." },
+    { id: "sgr_carina", name: "Sagittarius-Carina Arm (Eta Car)", x: 112, y: -76, z: -2, m: 30.0, col: "#f59e0b", sz: 8.8, info: "~7,500 ly · Inner neighboring major spiral arm toward the Galactic Center." },
+    { id: "vel_pup", name: "Vela-Puppis / Split Spur", x: 24, y: -64, z: -3, m: 11.5, col: "#a78bfa", sz: 6.4, info: "~2,800 ly · Counter-angled 'Split' molecular spur (Sco-Cen to Aquila Rift)." }
+  ];
+}
+
 /* ============================================================================
    3. GLOBAL STATE
    ============================================================================ */
@@ -1065,8 +1411,28 @@ const state = {
   kappa: 1.72,
   spinA: 0.90,
   betelFrac: 1.0,
+  cisWide: false,
+  cis5x: true,
+  cisSolarTide: true,
+  exoHost: "",
+  radZ: 2.5,
+  pitchTwist: true,
+  epochKyr: 0,
+  prbhRatio: 1.004,
   selected: null,
   layers: {
+    ftle: false,
+    lightCone: false,
+    tidal3D: false,
+    gwMesh: false,
+    imapHelio: false,
+    rubinKuiper: false,
+    gaiaWobble: false,
+    desiFlows: false,
+    scaleRuler: false,
+    bhEchoGate: false,
+    wall4Cosmo: false,
+    polBField: false,
     stars: true,
     wells: true,
     fabric: true,
@@ -1136,6 +1502,8 @@ function getEffectiveOmega() {
       return Math.sqrt(Mtot / (d * d * d));
     }
   }
+  if (state.scale === "cislunar") return state.cisWide ? 0.011 : 0.024;
+  if (state.scale === "neighbors" && state.exoHost) return 0.013;
   return SCALES[state.scale].omega;
 }
 
@@ -1211,6 +1579,26 @@ function evalPotGradHess(x, y, z, masses, soft, omega) {
     hxz += term2 * x * z;
     hyz += term2 * y * z;
   }
+  if (state.scale === "cislunar" && state.cisSolarTide) {
+    const ks = state.cisWide ? 3.8e-5 : 1.9e-5;
+    const ca = 0.94, sa = -0.34;
+    const xs = ca * x + sa * y;
+    phi += -0.5 * ks * xs * xs + 0.25 * ks * z * z;
+    gx += -ks * xs * ca; gy += -ks * xs * sa; gz += 0.5 * ks * z;
+    hxx += -ks * ca * ca; hyy += -ks * sa * sa; hxy += -ks * ca * sa; hzz += 0.5 * ks;
+  }
+  if (state.scale === "spiralarm") {
+    const ka = 3.2e-5, kz = 1.6e-4;
+    const pitch = -0.20;
+    const uArm = x * Math.cos(pitch) - y * Math.sin(pitch);
+    const trough = Math.cos(uArm * 0.055);
+    phi -= 0.22 * trough - 0.5 * kz * z * z;
+    const dTr = 0.22 * 0.055 * Math.sin(uArm * 0.055);
+    gx += dTr * Math.cos(pitch) - ka * x;
+    gy += -dTr * Math.sin(pitch);
+    gz += kz * z;
+    hxx += -ka; hzz += kz;
+  }
   return { phi, gx, gy, gz, H: [[hxx, hxy, hxz], [hxy, hyy, hyz], [hxz, hyz, hzz]] };
 }
 
@@ -1255,6 +1643,46 @@ function jacobiEig3x3(H) {
 
 function solveSaddles(masses, soft, omega) {
   const found = [];
+  if ((state.scale === "cislunar" || (state.scale === "neighbors" && state.exoHost)) && masses.length >= 2) {
+    const pri = masses[0], sec = masses[1];
+    const dxS = sec.x - pri.x, dyS = sec.y - pri.y;
+    const d = Math.hypot(dxS, dyS) || 90;
+    const ang = Math.atan2(dyS, dxS);
+    const mu = sec.m / (pri.m + sec.m);
+    const rh = d * Math.cbrt(mu / 3);
+    const tagPair = state.scale === "cislunar" ? "Earth-Moon" : "Star-Planet";
+    const seeds = [
+      { label: "L1 Transfer Neck", r: d - rh * 0.92, a: ang },
+      { label: "L2 Far-Side Halo Saddle", r: d + rh * 0.98, a: ang },
+      { label: "L3 Opposite Saddle", r: d * (1 - 5 * mu / 12), a: ang + Math.PI },
+      { label: "L4 Leading Equilateral", r: d, a: ang + Math.PI / 3 },
+      { label: "L5 Trailing Equilateral", r: d, a: ang - Math.PI / 3 }
+    ];
+    for (const sd of seeds) {
+      let x = pri.x + sd.r * Math.cos(sd.a), y = pri.y + sd.r * Math.sin(sd.a), z = 0;
+      const pair = [pri, sec];
+      for (let k = 0; k < 12; k++) {
+        const ev = evalPotGradHess(x, y, z, pair, soft * 0.4, omega);
+        const H = ev.H, det = H[0][0] * H[1][1] - H[0][1] * H[1][0];
+        if (Math.abs(det) < 1e-12) break;
+        const ux = -(H[1][1] * ev.gx - H[0][1] * ev.gy) / det;
+        const uy = -(-H[1][0] * ev.gx + H[0][0] * ev.gy) / det;
+        x += Math.max(-10, Math.min(10, ux)); y += Math.max(-10, Math.min(10, uy));
+        if (Math.hypot(ux, uy) < 1e-4) break;
+      }
+      const ev = evalPotGradHess(x, y, z, pair, soft * 0.4, omega);
+      const eig = jacobiEig3x3(ev.H);
+      const neg = eig.vals.filter(v => v < 0).length;
+      found.push({
+        id: "saddle_em_" + sd.label.slice(0, 2).toLowerCase(),
+        name: `${sd.label} (${tagPair})`,
+        short: sd.label.slice(0, 2),
+        x, y, z, phi: ev.phi, eig, index: neg,
+        info: `Co-rotating ${tagPair} Lagrange critical point (mu=${mu.toFixed(5)}). Index-${neg} ${neg === 1 ? "collinear saddle" : "Coriolis-stabilized hilltop"}.`
+      });
+    }
+    return found;
+  }
   if (state.scale === "solar" && state.layers.rotating) {
     // Analytical-seeded + exact Newton-refined Lagrange L1-L5 for selected Sun-Planet pair
     const sec = masses.find(m => m.id === state.solarFrame);
@@ -1568,6 +1996,7 @@ function rebuildFieldGeometry() {
     }
   }
 
+  cachedFtle = computeFtleRidges(cachedMasses, soft, omega);
   document.getElementById("stSaddles").textContent = String(cachedSaddles.length);
   fieldDirty = false;
 }
@@ -1725,7 +2154,7 @@ function resetProceduralStars() {
   externalCloudActive = false;
   activeStarCount = 0;
   targetStarCount = STAR_BUDGETS[state.starBudgetIdx];
-  const seedMap = { solar: 101, local: 202, orion: 303, galactic: 404, universe: 505 };
+  const seedMap = { cislunar: 88, solar: 101, neighbors: 151, local: 202, orion: 303, spiralarm: 353, galactic: 404, universe: 505 };
   starRng = mulberry32(seedMap[state.scale] * 9973 + 76);
   document.getElementById("cloudNote").textContent = "Streaming procedural field (0 ms preload)...";
 }
@@ -1789,8 +2218,8 @@ function genStarForScale(rng, scale) {
       x = r * Math.cos(a); y = r * Math.sin(a); z = gaussRand(rng) * 2.2;
       tempK = 4600 + rng() * 1200;
       mag = 0.15 + rng() * 0.35;
-    } else if (p < 0.25) {
-      // Jupiter L4 & L5 Trojan Swarms (emerald-tinted asteroids locked +/-60 deg to Jupiter)
+    } else if (false && p < 0.25) {
+      // Live co-orbiting Trojans moved to drawExtraChannels2D (emerald-tinted asteroids locked +/-60 deg to Jupiter)
       const jup = SOLAR_PLANETS[4];
       const jPos = getSolarPlanetPos(jup, state.simTime);
       const sign = rng() < 0.58 ? 1 : -1;
@@ -1825,6 +2254,44 @@ function genStarForScale(rng, scale) {
     y = rad * Math.sin(ph) * Math.sin(th);
     z = rad * Math.cos(ph) * zScale;
     tempK = 3200 + Math.pow(rng(), 1.8) * 16000;
+  } else if (scale === "cislunar") {
+    const rad = 215 + rng() * 55;
+    const th = rng() * Math.PI * 2, ph = Math.acos(2 * rng() - 1);
+    x = rad * Math.sin(ph) * Math.cos(th);
+    y = rad * Math.sin(ph) * Math.sin(th);
+    z = rad * Math.cos(ph);
+    tempK = 3400 + Math.pow(rng(), 1.6) * 18500;
+    mag *= 0.88;
+  } else if (scale === "neighbors") {
+    if (state.exoHost && rng() < 0.24) {
+      const r = 165 + rng() * 38, a = rng() * Math.PI * 2;
+      x = r * Math.cos(a); y = r * Math.sin(a); z = gaussRand(rng) * 3.5;
+      tempK = 4800 + rng() * 2400; mag = 0.14 + rng() * 0.32;
+    } else {
+      const rad = 185 + rng() * 75;
+      const th = rng() * Math.PI * 2, ph = Math.acos(2 * rng() - 1);
+      x = rad * Math.sin(ph) * Math.cos(th);
+      y = rad * Math.sin(ph) * Math.sin(th);
+      z = rad * Math.cos(ph);
+      tempK = 3200 + Math.pow(rng(), 1.7) * 17000;
+    }
+  } else if (scale === "spiralarm") {
+    const p = rng();
+    if (p < 0.22) {
+      // 3D Radcliffe Wave OB nurseries
+      const u = -1 + 2 * rng();
+      x = -u * (state.pitchTwist ? 78 : 34) + gaussRand(rng) * 9.5;
+      y = u * 165 + gaussRand(rng) * 11.0;
+      z = Math.exp(-0.55 * u * u) * Math.sin(u * Math.PI * 2.15) * (15.0 * state.radZ) + gaussRand(rng) * 5.0;
+      tempK = 9500 + rng() * 21000; mag = Math.min(1, mag * 1.28);
+    } else {
+      const armPick = p < 0.64 ? 0 : (p < 0.82 ? -116 : 112);
+      const s = -195 + rng() * 390;
+      x = armPick + s * Math.sin(-0.20) + 0.0005 * s * s + gaussRand(rng) * 26;
+      y = s + gaussRand(rng) * 18;
+      z = gaussRand(rng) * 14;
+      tempK = 3400 + Math.pow(rng(), 1.65) * 16500;
+    }
   } else if (scale === "orion") {
     // Linear Orion Spur (1,800 ly) — OB1 association, M42 core, Pleiades, galactic band
     const p = rng();
@@ -2085,6 +2552,920 @@ function drawCircle3D(r, zOff, stroke, dash, lw) {
   }
   ctx.stroke();
   ctx.restore();
+}
+
+
+const SCALE_ORDER = ["cislunar", "solar", "neighbors", "local", "orion", "spiralarm", "galactic", "universe"];
+const SCALE_RADIUS_CM = {
+  cislunar: 5.2e10,
+  solar: 7.48e14,
+  neighbors: 1.42e19,
+  local: 6.15e19,
+  orion: 1.70e21,
+  spiralarm: 9.46e21,
+  galactic: 4.73e22,
+  universe: 4.40e28
+};
+
+SCALES.cislunar = {
+  name: "Cislunar (Earth-Moon L1-L5)",
+  unit: "km",
+  omega: 0.024,
+  soft: 7.5,
+  zoomInit: 0.96,
+  masses: () => getCislunarMasses(),
+  nodes: () => getCislunarMasses(),
+  shells: []
+};
+SCALES.neighbors = {
+  name: "Nearby Systems (15 ly + Exo)",
+  unit: "ly",
+  omega: 0.0016,
+  soft: 11.5,
+  zoomInit: 0.94,
+  masses: () => getNeighborsMasses(),
+  nodes: () => getNeighborsMasses(),
+  shells: []
+};
+SCALES.spiralarm = {
+  name: "Orion-Cygnus Arm (10 kly)",
+  unit: "ly",
+  omega: 0.0052,
+  soft: 16.5,
+  zoomInit: 0.92,
+  masses: () => getSpiralArmMasses(),
+  nodes: () => getSpiralArmMasses(),
+  shells: []
+};
+
+function safeRadialGrad(c2d, x, y, r0, r1, col0, col1) {
+  if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(r1) || r1 <= 0) return col0 || "#38bdf8";
+  const g = c2d.createRadialGradient(x, y, Math.max(0, r0), x, y, Math.max(0.5, r1));
+  g.addColorStop(0, col0 || "#38bdf8");
+  g.addColorStop(1, col1 || "rgba(0,0,0,0)");
+  return g;
+}
+
+// Exact Z[sqrt(3)] = [a, b] -> a + b*sqrt(3) Arithmetic for BatchK/Q78 & Q80 D6h 12-Sector Ring
+const Q78_COS2 = [[2,0],[0,1],[1,0],[0,0],[-1,0],[0,-1],[-2,0],[0,-1],[-1,0],[0,0],[1,0],[0,1]];
+const Q78_SIN2 = [[0,0],[1,0],[0,1],[2,0],[0,1],[1,0],[0,0],[-1,0],[0,-1],[-2,0],[0,-1],[-1,0]];
+const z3Add = (u, v) => [u[0] + v[0], u[1] + v[1]];
+const z3Sub = (u, v) => [u[0] - v[0], u[1] - v[1]];
+const z3Mul = (u, v) => [u[0]*v[0] + 3*u[1]*v[1], u[0]*v[1] + u[1]*v[0]];
+const q78Faults = new Set();
+
+function evalQ78GramDet(faultSet) {
+  const G = [[[0,0],[0,0],[0,0]], [[0,0],[0,0],[0,0]], [[0,0],[0,0],[0,0]]];
+  for (let j = 0; j < 12; j++) {
+    if (faultSet.has(j)) continue;
+    const w = [[1, 0], Q78_COS2[j], Q78_SIN2[j]];
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) G[r][c] = z3Add(G[r][c], z3Mul(w[r], w[c]));
+    }
+  }
+  const t0 = z3Mul(G[0][0], z3Sub(z3Mul(G[1][1], G[2][2]), z3Mul(G[1][2], G[2][1])));
+  const t1 = z3Mul(G[0][1], z3Sub(z3Mul(G[1][0], G[2][2]), z3Mul(G[1][2], G[2][0])));
+  const t2 = z3Mul(G[0][2], z3Sub(z3Mul(G[1][0], G[2][1]), z3Mul(G[1][1], G[2][0])));
+  const det = z3Add(z3Sub(t0, t1), t2);
+  const norm = det[0]*det[0] - 3*det[1]*det[1];
+  const valApprox = det[0] + det[1] * Math.sqrt(3);
+  return { det, norm, valApprox, survivors: 12 - faultSet.size };
+}
+
+let cachedFtle = [];
+
+function computeFtleRidges(masses, soft, omega) {
+  const ridges = [];
+  if (!state.layers.ftle) return ridges;
+  const N = 26;
+  const span = 188;
+  const dt = 2.6;
+  const steps = 6;
+  const flowX = new Float32Array((N + 1) * (N + 1));
+  const flowY = new Float32Array((N + 1) * (N + 1));
+  for (let iy = 0; iy <= N; iy++) {
+    const y0 = -span + (2 * span * iy) / N;
+    for (let ix = 0; ix <= N; ix++) {
+      const x0 = -span + (2 * span * ix) / N;
+      let x = x0, y = y0;
+      for (let s = 0; s < steps; s++) {
+        const ev = evalPotGradHess(x, y, 0, masses, soft, omega);
+        const gn = Math.hypot(ev.gx, ev.gy) + 1e-6;
+        // Hamiltonian + Coriolis drift velocity proxy in rotating frame
+        const vx = -ev.gx / Math.sqrt(gn) + omega * y * 0.45;
+        const vy = -ev.gy / Math.sqrt(gn) - omega * x * 0.45;
+        x += vx * dt;
+        y += vy * dt;
+      }
+      flowX[iy * (N + 1) + ix] = x;
+      flowY[iy * (N + 1) + ix] = y;
+    }
+  }
+  const dx0 = (4 * span) / N;
+  const vals = new Float32Array((N - 1) * (N - 1));
+  let vSum = 0, vCnt = 0;
+  for (let iy = 1; iy < N; iy++) {
+    for (let ix = 1; ix < N; ix++) {
+      const idxL = iy * (N + 1) + (ix - 1), idxR = iy * (N + 1) + (ix + 1);
+      const idxD = (iy - 1) * (N + 1) + ix, idxU = (iy + 1) * (N + 1) + ix;
+      const j11 = (flowX[idxR] - flowX[idxL]) / dx0;
+      const j12 = (flowX[idxU] - flowX[idxD]) / dx0;
+      const j21 = (flowY[idxR] - flowY[idxL]) / dx0;
+      const j22 = (flowY[idxU] - flowY[idxD]) / dx0;
+      const c11 = j11 * j11 + j21 * j21;
+      const c22 = j12 * j12 + j22 * j22;
+      const c12 = j11 * j12 + j21 * j22;
+      const tr = c11 + c22;
+      const disc = Math.sqrt(Math.max(0, (c11 - c22) * (c11 - c22) + 4 * c12 * c12));
+      const lamMax = Math.max(1e-6, 0.5 * (tr + disc));
+      const ftle = Math.log(Math.sqrt(lamMax)) / (steps * dt);
+      vals[(iy - 1) * (N - 1) + (ix - 1)] = ftle;
+      vSum += ftle; vCnt++;
+    }
+  }
+  const mean = vSum / Math.max(1, vCnt);
+  for (let iy = 1; iy < N; iy++) {
+    const y0 = -span + (2 * span * iy) / N;
+    for (let ix = 1; ix < N; ix++) {
+      const x0 = -span + (2 * span * ix) / N;
+      const v = vals[(iy - 1) * (N - 1) + (ix - 1)];
+      if (v > mean * 1.32 && Math.hypot(x0, y0) < 196) {
+        const ang = Math.atan2(y0, x0) + Math.PI * 0.5;
+        ridges.push({ x: x0, y: y0, ang, strength: Math.min(1, (v - mean) / Math.max(0.02, Math.abs(mean) + 0.05)) });
+      }
+    }
+  }
+  return ridges;
+}
+
+function updateScaleRuler() {
+  const bar = document.getElementById("scaleRulerBar");
+  if (!bar) return;
+  bar.classList.toggle("show", !!state.layers.scaleRuler && !state.cinema);
+  if (!state.layers.scaleRuler) return;
+  let rCm = SCALE_RADIUS_CM[state.scale] || 4.73e22;
+  if (state.scale === "cislunar" && state.cisWide) rCm = 1.8e11;
+  if (state.scale === "neighbors" && state.exoHost && EXO_HOSTS[state.exoHost]) {
+    rCm = EXO_HOSTS[state.exoHost].maxAu * 1.496e13;
+  }
+  rCm = rCm / Math.max(0.25, state.zoom);
+  const u = rCm / (2 * CONST.ELL_STAR_CM);
+  const nEff = Math.log(rCm / CONST.ELL_STAR_CM) / (CONST.L_STAR * 0.5);
+  const log10DeltaG = (Math.log(2 / Math.sqrt(Math.PI)) + Math.log(u) - u * u) / Math.LN10;
+  document.getElementById("srSpan").textContent = SCALES[state.scale].name.split("(")[0].trim();
+  document.getElementById("srU").textContent = u.toExponential(2);
+  document.getElementById("srNeff").textContent = nEff.toFixed(2);
+  const expAbs = Math.abs(log10DeltaG).toExponential(2);
+  document.getElementById("srDeltaG").textContent = `10^(-${expAbs}) = 0`;
+}
+
+function updateContextualDrillPill() {
+  const pill = document.getElementById("drillPill");
+  if (!pill) return;
+  let label = "", action = null;
+  if (state.scale === "cislunar") {
+    label = "\u2190 Back to Solar 50 AU [Bksp]";
+    action = () => setScale("solar");
+  } else if (state.scale === "neighbors" && state.exoHost) {
+    label = "\u2190 Exit Planetary Sub-Zoom [Bksp]";
+    action = () => { state.exoHost = ""; document.getElementById("selExoHost").value = ""; setScale("neighbors"); };
+  } else if (state.scale === "solar" && state.zoom > 1.75) {
+    label = "Enter Cislunar Earth-Moon View \u21B5";
+    action = () => setScale("cislunar");
+  } else if (state.scale === "neighbors" && !state.exoHost && state.selected && state.selected.obj && state.selected.obj.exoKey) {
+    const k = state.selected.obj.exoKey;
+    label = `Inspect ${EXO_HOSTS[k].name.split("(")[0].trim()} \u21B5`;
+    action = () => { state.exoHost = k; document.getElementById("selExoHost").value = k; setScale("neighbors"); };
+  } else if (state.scale === "galactic" && state.zoom > 1.65) {
+    label = "Enter Orion-Cygnus Spiral Arm (10 kly) \u21B5";
+    action = () => setScale("spiralarm");
+  } else if (state.scale === "spiralarm" && state.zoom > 1.85) {
+    label = "Drill into Linear Orion (1,800 ly) \u21B5";
+    action = () => setScale("orion");
+  }
+  pill._act = action;
+  if (action && !state.cinema) {
+    pill.textContent = label;
+    pill.classList.add("show");
+  } else {
+    pill.classList.remove("show");
+  }
+}
+
+function drawExtraChannels2D() {
+  // --- A. SCALE-SPECIFIC BASELINES (Cislunar, Live Solar Trojans, Neighbors Sub-Zoom, Spiral Arm Radcliffe) ---
+  if (state.scale === "cislunar") {
+    const earth = cachedMasses[0], moon = cachedMasses[1];
+    if (earth && moon) {
+      // EMB Crosshair
+      const pEmb = project3D(0, 0, 0);
+      if (pEmb) {
+        ctx.save();
+        ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(pEmb.sx - 6, pEmb.sy); ctx.lineTo(pEmb.sx + 6, pEmb.sy);
+        ctx.moveTo(pEmb.sx, pEmb.sy - 6); ctx.lineTo(pEmb.sx, pEmb.sy + 6); ctx.stroke();
+        if (state.layers.labels) {
+          ctx.font = "700 9px ui-monospace, monospace"; ctx.fillStyle = "#f59e0b";
+          ctx.fillText("EMB (0.732 R_E)", pEmb.sx + 7, pEmb.sy - 5);
+        }
+        ctx.restore();
+      }
+      // Lunar eccentric orbit & L4/L5 Kordylewski dust libration clouds + Artemis L2 NRHO
+      const kmPerU = state.cisWide ? 10000.0 : 3333.33;
+      const dEM = 384400.0 / kmPerU;
+      if (state.layers.orbits) {
+        drawCircle3D(dEM * 0.988, 0, "rgba(226, 232, 240, 0.34)", [4, 3], 1.2);
+      }
+      const mAng = Math.atan2(moon.y, moon.x);
+      for (const sgn of [1, -1]) {
+        const ka = mAng + sgn * (Math.PI / 3);
+        const kp = project3D(dEM * Math.cos(ka), dEM * Math.sin(ka), 0);
+        if (kp) {
+          ctx.save();
+          ctx.fillStyle = safeRadialGrad(ctx, kp.sx, kp.sy, 0, 18, "rgba(245,158,11,0.26)", "rgba(0,0,0,0)");
+          ctx.beginPath(); ctx.arc(kp.sx, kp.sy, 18, 0, Math.PI * 2); ctx.fill();
+          if (state.layers.labels) {
+            ctx.font = "600 8.5px ui-monospace, monospace"; ctx.fillStyle = "rgba(251,191,36,0.85)";
+            ctx.fillText(sgn > 0 ? "L4 Kordylewski Dust" : "L5 Kordylewski Dust", kp.sx + 8, kp.sy - 6);
+          }
+          ctx.restore();
+        }
+      }
+      // Artemis Near-Rectilinear Halo Orbit (NRHO) vertical loop at EM L2
+      const l2x = (448900.0 / kmPerU) * Math.cos(mAng), l2y = (448900.0 / kmPerU) * Math.sin(mAng);
+      ctx.save(); ctx.strokeStyle = "rgba(52, 211, 153, 0.82)"; ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      for (let i = 0; i <= 36; i++) {
+        const th = (i / 36) * Math.PI * 2;
+        const rx = l2x + 3.5 * Math.cos(th) * (-Math.sin(mAng));
+        const ry = l2y + 3.5 * Math.cos(th) * (Math.cos(mAng));
+        const rz = -7.0 + 9.5 * Math.sin(th);
+        const pr = project3D(rx, ry, rz);
+        if (pr) { if (i === 0) ctx.moveTo(pr.sx, pr.sy); else ctx.lineTo(pr.sx, pr.sy); }
+      }
+      ctx.stroke();
+      const pArt = project3D(l2x, l2y, -15);
+      if (pArt && state.layers.labels && state.layers.missions) {
+        ctx.font = "700 9px ui-monospace, monospace"; ctx.fillStyle = "#34d399";
+        ctx.fillText("Artemis NRHO / Queqiao (EM L2)", pArt.sx + 5, pArt.sy + 3);
+      }
+      ctx.restore();
+      // Extended 1.8M km Sun-Earth L1 (IMAP) & L2 (JWST, Roman, Euclid)
+      if (state.cisWide && state.layers.missions) {
+        const sAng = -0.35;
+        const sePts = [
+          { id: "se_l1_imap", name: "Sun-Earth L1: NASA IMAP / DSCOVR (1.48M km)", r: -148.0, col: "#2dd4bf" },
+          { id: "se_l2_roman", name: "Sun-Earth L2: JWST + Nancy Grace Roman + Euclid (1.51M km)", r: 151.0, col: "#fbbf24" }
+        ];
+        for (const sp of sePts) {
+          const sx = sp.r * Math.cos(sAng), sy = sp.r * Math.sin(sAng);
+          drawCircle3D(Math.abs(sp.r), 0, "rgba(56,189,248,0.16)", [5, 5], 0.9);
+          const pr = project3D(sx, sy, 0);
+          if (pr) {
+            ctx.save(); ctx.strokeStyle = sp.col; ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.ellipse(pr.sx, pr.sy, 11, 6, 0.4, 0, Math.PI * 2); ctx.stroke();
+            ctx.fillStyle = sp.col; ctx.beginPath(); ctx.arc(pr.sx, pr.sy, 3.8, 0, Math.PI * 2); ctx.fill();
+            if (state.layers.labels) {
+              ctx.font = "700 9.2px ui-monospace, monospace"; ctx.fillText(sp.name, pr.sx + 10, pr.sy - 4);
+            }
+            ctx.restore();
+            clickTargets.push({ sx: pr.sx, sy: pr.sy, r: 12, kind: "mission", obj: { name: sp.name, x: sx, y: sy, z: 0, info: "1.5M km Sun-Earth collinear Lagrange halo orbit (~4x farther than the Moon's orbit). Roman entered L2 orbit Dec 8, 2026; IMAP released first heliosphere maps Dec 8, 2026." } });
+          }
+        }
+      }
+    }
+  }
+
+  // Live Co-Orbiting Jupiter L4/L5 Trojans & Saturn L4 Trojan 2019 UO14 on Solar 50 AU
+  if (state.scale === "solar" && state.layers.orbits) {
+    const jup = cachedMasses.find(m => m.id === "jupiter");
+    const sat = cachedMasses.find(m => m.id === "saturn");
+    if (jup) {
+      const trRng = mulberry32(202610);
+      ctx.save();
+      ctx.fillStyle = "rgba(16, 185, 129, 0.62)";
+      for (let i = 0; i < 160; i++) {
+        const sgn = i < 92 ? 1 : -1;
+        const a = jup.ang + sgn * (Math.PI / 3) + (trRng() - 0.5) * 0.46;
+        const rr = jup.r + (trRng() - 0.5) * 9.0;
+        const zz = (trRng() - 0.5) * 6.0;
+        const pr = project3D(rr * Math.cos(a), rr * Math.sin(a), zz);
+        if (pr) ctx.fillRect(pr.sx - 1.1, pr.sy - 1.1, 2.2, 2.2);
+      }
+      ctx.restore();
+    }
+    if (sat && (state.layers.rubinKuiper || state.solarFrame === "saturn")) {
+      const uoAng = sat.ang + Math.PI / 3;
+      const pr = project3D(sat.r * Math.cos(uoAng), sat.r * Math.sin(uoAng), 8.0);
+      if (pr) {
+        ctx.save();
+        ctx.strokeStyle = "#fcd34d"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(pr.sx, pr.sy, 5.0, 0, Math.PI * 2); ctx.stroke();
+        if (state.layers.labels) {
+          ctx.font = "700 9px ui-monospace, monospace"; ctx.fillStyle = "#fcd34d";
+          ctx.fillText("2019 UO14 (Saturn L4)", pr.sx + 7, pr.sy - 3);
+        }
+        ctx.restore();
+      }
+    }
+  }
+
+  // Neighbors 15 ly Proper-Motion Vectors OR Exoplanet Sub-Zoom HZ & Tidal-Lock Rings
+  if (state.scale === "neighbors") {
+    if (state.exoHost && EXO_HOSTS[state.exoHost]) {
+      const sys = EXO_HOSTS[state.exoHost];
+      const mapR = (au) => 28 + 158 * Math.pow(au / sys.maxAu, 0.52);
+      if (state.layers.orbits) {
+        drawCircle3D(mapR(sys.hz[0]), 0, "rgba(16, 185, 129, 0.42)", null, 2.6);
+        drawCircle3D(mapR(sys.hz[1]), 0, "rgba(16, 185, 129, 0.30)", [4, 3], 1.4);
+        drawCircle3D(mapR(Math.min(sys.maxAu, sys.lockAu)), 0, "rgba(244, 63, 94, 0.40)", [2, 3], 1.2);
+        for (let i = 1; i < cachedMasses.length; i++) {
+          const pm = cachedMasses[i];
+          ctx.save(); ctx.strokeStyle = "rgba(148,163,184,0.34)"; ctx.lineWidth = 1.0;
+          ctx.beginPath();
+          for (let k = 0; k <= 64; k++) {
+            const a = (k / 64) * Math.PI * 2;
+            const rr = pm.r * (1 - pm.ecc * pm.ecc) / (1 + pm.ecc * Math.cos(a));
+            const pr = project3D(rr * Math.cos(a), rr * Math.sin(a), 0);
+            if (pr) { if (k === 0) ctx.moveTo(pr.sx, pr.sy); else ctx.lineTo(pr.sx, pr.sy); }
+          }
+          ctx.stroke(); ctx.restore();
+        }
+      }
+    } else if (state.layers.orbits) {
+      drawCircle3D(5 * 13.5, 0, "rgba(56,189,248,0.20)", [4, 4], 0.9);
+      drawCircle3D(10 * 13.5, 0, "rgba(16,185,129,0.20)", [4, 4], 0.9);
+      drawCircle3D(15 * 13.5, 0, "rgba(245,158,11,0.20)", [6, 5], 0.9);
+    }
+  }
+
+  // Spiral Arm (10 kly): 3D Radcliffe Wave, The Split, Neighboring Arm Spines & Pitch-Angle Twist
+  if (state.scale === "spiralarm") {
+    ctx.save();
+    // Orion-Cygnus, Perseus & Sagittarius-Carina spiral corridors
+    const arms = [
+      { name: "Orion-Cygnus Local Arm (-11.5 deg)", dx: 0, col: "rgba(56,189,248,0.28)", pitch: -0.20, lw: 14 },
+      { name: "Perseus Arm (Outer)", dx: -116, col: "rgba(96,165,250,0.22)", pitch: -0.19, lw: 12 },
+      { name: "Sagittarius-Carina Arm (Inner)", dx: 112, col: "rgba(245,158,11,0.22)", pitch: -0.21, lw: 12 }
+    ];
+    for (const ar of arms) {
+      ctx.strokeStyle = ar.col; ctx.lineWidth = ar.lw; ctx.lineCap = "round";
+      ctx.beginPath();
+      for (let i = 0; i <= 40; i++) {
+        const s = -185 + (370 * i) / 40;
+        const x = ar.dx + s * Math.sin(ar.pitch) + 0.0005 * s * s;
+        const pr = project3D(x, s, 0);
+        if (pr) { if (i === 0) ctx.moveTo(pr.sx, pr.sy); else ctx.lineTo(pr.sx, pr.sy); }
+      }
+      ctx.stroke();
+    }
+    // Coherent 9,000-ly 3D Undulating Radcliffe Wave (+-500 ly damped sine)
+    ctx.strokeStyle = "rgba(45, 212, 191, 0.92)"; ctx.lineWidth = 2.8;
+    ctx.beginPath();
+    for (let i = 0; i <= 84; i++) {
+      const u = -1 + (2 * i) / 84; // -4,500 ly .. +4,500 ly
+      const y = u * 165;
+      const x = -u * (state.pitchTwist ? 78 : 34); // -27.5 deg Radcliffe pitch twist vs -11.5 deg stellar arm
+      const z = Math.exp(-0.55 * u * u) * Math.sin(u * Math.PI * 2.15) * (15.0 * state.radZ);
+      const pr = project3D(x, y, z);
+      if (pr) { if (i === 0) ctx.moveTo(pr.sx, pr.sy); else ctx.lineTo(pr.sx, pr.sy); }
+    }
+    ctx.stroke();
+    // Counter-angled 'Split' Spur
+    ctx.strokeStyle = "rgba(168, 85, 247, 0.68)"; ctx.lineWidth = 2.0; ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    for (let i = 0; i <= 28; i++) {
+      const u = i / 28;
+      const pr = project3D(6 + u * 68, -75 + u * 135, -3 + 4 * Math.sin(u * Math.PI));
+      if (pr) { if (i === 0) ctx.moveTo(pr.sx, pr.sy); else ctx.lineTo(pr.sx, pr.sy); }
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+    if (state.pitchTwist && state.layers.labels) {
+      const pTw = project3D(-65, 138, 14 * state.radZ);
+      if (pTw) {
+        ctx.font = "700 9.2px ui-monospace, monospace"; ctx.fillStyle = "#2dd4bf";
+        ctx.fillText("3D Radcliffe Wave (-27.5 deg Gas vs -11.5 deg Arm)", pTw.sx + 4, pTw.sy - 4);
+      }
+    }
+    ctx.restore();
+  }
+
+  // --- B. CHANNEL I: DERIVED DYNAMICS (FTLE, Light-Cone & dt, 3D Roche/Oort, GW/PTA Mesh) ---
+  if (state.layers.ftle && cachedFtle.length) {
+    ctx.save();
+    for (const r of cachedFtle) {
+      const len = 4.5 + r.strength * 7.5;
+      const dx = Math.cos(r.ang) * len, dy = Math.sin(r.ang) * len;
+      const p1 = project3D(r.x - dx, r.y - dy, 0), p2 = project3D(r.x + dx, r.y + dy, 0);
+      if (!p1 || !p2) continue;
+      ctx.strokeStyle = `rgba(245, 158, 11, ${(0.30 + r.strength * 0.55).toFixed(2)})`;
+      ctx.lineWidth = 1.45;
+      ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  if (state.layers.lightCone) {
+    const lcMap = {
+      cislunar: [[state.cisWide ? 30.0 : 90.0, "1.0 Light-Sec"], [state.cisWide ? 38.4 : 115.3, "1.28 s Lunar Echo"]],
+      solar: [[47, "8.3 Light-Min (1 AU)"], [102, "43.2 Light-Min (Jup)"], [180, "4.15 Light-Hr (Nep)"], [218, "24.0 Light-Hr (Voyager 1)"]],
+      neighbors: [[4.25 * 13.5, "4.25 yr (Proxima)"], [10 * 13.5, "10.0 yr Radar Sphere"], [15 * 13.5, "15.0 yr Lookback"]],
+      local: [[30 * 3.0, "30 yr Isochrone"], [65 * 2.8, "65 yr Bubble Shell"]],
+      orion: [[65, "550 yr (Betelgeuse Light-Cone)"], [135, "1,344 yr (M42 Lookback)"]],
+      spiralarm: [[66, "3,000 yr Isochrone"], [155, "7,500 yr Spiral Lookback"]],
+      galactic: [[96, "26.6 kyr Sgr A* Light-Time"], [185, "50 kyr Disk Light-Cone"]],
+      universe: [[138, "z = 1.6 Angular-Diameter Turnaround (~9.6 Gly lookback)"]]
+    };
+    const rings = lcMap[state.scale] || [];
+    for (const [rr, lbl] of rings) {
+      drawCircle3D(rr, 0, "rgba(250, 204, 21, 0.58)", [2, 4], 1.35);
+      const lp = project3D(rr * 0.707, -rr * 0.707, 0);
+      if (lp && state.layers.labels) {
+        ctx.font = "700 8.8px ui-monospace, monospace"; ctx.fillStyle = "#fde047";
+        ctx.fillText("\u25CE " + lbl, lp.sx + 4, lp.sy + 3);
+      }
+    }
+    // Barnard's Star -50..+100 kyr trajectory arc on Neighbors 15 ly
+    if (state.scale === "neighbors" && !state.exoHost) {
+      const bRow = NEIGHBOR_RAW[3];
+      ctx.save(); ctx.strokeStyle = "rgba(251, 113, 133, 0.82)"; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      for (let tk = -40; tk <= 80; tk += 4) {
+        const sc = 13.5, k2l = 1.022712e-3;
+        const pr = project3D((bRow[2] + bRow[7]*tk*k2l)*sc, (bRow[3] + bRow[8]*tk*k2l)*sc, (bRow[4] + bRow[9]*tk*k2l)*sc);
+        if (pr) { if (tk === -40) ctx.moveTo(pr.sx, pr.sy); else ctx.lineTo(pr.sx, pr.sy); }
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+      const pMin = project3D((bRow[2] + bRow[7]*9.8*1.0227e-3)*13.5, (bRow[3] + bRow[8]*9.8*1.0227e-3)*13.5, (bRow[4] + bRow[9]*9.8*1.0227e-3)*13.5);
+      if (pMin && state.layers.labels) {
+        ctx.fillStyle = "#fb7185"; ctx.beginPath(); ctx.arc(pMin.sx, pMin.sy, 3.4, 0, Math.PI * 2); ctx.fill();
+        ctx.font = "700 8.8px ui-monospace, monospace"; ctx.fillText("Barnard Min (~3.75 ly @ +9.8 kyr)", pMin.sx + 6, pMin.sy - 4);
+      }
+      ctx.restore();
+    }
+  }
+
+  if (state.layers.tidal3D) {
+    if (state.scale === "cislunar") {
+      const rRoche = 18470.0 / (state.cisWide ? 10000.0 : 3333.33);
+      drawWireSphere(Math.max(5.5, rRoche), "#fb7185", "Earth Fluid Roche Limit (18,470 km)", 0.42);
+    } else if (state.scale === "neighbors" && !state.exoHost) {
+      drawWireSphere(2.15 * 13.5, "#10b981", "Sun-Alpha Cen Oort Tidal Watershed (~2.15 ly)", 0.34);
+    } else if (state.scale === "neighbors" && state.exoHost) {
+      drawWireSphere(32, "#fb7185", "Stellar Roche Tidal-Disruption Envelope", 0.38);
+    } else {
+      drawWireSphere(62, "#10b981", "3D Tidal Hessian Eigen-Surface", 0.24);
+    }
+  }
+
+  if (state.layers.gwMesh && (state.scale === "spiralarm" || state.scale === "galactic" || state.scale === "orion" || state.scale === "universe")) {
+    ctx.save();
+    if (state.scale === "spiralarm" || state.scale === "galactic") {
+      // NANOGrav/IPTA 24-Pulsar Hellings-Downs Quadrupole Correlation Arcs
+      const pts = PTA_PULSARS.map(p => {
+        const x = state.scale === "spiralarm" ? p.sx : p.gx;
+        const y = state.scale === "spiralarm" ? p.sy : p.gy;
+        const z = state.scale === "spiralarm" ? p.sz : p.gz;
+        return { p, pr: project3D(x, y, z), x, y, z };
+      });
+      ctx.lineWidth = 0.85;
+      for (let i = 0; i < pts.length; i++) {
+        if (!pts[i].pr) continue;
+        const j = (i + 5) % pts.length;
+        if (pts[j].pr) {
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.30)";
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.moveTo(pts[i].pr.sx, pts[i].pr.sy); ctx.lineTo(pts[j].pr.sx, pts[j].pr.sy); ctx.stroke();
+        }
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath(); ctx.arc(pts[i].pr.sx, pts[i].pr.sy, 2.5, 0, Math.PI * 2); ctx.fill();
+      }
+      // mHz LISA wavefield around Gaia BH4 (1.88-day binary)
+      const bh4 = GAIA_DR4_BHS.find(b => b.id === "gaia_bh4");
+      if (bh4 && state.scale === "galactic") {
+        const p4 = project3D(bh4.galX, bh4.galY, bh4.galZ);
+        if (p4) {
+          ctx.strokeStyle = "rgba(244, 63, 94, 0.65)"; ctx.lineWidth = 1.2;
+          for (const rr of [10, 17, 24]) { ctx.beginPath(); ctx.arc(p4.sx, p4.sy, rr, 0, Math.PI * 2); ctx.stroke(); }
+        }
+      }
+    } else if (state.scale === "universe") {
+      drawWireSphere(114, "#38bdf8", "PTA nHz SMBHB Hellings-Downs Quadrupole Sky + GW250114", 0.28);
+    }
+    ctx.restore();
+  }
+
+  // --- C. CHANNEL II: LATE-2026 EMPIRICAL LAYERS (IMAP Windsock/LIC, Rubin 2026 ED138, Gaia Wobble/Streams, DESI BAO/Flows) ---
+  if (state.layers.imapHelio && (state.scale === "solar" || state.scale === "neighbors" || state.scale === "local")) {
+    ctx.save();
+    if (state.scale === "solar") {
+      // Dec 8, 2026 NASA IMAP Elongated Windsock Heliosphere, Narrow ENA Ribbon, Central Heliotail & Edge Vortex Filament
+      ctx.strokeStyle = "rgba(45, 212, 191, 0.62)"; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let i = 0; i <= 72; i++) {
+        const a = (i / 72) * Math.PI * 2;
+        // Windsock stretched toward heliotail (-X/+Y)
+        const stretch = 1.0 + 0.34 * Math.max(0, -Math.cos(a - 0.55));
+        const r = 192 * stretch;
+        const pr = project3D(r * Math.cos(a) - 24 * Math.cos(0.55), r * Math.sin(a) - 24 * Math.sin(0.55), 14 * Math.sin(a * 2));
+        if (pr) { if (i === 0) ctx.moveTo(pr.sx, pr.sy); else ctx.lineTo(pr.sx, pr.sy); }
+      }
+      ctx.stroke();
+      // Narrow ENA Interstellar B-Field Ribbon
+      ctx.strokeStyle = "rgba(244, 114, 182, 0.85)"; ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      for (let i = 0; i <= 40; i++) {
+        const t = -1.1 + (2.2 * i) / 40;
+        const pr = project3D(178 * Math.cos(t + 0.5), 178 * Math.sin(t + 0.5), 58 * Math.sin(t * 1.3) + 22);
+        if (pr) { if (i === 0) ctx.moveTo(pr.sx, pr.sy); else ctx.lineTo(pr.sx, pr.sy); }
+      }
+      ctx.stroke();
+      const pRib = project3D(145, 118, 44);
+      if (pRib && state.layers.labels) {
+        ctx.font = "700 9px ui-monospace, monospace"; ctx.fillStyle = "#f472b6";
+        ctx.fillText("IMAP Dec 2026 Narrow ENA Ribbon & Windsock Tail", pRib.sx + 4, pRib.sy - 4);
+      }
+    } else {
+      // IMAP Local Interstellar Cloud (LIC) cap G-Cloud Overlap & Solar Drift Vector
+      const rC = state.scale === "neighbors" ? 58 : 34;
+      const pLic = project3D(-rC * 0.45, rC * 0.25, 0), pGc = project3D(rC * 0.52, -rC * 0.22, 0);
+      drawCircle3D(rC, 4, "rgba(45, 212, 191, 0.52)", [5, 3], 1.4);
+      drawCircle3D(rC * 0.92, -4, "rgba(251, 191, 36, 0.48)", [3, 3], 1.4);
+      if (pLic && pGc && state.layers.labels) {
+        ctx.font = "700 9px ui-monospace, monospace";
+        ctx.fillStyle = "#2dd4bf"; ctx.fillText("IMAP LIC Overlap", pLic.sx - 28, pLic.sy - rC * 0.4);
+        ctx.fillStyle = "#fbbf24"; ctx.fillText("G-Cloud Interface", pGc.sx + 8, pGc.sy + rC * 0.4);
+      }
+    }
+    ctx.restore();
+  }
+
+  if (state.layers.rubinKuiper && state.scale === "solar") {
+    // Neptune 3:2 (Plutinos 39.4 AU), 12:7 (Rubin 2026 ED138 43.1 AU) & 2:1 (Twotinos 47.8 AU) resonant ridges
+    drawCircle3D(198, 0, "rgba(196, 181, 253, 0.45)", [3, 3], 1.3);
+    drawCircle3D(205, 0, "rgba(253, 164, 175, 0.72)", [6, 3], 1.8);
+    drawCircle3D(212, 0, "rgba(96, 165, 250, 0.45)", [2, 4], 1.3);
+    const ed = cachedMasses.find(m => m.id === "ed138");
+    if (ed) {
+      const pr = project3D(ed.x, ed.y, ed.z);
+      if (pr) {
+        ctx.save(); ctx.strokeStyle = "#fda4af"; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.arc(pr.sx, pr.sy, 9.5, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+    }
+  }
+
+  if (state.layers.gaiaWobble && (state.scale === "orion" || state.scale === "galactic" || state.scale === "spiralarm")) {
+    ctx.save();
+    if (state.scale === "orion") {
+      // Gaia BH21 6.461 mas astrometric WD photocentre wobble ellipse (172.78 d)
+      const p21 = project3D(48, -26, 10);
+      if (p21) {
+        ctx.strokeStyle = "#f43f5e"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.ellipse(p21.sx, p21.sy, 18, 13, 0.35, 0, Math.PI * 2); ctx.stroke();
+        const wa = state.simTime * 2.2;
+        ctx.fillStyle = "#e2e8f0";
+        ctx.beginPath(); ctx.arc(p21.sx + 18 * Math.cos(wa), p21.sy + 13 * Math.sin(wa), 2.8, 0, Math.PI * 2); ctx.fill();
+        if (state.layers.labels) {
+          ctx.font = "700 8.8px ui-monospace, monospace"; ctx.fillStyle = "#fda4af";
+          ctx.fillText("BH21 6.46 mas WD Wobble (10.24+0.37 Msun, 172.8 d)", p21.sx + 20, p21.sy + 14);
+        }
+      }
+    } else if (state.scale === "galactic") {
+      // Milky Way Halo Stellar Streams (Sagittarius Polar Stream, GD-1, Palomar 5)
+      const streams = [
+        { name: "Sagittarius Polar Tidal Stream", r: 162, inc: 1.38, col: "rgba(192, 132, 252, 0.62)" },
+        { name: "GD-1 Cold Dark-Halo Stream", r: 128, inc: 0.92, col: "rgba(56, 189, 248, 0.58)" },
+        { name: "Palomar 5 Tidal Tails", r: 108, inc: 1.12, col: "rgba(52, 211, 153, 0.55)" }
+      ];
+      for (const st of streams) {
+        ctx.strokeStyle = st.col; ctx.lineWidth = 1.7; ctx.setLineDash([5, 3]);
+        ctx.beginPath();
+        for (let i = 0; i <= 48; i++) {
+          const th = -1.6 + (3.2 * i) / 48;
+          const x = st.r * Math.cos(th), y = st.r * Math.sin(th) * Math.cos(st.inc), z = st.r * Math.sin(th) * Math.sin(st.inc);
+          const pr = project3D(x, y, z);
+          if (pr) { if (i === 0) ctx.moveTo(pr.sx, pr.sy); else ctx.lineTo(pr.sx, pr.sy); }
+        }
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+    }
+    ctx.restore();
+  }
+
+  if (state.layers.desiFlows && state.scale === "universe") {
+    // DESI DR2 BAO Standard-Ruler Shells (r_d = 150 Mpc) & Laniakea -> Shapley / Dipole Repeller Flows
+    drawWireSphere(82, "#34d399", "DESI DR2 BGS/LRG BAO Ruler (r_d = 149.8 Mpc)", 0.25);
+    drawWireSphere(188, "#2dd4bf", "DESI DR2 Ly-alpha BAO Shell (z = 2.3)", 0.22);
+    ctx.save(); ctx.strokeStyle = "rgba(251, 113, 133, 0.72)"; ctx.lineWidth = 1.6;
+    const dipole = [-86, 52, 18], shap = [112, -62, -20];
+    for (let k = -2; k <= 2; k++) {
+      ctx.beginPath();
+      for (let i = 0; i <= 24; i++) {
+        const t = i / 24;
+        const arc = Math.sin(t * Math.PI) * k * 16;
+        const pr = project3D(dipole[0]*(1-t)+shap[0]*t + arc*0.4, dipole[1]*(1-t)+shap[1]*t + arc, dipole[2]*(1-t)+shap[2]*t);
+        if (pr) { if (i === 0) ctx.moveTo(pr.sx, pr.sy); else ctx.lineTo(pr.sx, pr.sy); }
+      }
+      ctx.stroke();
+    }
+    const pDip = project3D(dipole[0], dipole[1], dipole[2]);
+    if (pDip && state.layers.labels) {
+      ctx.fillStyle = "#818cf8"; ctx.beginPath(); ctx.arc(pDip.sx, pDip.sy, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.font = "700 9px ui-monospace, monospace"; ctx.fillText("Dipole Repeller (-> Shapley Flow)", pDip.sx + 7, pDip.sy - 3);
+    }
+    ctx.restore();
+  }
+
+  // --- D. CHANNEL III: UHFT LEDGER v83 FALSIFICATION OVERLAYS ---
+  if (state.layers.bhEchoGate && (state.scale === "orion" || state.scale === "spiralarm" || state.scale === "galactic" || state.scale === "universe")) {
+    ctx.save();
+    const targets = [];
+    if (state.scale === "orion") targets.push([48, -26, 10, "BH21 S1 Echo Gate: |R_s|_cl -> 0 (PASS)"]);
+    if (state.scale === "spiralarm") targets.push([-32, 44, 12, "BH3/BH15 S1 Wronskian Subunity (Q76)"]);
+    if (state.scale === "galactic") targets.push([0, 0, 0, "Sgr A* Kerr Echo 36.5 uHz (P_{kappa_PW M_*})"]);
+    if (state.scale === "universe") targets.push([38, 26, 12, "M87* / GW250114 |R_s| < 0.059 Gate"]);
+    for (const [tx, ty, tz, lbl] of targets) {
+      const pr = project3D(tx, ty, tz);
+      if (!pr) continue;
+      ctx.strokeStyle = "rgba(192, 132, 252, 0.85)"; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.arc(pr.sx, pr.sy, 19, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+      if (state.layers.labels) {
+        ctx.font = "700 8.8px ui-monospace, monospace"; ctx.fillStyle = "#d8b4fe";
+        ctx.fillText(lbl, pr.sx + 21, pr.sy - 4);
+      }
+    }
+    ctx.restore();
+  }
+
+  if (state.layers.wall4Cosmo && state.scale === "universe") {
+    drawWireSphere(198, "#c084fc", "Q75 Pre-BBN Curvaton USR SIGW Shell + Q59 4-Form 0.0-Leak Shield", 0.30);
+    drawWireSphere(212, "#f472b6", "Q61 Ladder: M1 < H_inf < M_R < V_inf^(1/4) < Lambda_PW < M_*", 0.24);
+  }
+
+  if (state.layers.polBField && (state.scale === "local" || state.scale === "orion" || state.scale === "spiralarm")) {
+    ctx.save(); ctx.strokeStyle = "rgba(45, 212, 191, 0.48)"; ctx.lineWidth = 1.1; ctx.setLineDash([4, 3]);
+    for (let m = 0; m < 6; m++) {
+      const phi = (m / 6) * Math.PI;
+      ctx.beginPath();
+      for (let i = 0; i <= 40; i++) {
+        const th = -1.35 + (2.7 * i) / 40;
+        const r = 146;
+        const pr = project3D(r * Math.cos(th) * Math.cos(phi + 0.25*th), r * Math.cos(th) * Math.sin(phi + 0.25*th), r * Math.sin(th));
+        if (pr) { if (i === 0) ctx.moveTo(pr.sx, pr.sy); else ctx.lineTo(pr.sx, pr.sy); }
+      }
+      ctx.stroke();
+    }
+    ctx.setLineDash([]); ctx.restore();
+  }
+}
+
+
+let c26Tab = "c26";
+let prefaceOpen = false;
+let q78SectorPts = [];
+
+function renderC26Modal_v82() {
+  if (!c26Open) return;
+  const cv = document.getElementById("c26Canvas");
+  const c = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  c.clearRect(0, 0, W, H);
+  c26Angle += 0.009;
+  q78SectorPts = [];
+
+  if (c26Tab === "c26") {
+    const proj = C26_PTS.map((p, idx) => {
+      const ca = Math.cos(c26Angle), sa = Math.sin(c26Angle);
+      const x1 = p[0] * ca - p[1] * sa, y1 = p[0] * sa + p[1] * ca;
+      const z1 = p[2] * 0.92 - y1 * 0.38;
+      const y2 = y1 * 0.92 + p[2] * 0.38;
+      const sc = 102 / (2.7 + y2 * 0.45);
+      return { sx: W * 0.5 + x1 * sc * 2.15, sy: H * 0.5 - z1 * sc * 2.15, z: y2, origZ: p[2], idx };
+    });
+    c.strokeStyle = "rgba(56,189,248,0.42)"; c.lineWidth = 1.25;
+    for (let i = 0; i < C26_PTS.length; i++) {
+      for (let j = i + 1; j < C26_PTS.length; j++) {
+        const d = Math.hypot(C26_PTS[i][0] - C26_PTS[j][0], C26_PTS[i][1] - C26_PTS[j][1], C26_PTS[i][2] - C26_PTS[j][2]);
+        if (d < 0.72) { c.beginPath(); c.moveTo(proj[i].sx, proj[i].sy); c.lineTo(proj[j].sx, proj[j].sy); c.stroke(); }
+      }
+    }
+    for (const pt of proj.sort((a, b) => b.z - a.z)) {
+      c.fillStyle = pt.origZ > 0.1 ? "#38bdf8" : (pt.origZ < -0.1 ? "#f59e0b" : "#10b981");
+      c.beginPath(); c.arc(pt.sx, pt.sy, 4.8, 0, Math.PI * 2); c.fill();
+    }
+    c.font = "10px ui-monospace, monospace";
+    c.fillStyle = "#38bdf8"; c.fillText("North (+sigma_h): 10", 12, 18);
+    c.fillStyle = "#10b981"; c.fillText("Equator (0): 6", 12, 32);
+    c.fillStyle = "#f59e0b"; c.fillText("South (-sigma_h): 10", 12, 46);
+    c.fillStyle = "#c084fc"; c.fillText("Q67 Polar S3: disc = 564, 148", W - 200, 18);
+    c.fillStyle = "#34d399"; c.fillText("Q67 Chiral C3: disc = 13^2, 9^2", W - 200, 32);
+    c.fillStyle = "#fbbf24"; c.fillText("Q68 Kahler: (9(k^2-k+1))^2", W - 200, 46);
+  } else if (c26Tab === "2bk") {
+    // 52-Node Testbed 2B-K Peierls Flux-Switch Isomorphism (Q62, Q70, Q72)
+    const cx = W * 0.5, cy = H * 0.52;
+    const phiDeg = Math.round(((Math.sin(c26Angle * 0.9) + 1) * 0.5) * 90);
+    const phiRad = (phiDeg * Math.PI) / 180;
+    for (let ring = 0; ring < 2; ring++) {
+      const R = ring === 0 ? 92 : 62;
+      c.strokeStyle = ring === 0 ? "rgba(56,189,248,0.34)" : "rgba(245,158,11,0.34)";
+      c.lineWidth = 1.2;
+      c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.stroke();
+      for (let k = 0; k < 26; k++) {
+        const a = (k / 26) * Math.PI * 2 + c26Angle * 0.25;
+        const nx = cx + R * Math.cos(a), ny = cy + R * Math.sin(a);
+        if (ring === 0) {
+          const ix = cx + 62 * Math.cos(a + 0.12 * Math.sin(phiRad)), iy = cy + 62 * Math.sin(a + 0.12 * Math.sin(phiRad));
+          c.strokeStyle = `rgba(168,85,247,${(0.25 + 0.45*Math.sin(phiRad)).toFixed(2)})`;
+          c.beginPath(); c.moveTo(nx, ny); c.lineTo(ix, iy); c.stroke();
+        }
+        c.fillStyle = ring === 0 ? "#38bdf8" : "#f59e0b";
+        c.beginPath(); c.arc(nx, ny, 3.1, 0, Math.PI * 2); c.fill();
+      }
+    }
+    const epGain = (0.561148 * Math.cos(phiRad)).toFixed(4);
+    c.font = "10px ui-monospace, monospace";
+    c.fillStyle = "#c084fc"; c.fillText(`Peierls Flux Angle phi = ${phiDeg} deg (90 deg = Lasing Switch OFF)`, 12, 18);
+    c.fillStyle = "#10b981"; c.fillText(`Testbed 2B-K g_circ,EP1 = 0.561148 (19/26 Dark Modes, eta < 1)`, 12, 33);
+    c.fillStyle = "#fbbf24"; c.fillText(`Active Effective Polar Coupling: ${epGain} (Classical LRC/OPA2211)`, 12, 48);
+  } else {
+    // BatchK Q78 & Q80 Interactive 12-Sector D6h Ring over Exact Z[sqrt(3)]
+    const cx = W * 0.34, cy = H * 0.54, R = 86;
+    c.strokeStyle = "rgba(56,189,248,0.28)"; c.lineWidth = 2.0;
+    c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.stroke();
+    for (let j = 0; j < 12; j++) {
+      const a = (j * Math.PI) / 6 - Math.PI * 0.5;
+      const sx = cx + R * Math.cos(a), sy = cy + R * Math.sin(a);
+      const faulted = q78Faults.has(j);
+      q78SectorPts.push({ j, sx, sy });
+      c.strokeStyle = faulted ? "rgba(244,63,94,0.45)" : "rgba(16,185,129,0.55)";
+      c.lineWidth = 1.4;
+      c.beginPath(); c.moveTo(cx, cy); c.lineTo(sx, sy); c.stroke();
+      c.fillStyle = faulted ? "#f43f5e" : "#10b981";
+      c.beginPath(); c.arc(sx, sy, 9.5, 0, Math.PI * 2); c.fill();
+      c.fillStyle = "#020617"; c.font = "700 8.5px ui-monospace, monospace";
+      c.fillText(String(j), sx - (j >= 10 ? 5.2 : 2.8), sy + 3);
+    }
+    const res = evalQ78GramDet(q78Faults);
+    const [da, db] = res.det;
+    const zStr = db === 0 ? `${da}` : `${da} ${db > 0 ? "+" : "-"} ${Math.abs(db)}*sqrt(3)`;
+    const rx = W * 0.60;
+    c.font = "700 10px ui-monospace, monospace";
+    c.fillStyle = "#fbbf24"; c.fillText("CLICK SECTORS 0-11 TO FAULT", rx, 28);
+    c.font = "9.5px ui-monospace, monospace";
+    c.fillStyle = "#e2e8f0"; c.fillText(`Surviving Sectors: ${res.survivors} / 12`, rx, 50);
+    c.fillStyle = "#38bdf8"; c.fillText(`3-DOF det3(G) in Z[sqrt(3)]:`, rx, 70);
+    c.fillStyle = res.valApprox > 0.5 ? "#10b981" : "#f43f5e";
+    c.fillText(`  = ${zStr}`, rx, 86);
+    c.fillStyle = "#94a3b8"; c.fillText(`Q(sqrt(3)) Norm: ${res.norm.toLocaleString()}`, rx, 106);
+    c.fillStyle = "#c084fc"; c.fillText(`9 Dark Modes Wrench: <0, 0>`, rx, 128);
+    c.fillStyle = "#34d399"; c.fillText(`Q80 6-DOF Full det6 = 6912^2`, rx, 148);
+    c.fillText(`  = 47,775,744 (All 66 pairs > 0)`, rx, 163);
+    c.fillStyle = "#fda4af"; c.fillText(`Q79 Pade tau_crit = 132.96 ms`, rx, 185);
+    c.fillStyle = "#64748b"; c.fillText(`(Tap 3+ sectors -> reset to 0)`, rx, 208);
+  }
+}
+
+function wireExtraControls() {
+  // Preface Modal
+  const prefModal = document.getElementById("prefaceModal");
+  document.getElementById("btnPreface").addEventListener("click", () => { prefaceOpen = true; prefModal.classList.add("show"); });
+  document.getElementById("btnPrefaceClose").addEventListener("click", () => { prefaceOpen = false; prefModal.classList.remove("show"); });
+
+  // Collapsible Channel Drawers
+  for (const [hId, bId] of [["hdrCh1", "bodyCh1"], ["hdrCh2", "bodyCh2"], ["hdrCh3", "bodyCh3"]]) {
+    document.getElementById(hId).addEventListener("click", () => document.getElementById(bId).classList.toggle("folded"));
+  }
+
+  // Cislunar Controls
+  document.getElementById("btnCis520").addEventListener("click", () => {
+    state.cisWide = false;
+    document.getElementById("btnCis520").classList.add("active");
+    document.getElementById("btnCis1800").classList.remove("active");
+    fieldDirty = true; updateScaleRuler();
+  });
+  document.getElementById("btnCis1800").addEventListener("click", () => {
+    state.cisWide = true;
+    document.getElementById("btnCis1800").classList.add("active");
+    document.getElementById("btnCis520").classList.remove("active");
+    fieldDirty = true; updateScaleRuler();
+  });
+  document.getElementById("btnCis5x").addEventListener("click", () => {
+    state.cis5x = true;
+    document.getElementById("btnCis5x").classList.add("active");
+    document.getElementById("btnCis1x").classList.remove("active");
+    fieldDirty = true;
+  });
+  document.getElementById("btnCis1x").addEventListener("click", () => {
+    state.cis5x = false;
+    document.getElementById("btnCis1x").classList.add("active");
+    document.getElementById("btnCis5x").classList.remove("active");
+    fieldDirty = true;
+  });
+  document.getElementById("chkSolarTide").addEventListener("change", (e) => {
+    state.cisSolarTide = e.target.checked;
+    fieldDirty = true;
+  });
+
+  // Neighbors 15 ly Exoplanet Sub-Zoom Dropdown
+  document.getElementById("selExoHost").addEventListener("change", (e) => {
+    state.exoHost = e.target.value;
+    state.target = [0, 0, 0];
+    state.zoom = state.exoHost ? 0.98 : SCALES.neighbors.zoomInit;
+    resetProceduralStars();
+    fieldDirty = true;
+    updateScaleRuler();
+  });
+
+  // Spiral Arm Radcliffe Controls
+  document.getElementById("sldRadZ").addEventListener("input", (e) => {
+    state.radZ = parseFloat(e.target.value);
+    document.getElementById("valRadZ").textContent = state.radZ.toFixed(1) + "x";
+    fieldDirty = true;
+  });
+  document.getElementById("chkPitchTwist").addEventListener("change", (e) => {
+    state.pitchTwist = e.target.checked;
+  });
+
+  // Kinematic +-100 kyr Epoch Scrubber & Sprint S1 PRBH Slider
+  document.getElementById("sldEpochKyr").addEventListener("input", (e) => {
+    state.epochKyr = parseInt(e.target.value, 10);
+    document.getElementById("valEpochKyr").textContent = state.epochKyr === 0 ? "J2000 (0 kyr)" : `${state.epochKyr > 0 ? "+" : ""}${state.epochKyr} kyr`;
+    if (state.scale === "neighbors") fieldDirty = true;
+  });
+  document.getElementById("sldPrbh").addEventListener("input", (e) => {
+    state.prbhRatio = parseFloat(e.target.value);
+    const mg = (0.6158 * state.prbhRatio).toFixed(3);
+    const quench = Math.pow(Math.max(0, (state.prbhRatio - 1.0) / 0.35), 1.85) * 0.42 + 5.09e-4;
+    document.getElementById("valPrbh").textContent = `${state.prbhRatio.toFixed(3)}x (${mg} mg)`;
+    document.getElementById("prbhReadout").textContent = `P_reg/P_Schw ~ ${quench.toExponential(2)} · s=2,l=2 Greybody · P_{kappa_PW M_*}`;
+  });
+
+  // Cinema FTLE Quick Button & Contextual Drill Pill
+  document.getElementById("btnCinFtle").addEventListener("click", () => {
+    state.layers.ftle = !state.layers.ftle;
+    document.getElementById("chkFtle").checked = state.layers.ftle;
+    fieldDirty = true;
+  });
+  document.getElementById("drillPill").addEventListener("click", () => {
+    const fn = document.getElementById("drillPill")._act;
+    if (fn) fn();
+  });
+
+  // 3-Tab C26 / 2B-K / Q78 Modal Switcher + Interactive Sector Fault Click
+  document.querySelectorAll("#c26TabBar .sub-btn").forEach(b => b.addEventListener("click", () => {
+    c26Tab = b.dataset.c26tab;
+    document.querySelectorAll("#c26TabBar .sub-btn").forEach(x => x.classList.toggle("active", x === b));
+    const noteEl = document.getElementById("c26ModalNote");
+    if (c26Tab === "c26") {
+      noteEl.innerHTML = `<strong>Scale Separation Bulkhead:</strong> 26-node fullerene seed (<span class="mono">&sigma;_h</span>: 10N / 6Eq / 10S; Q67 non-abelian <span class="mono">S_3</span> polar disc <span class="mono">564, 148</span> disjoint from abelian <span class="mono">C_3</span> chiral <span class="mono">13&sup2;, 9&sup2;</span>). Cosmic orbits obey classical GR/Newtonian gravity behind <span class="mono" style="color:var(--gold)">(F/M_*&sup2;)&sup2; = 3.342e-98</span>.`;
+    } else if (c26Tab === "2bk") {
+      noteEl.innerHTML = `<strong>Branch 4 Testbed 2B-K Peierls Flux-Switch (Q62/Q70/Q72):</strong> Classical 52-node active LRC/OPA2211 topology (<span class="mono">&eta; &lt; 1</span>). Sweeping synthetic Aharonov&ndash;Bohm Peierls phase to <span class="mono">90&deg;</span> extinguishes polar gain while 19/26 dark modes remain decoupled.`;
+    } else {
+      noteEl.innerHTML = `<strong>BatchK Q78&ndash;Q80 Exact Z[&radic;3] D<sub>6h</sub> 12-Sector Ring:</strong> Click sectors 0&ndash;11 above! Single fault cancels all <span class="mono">&radic;3</span> radicals to <span class="mono">det3 = 5184 = 72&sup2;</span>; all 66 double-fault pairs remain strictly invertible (<span class="mono">&ge; 3696 - 96&radic;3 &gt; 0</span>) while 9 perimeter dark modes produce exact zero physical wrench.`;
+    }
+  }));
+
+  document.getElementById("c26Canvas").addEventListener("click", (e) => {
+    if (c26Tab !== "q78") return;
+    const cv = document.getElementById("c26Canvas");
+    const rect = cv.getBoundingClientRect();
+    const mx = ((e.clientX - rect.left) / Math.max(1, rect.width)) * cv.width;
+    const my = ((e.clientY - rect.top) / Math.max(1, rect.height)) * cv.height;
+    for (const sp of q78SectorPts) {
+      if (Math.hypot(mx - sp.sx, my - sp.sy) < 14) {
+        if (q78Faults.has(sp.j)) q78Faults.delete(sp.j);
+        else {
+          if (q78Faults.size >= 2) q78Faults.clear();
+          else q78Faults.add(sp.j);
+        }
+        break;
+      }
+    }
+  });
+
+  // 1-8 Scale Hotkeys & Enter/Backspace Drill Navigation
+  window.addEventListener("keydown", (e) => {
+    if (document.activeElement === searchInput) return;
+    if (e.key >= "1" && e.key <= "8") {
+      const idx = parseInt(e.key, 10) - 1;
+      if (SCALE_ORDER[idx]) setScale(SCALE_ORDER[idx]);
+    } else if (e.key === "Backspace") {
+      if (state.scale === "neighbors" && state.exoHost) {
+        state.exoHost = ""; document.getElementById("selExoHost").value = ""; setScale("neighbors");
+      } else if (state.scale === "cislunar") setScale("solar");
+      else if (state.scale === "spiralarm") setScale("galactic");
+    } else if (e.key === "Enter") {
+      const fn = document.getElementById("drillPill")._act;
+      if (fn) fn();
+    } else if (e.key === "Escape" && prefaceOpen) {
+      prefaceOpen = false; prefModal.classList.remove("show");
+    }
+  });
 }
 
 function drawScene2D() {
@@ -2505,15 +3886,16 @@ function drawScene2D() {
     }
   }
 
+  drawExtraChannels2D();
+
   // 8. Primary Celestial Nodes & Mass Anchors
   for (const m of cachedMasses) {
     if (m.isExo && !state.layers.missions) continue;
+    if (m.isRubin && !state.layers.rubinKuiper && !state.layers.orbits) continue;
     const pr = project3D(m.x, m.y, m.z);
     if (!pr) continue;
-    const rad = Math.max(3.2, (m.sz || 5) * Math.min(1.35, pr.scale * 0.75));
-    const grad = ctx.createRadialGradient(pr.sx, pr.sy, 0, pr.sx, pr.sy, rad * 2.5);
-    grad.addColorStop(0, m.col || "#38bdf8");
-    grad.addColorStop(1, "rgba(0,0,0,0)");
+    const rad = Math.max(3.0, (m.sz || 5) * Math.min(1.35, pr.scale * 0.75));
+    const grad = safeRadialGrad(ctx, pr.sx, pr.sy, 0, rad * 2.5, m.col || "#38bdf8", "rgba(0,0,0,0)");
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.arc(pr.sx, pr.sy, rad * 2.5, 0, Math.PI * 2);
@@ -2541,10 +3923,16 @@ function drawScene2D() {
   if (state.layers.missions && state.scale === "solar") {
     const earth = cachedMasses.find(m => m.id === "earth");
     const jup = cachedMasses.find(m => m.id === "jupiter");
+    const sat = cachedMasses.find(m => m.id === "saturn");
     const merc = cachedMasses.find(m => m.id === "mercury");
     for (const ms of MISSIONS_2026) {
       let mx = ms.x || 0, my = ms.y || 0, mz = ms.z || 0;
-      if (ms.anchor === "earth_L2" && earth) {
+      if (ms.anchor === "earth_L1" && earth) {
+        mx = earth.x * 0.86; my = earth.y * 0.86; mz = earth.z + 1.8;
+      } else if (ms.anchor === "sat_L4" && sat) {
+        const a = sat.ang + Math.PI / 3;
+        mx = sat.r * Math.cos(a); my = sat.r * Math.sin(a); mz = 7.5;
+      } else if (ms.anchor === "earth_L2" && earth) {
         mx = earth.x * 1.15; my = earth.y * 1.15; mz = earth.z + 2;
       } else if (ms.anchor === "earth_L2_b" && earth) {
         mx = earth.x * 1.18 + 3; my = earth.y * 1.18 - 3; mz = earth.z - 2.5;
@@ -2576,12 +3964,13 @@ function drawScene2D() {
   }
 
   // 10. Gaia DR4 26 Dormant Black Holes Layer (Orion & Galactic)
-  if (state.layers.gaiaBH && (state.scale === "galactic" || state.scale === "orion")) {
+  if (state.layers.gaiaBH && (state.scale === "galactic" || state.scale === "orion" || state.scale === "spiralarm")) {
     for (const bh of GAIA_DR4_BHS) {
       if (state.scale === "orion" && bh.scale !== "orion") continue;
-      const bx = state.scale === "orion" ? bh.orX : bh.galX;
-      const by = state.scale === "orion" ? bh.orY : bh.galY;
-      const bz = state.scale === "orion" ? bh.orZ : bh.galZ;
+      if (state.scale === "spiralarm" && !Number.isFinite(bh.spX) && bh.id !== "gaia_bh21") continue;
+      const bx = state.scale === "orion" ? bh.orX : (state.scale === "spiralarm" ? (bh.spX || bh.orSpX || 12) : bh.galX);
+      const by = state.scale === "orion" ? bh.orY : (state.scale === "spiralarm" ? (bh.spY || bh.orSpY || -6) : bh.galY);
+      const bz = state.scale === "orion" ? bh.orZ : (state.scale === "spiralarm" ? (bh.spZ || bh.orSpZ || 2) : bh.galZ);
       const pr = project3D(bx, by, bz);
       if (!pr) continue;
       const isMajor = ["gaia_bh21","gaia_bh1","gaia_bh2","gaia_bh3","gaia_bh4","gaia_bh15"].includes(bh.id);
@@ -2815,8 +4204,35 @@ function drawPhysicsPlot() {
     pctx.fillStyle = "#f59e0b"; pctx.fillText("Leapfrog->S2 (2)", padL + 68, 11);
     pctx.fillStyle = "#10b981"; pctx.fillText("S_N/Prolate->1", padL + 162, 11);
     note.innerHTML = `<strong>4-Tower Fractal d_s(t) (Q41&ndash;Q42):</strong> Leapfrog <span class="mono">C_(26&middot;3^k)</span> flows to 2D <span class="mono">S&sup2;</span> (<span class="mono">Area=6L_*</span>; <span class="mono">32|4+156&middot;3^k &hArr; k</span> even, <span class="mono">k=0</span> minimal <span class="mono">H_160</span>); Subdivision <span class="mono">S_N</span> &amp; Prolate <span class="mono">C_(20+6k)</span> flow to 1D (<span class="mono">d_s&rarr;1</span>).`;
+  } else if (tab === "sigw") {
+    // BatchJ/Q75 Two-Field Pre-BBN Curvaton USR Scalar-Induced Gravitational Waves Omega_GW(f)
+    pctx.strokeStyle = "rgba(148,163,184,0.38)"; pctx.setLineDash([3, 3]);
+    pctx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const lf = -10 + (12 * i) / 100; // log10(f/Hz) from 1e-10 (PTA) to 1e2 (LVK)
+      const sens = -11.8 + 0.14 * (lf + 3.2) * (lf + 3.2); // LISA/PTA sensitivity envelope
+      const sx = padL + (i / 100) * pw;
+      const sy = padT + (1 - Math.max(0, Math.min(1, (sens + 15) / 9))) * ph;
+      if (i === 0) pctx.moveTo(sx, sy); else pctx.lineTo(sx, sy);
+    }
+    pctx.stroke(); pctx.setLineDash([]);
+    pctx.strokeStyle = "#c084fc"; pctx.lineWidth = 2.1;
+    pctx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const lf = -10 + (12 * i) / 100;
+      const om = -14.2 + 5.4 * Math.exp(-0.5 * Math.pow((lf + 2.4) / 1.15, 2));
+      const sx = padL + (i / 100) * pw;
+      const sy = padT + (1 - Math.max(0, Math.min(1, (om + 15) / 9))) * ph;
+      if (i === 0) pctx.moveTo(sx, sy); else pctx.lineTo(sx, sy);
+    }
+    pctx.stroke();
+    pctx.font = "8.6px ui-monospace, monospace";
+    pctx.fillStyle = "#c084fc"; pctx.fillText("Q75 Curvaton USR SIGW Peak (mHz LISA)", padL + 3, 11);
+    pctx.fillStyle = "#94a3b8"; pctx.fillText("1e-10 Hz (PTA)", padL + 2, H - 4);
+    pctx.fillText("100 Hz", W - 40, H - 4);
+    note.innerHTML = `<strong>Two-Field Pre-BBN Curvaton USR (Q75/Q77):</strong> Decouples CMB <span class="mono">p=3.0</span> tilt (<span class="mono">n_s=0.97333, r=0.00174</span>) from sub-horizon PRBH remnant production (<span class="mono">M_ext=0.6158 mg</span>, <span class="mono">P_{&kappa;_PW M_*}</span>) while predicting testable mHz LISA SIGW power.`;
   } else {
-    // DESI DR2 / Euclid Ghost-Free Apparent Phantom Crossing (Q40/Q55)
+    // DESI DR2 / Euclid Ghost-Free Apparent Phantom Crossing + Q59/Q61 4-Form Shield (Q40/Q55)
     const yM1 = padT + (1 - (-1.0 + 1.35) / 0.85) * ph;
     pctx.strokeStyle = "rgba(148,163,184,0.45)";
     pctx.setLineDash([4, 3]);
@@ -2851,7 +4267,7 @@ function drawPhysicsPlot() {
     pctx.fillStyle = "#10b981"; pctx.fillText("Apparent w_eff(z)", padL + 112, 11);
     pctx.fillStyle = "#94a3b8"; pctx.fillText("w=-1", 2, yM1 + 3);
     pctx.fillText("z=0", padL, H - 4); pctx.fillText("z=2.5", W - 32, H - 4);
-    note.innerHTML = `<strong>DESI DR2 / Euclid Corridor (Q40/Q55):</strong> Coupled thawing ALP (<span class="mono">c_s&sup2;=1</span>, <span class="mono">w_&phi;&ge;-1</span>) + Mirror Twin Baryon (<span class="mono">f_twin=2568.6 GeV</span>) yields apparent <span class="mono">w_eff&lt;-1</span> for <span class="mono">&beta;_c&isin;[-0.10,-0.08]</span>, fifth-force <span class="mono">[1.0128,1.0200]</span>. <em>Wall 4 bare IR &rho;_DE remains open.</em>`;
+    note.innerHTML = `<strong>DESI DR2 / Euclid Corridor (Q40/Q55):</strong> Coupled thawing ALP (<span class="mono">c_s&sup2;=1</span>, <span class="mono">w_&phi;&ge;-1</span>) + Mirror Twin Baryon (<span class="mono">f_twin=2568.6 GeV</span>) yields apparent <span class="mono">w_eff&lt;-1</span> for <span class="mono">&beta;_c&isin;[-0.10,-0.08]</span>, fifth-force <span class="mono">[1.0128,1.0200]</span>. Q59/Q61 4-Form absorbs <span class="mono">5f_4&ge;f_2</span> with <span class="mono">0.0 GeV&sup4;</span> leak (<span class="mono">G_eff/G=1</span>). <em>Wall 4 bare IR &rho;_DE open.</em>`;
   }
 }
 
@@ -2890,7 +4306,11 @@ function buildSearchIndex() {
   for (const p of SOLAR_PLANETS) items.push({ name: p.name, scale: "solar", kind: "planet", obj: p });
   for (const m of MISSIONS_2026) items.push({ name: m.name, scale: "solar", kind: "mission", obj: m });
   for (const bh of GAIA_DR4_BHS) items.push({ name: bh.name, scale: bh.scale === "orion" ? "orion" : "galactic", kind: "bh", obj: bh });
-  for (const scKey of ["local", "orion", "galactic", "universe"]) {
+  for (const row of NEIGHBOR_RAW) items.push({ name: row[1], scale: "neighbors", kind: "neighbor", exoKey: row[10], obj: { id: row[0], name: row[1], x: row[2]*13.5, y: row[3]*13.5, z: row[4]*13.5 } });
+  items.push({ name: "The Moon & Earth-Moon L1-L5 (Cislunar)", scale: "cislunar", kind: "cislunar_home", obj: null });
+  items.push({ name: "Artemis NRHO & Queqiao Relay (Earth-Moon L2)", scale: "cislunar", kind: "cislunar_home", obj: null });
+  items.push({ name: "3D Radcliffe Wave (Orion-Cygnus 10 kly)", scale: "spiralarm", kind: "node", obj: { x: 0, y: 0, z: 0, name: "3D Radcliffe Wave" } });
+  for (const scKey of ["cislunar", "local", "orion", "spiralarm", "galactic", "universe"]) {
     for (const n of SCALES[scKey].masses()) items.push({ name: n.name, scale: scKey, kind: "node", obj: n });
     for (const sh of SCALES[scKey].shells) items.push({ name: sh.name, scale: scKey, kind: "shell", obj: sh });
   }
@@ -2915,7 +4335,15 @@ searchInput.addEventListener("input", () => {
     div.addEventListener("click", () => {
       searchResults.style.display = "none";
       searchInput.value = "";
-      if (h.kind === "l2") {
+      if (h.kind === "cislunar_home") {
+        setScale("cislunar");
+        flyTo("cislunar", [0, 0, 0], 0.65, 0.52, 1.0);
+      } else if (h.kind === "neighbor") {
+        state.exoHost = h.exoKey || "";
+        document.getElementById("selExoHost").value = state.exoHost;
+        setScale("neighbors");
+        flyTo("neighbors", state.exoHost ? [0, 0, 0] : [h.obj.x, h.obj.y, h.obj.z], 0.65, 0.48, state.exoHost ? 1.0 : 1.35);
+      } else if (h.kind === "l2") {
         state.solarFrame = "earth";
         document.getElementById("selSolarFrame").value = "earth";
         setScale("solar");
@@ -2950,6 +4378,24 @@ searchInput.addEventListener("input", () => {
 
 // 6-Stop Public Guided Tour
 const TOUR_STOPS = [
+  {
+    title: "Cislunar Earth–Moon Barycenter, Artemis L2 NRHO & Roman L2",
+    tag: "1·Cislunar · Bicircular Solar Tide",
+    body: "Earth wobbles around the interior Earth-Moon Barycenter (0.732 R_E) while live Hessian saddles lock onto EM L1-L5, Kordylewski L4/L5 dust clouds, and the 1.8M km Sun-Earth L1 (IMAP) & L2 (JWST + Nancy Grace Roman, arrived Dec 8, 2026) frame.",
+    run: () => { state.cisWide = true; document.getElementById("btnCis1800").classList.add("active"); document.getElementById("btnCis520").classList.remove("active"); state.holo = 0; syncHoloUI(); setScale("cislunar"); flyTo("cislunar", [0, 0, 0], 0.64, 0.54, 0.96); }
+  },
+  {
+    title: "Barnard's Star 4-Planet Sub-Earth Chain (5.96 ly Sub-Zoom)",
+    tag: "3·Systems 15 ly · Keplerian Micro-Zoom",
+    body: "Within the 42-system 3D neighborhood, drilling into Barnard's Star reveals its confirmed 4-planet sub-Earth chain d, b, c, e (2.34 to 6.74 days, 0.19-0.34 M_Earth) interior to the M4V habitable zone and tidal-synchronization boundary.",
+    run: () => { state.exoHost = "barnard"; document.getElementById("selExoHost").value = "barnard"; setScale("neighbors"); flyTo("neighbors", [0, 0, 0], 0.58, 0.62, 1.02); }
+  },
+  {
+    title: "10 kly Orion–Cygnus Spiral Arm & 3D Radcliffe Wave",
+    tag: "6·Spiral 10k · Gaia 3D Tomography",
+    body: "Bridging Orion (1.8 kly) to the full Galaxy (50 kly), the 9,000-ly Radcliffe Wave undulates +-500 ly vertically through our Orion-Cygnus Local Arm at a -27.5 deg pitch twist relative to the -11.5 deg stellar arm, flanked by Perseus and Sagittarius-Carina.",
+    run: () => { setScale("spiralarm"); flyTo("spiralarm", [0, 0, 0], 0.78, 0.24, 0.94); }
+  },
   {
     title: "Sun–Earth L2 Saddle (JWST & Nancy Grace Roman)",
     tag: "Solar System · Dec 2026 Missions",
@@ -3157,16 +4603,24 @@ function syncHoloUI() {
 }
 
 function setScale(scKey) {
+  if (!SCALES[scKey]) scKey = "galactic";
+  if (scKey !== "neighbors") { state.exoHost = ""; const sx = document.getElementById("selExoHost"); if (sx) sx.value = ""; }
   state.scale = scKey;
   state.target = [0, 0, 0];
   state.zoom = SCALES[scKey].zoomInit;
   document.getElementById("stScale").textContent = SCALES[scKey].name;
+  document.getElementById("cislunarRow").style.display = scKey === "cislunar" ? "flex" : "none";
   document.getElementById("solarFrameRow").style.display = scKey === "solar" ? "flex" : "none";
+  document.getElementById("neighborsRow").style.display = scKey === "neighbors" ? "flex" : "none";
   document.getElementById("orionSimRow").style.display = scKey === "orion" ? "flex" : "none";
+  document.getElementById("spiralRow").style.display = scKey === "spiralarm" ? "flex" : "none";
+  document.getElementById("kinTimeRow").style.display = (state.layers.lightCone && scKey === "neighbors" && !state.exoHost) ? "flex" : "none";
+  document.getElementById("prbhRow").style.display = state.layers.bhEchoGate ? "flex" : "none";
   document.querySelectorAll("#scalePills .pill").forEach(b => b.classList.toggle("active", b.dataset.scale === scKey));
   document.querySelectorAll("#cinemaBar [data-cscale]").forEach(b => b.classList.toggle("active", b.dataset.cscale === scKey));
   resetProceduralStars();
   rebuildFieldGeometry();
+  updateScaleRuler();
 }
 
 function setPhysTab(tab) {
@@ -3200,14 +4654,21 @@ const chkMap = [
   ["chkOrbits", "orbits"], ["chkMissions", "missions"], ["chkGaiaBH", "gaiaBH"],
   ["chkShells", "shells"], ["chkRotating", "rotating"], ["chkLabels", "labels"],
   ["chkMwTidal", "mwTidal"], ["chkTWeb", "tweb"], ["chkDmHalo", "dmHalo"],
-  ["chkLensing", "lensing"], ["chkItn", "itn"], ["chkEmFields", "emFields"]
+  ["chkLensing", "lensing"], ["chkItn", "itn"], ["chkEmFields", "emFields"],
+  ["chkFtle", "ftle"], ["chkLightCone", "lightCone"], ["chkTidal3D", "tidal3D"], ["chkGwMesh", "gwMesh"],
+  ["chkImapHelio", "imapHelio"], ["chkRubinKuiper", "rubinKuiper"], ["chkGaiaWobble", "gaiaWobble"], ["chkDesiFlows", "desiFlows"],
+  ["chkScaleRuler", "scaleRuler"], ["chkBhEchoGate", "bhEchoGate"], ["chkWall4Cosmo", "wall4Cosmo"], ["chkPolBField", "polBField"]
 ];
-const fieldRebuildKeys = new Set(["rotating", "mwTidal", "tweb", "dmHalo", "lensing", "itn", "gaiaBH"]);
+const fieldRebuildKeys = new Set(["rotating", "mwTidal", "tweb", "dmHalo", "lensing", "itn", "gaiaBH", "ftle", "lightCone"]);
 for (const [id, key] of chkMap) {
   document.getElementById(id).addEventListener("change", (e) => {
     state.layers[key] = e.target.checked;
     if (fieldRebuildKeys.has(key)) fieldDirty = true;
     if (key === "dmHalo" && e.target.checked) setPhysTab("rot");
+    if (key === "wall4Cosmo" && e.target.checked) setPhysTab("sigw");
+    if (key === "scaleRuler") updateScaleRuler();
+    if (key === "lightCone") document.getElementById("kinTimeRow").style.display = (e.target.checked && state.scale === "neighbors" && !state.exoHost) ? "flex" : "none";
+    if (key === "bhEchoGate") document.getElementById("prbhRow").style.display = e.target.checked ? "flex" : "none";
     if (key === "mwTidal" && e.target.checked && (state.scale !== "local" && state.scale !== "orion")) {
       showToast("MW Tidal Shear active on Local Bubble (65 ly) & Linear Orion (1,800 ly)");
     } else if (key === "itn" && e.target.checked && state.scale !== "solar") {
@@ -3296,9 +4757,9 @@ document.getElementById("btnExportPins").addEventListener("click", () => {
   const blob = new Blob([document.getElementById("uhft-falsification-pins").textContent.trim()], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "uhft_v6_0_ledger_v76_falsification_pins.json";
+  a.download = "uhft_v6_0_ledger_v83_falsification_pins.json";
   a.click();
-  showToast("Exported Ledger v76 Falsification Pins JSON");
+  showToast("Exported Ledger v83 Falsification Pins JSON");
 });
 
 document.getElementById("btnSnapshot").addEventListener("click", () => {
@@ -3309,7 +4770,7 @@ document.getElementById("btnSnapshot").addEventListener("click", () => {
   tc.drawImage(hudCanvas, 0, 0);
   const a = document.createElement("a");
   a.href = tmp.toDataURL("image/png");
-  a.download = `uhft_v6_0_atlas_v76_${state.scale}.png`;
+  a.download = `uhft_v6_0_atlas_v83_${state.scale}.png`;
   a.click();
   showToast("Saved 3D Atlas PNG Snapshot");
 });
@@ -3358,14 +4819,26 @@ hudCanvas.addEventListener("pointerup", (e) => {
   }
 });
 hudCanvas.addEventListener("dblclick", (e) => {
-  let best = null, bestD = 20;
+  let best = null, bestD = 22;
   for (const ct of clickTargets) {
     const d = Math.hypot(ct.sx - e.clientX, ct.sy - e.clientY);
     if (d < bestD) { bestD = d; best = ct; }
   }
-  if (best && best.obj && Number.isFinite(best.obj.x)) {
-    flyTo(state.scale, [best.obj.x, best.obj.y, best.obj.z || 0], state.yaw, state.pitch, Math.min(2.2, state.zoom * 1.35));
-    selectObject(best.kind, best.obj);
+  if (best && best.obj) {
+    if (state.scale === "solar" && best.obj.id === "earth") { setScale("cislunar"); return; }
+    if (state.scale === "cislunar" && best.obj.id === "earth_cis") { setScale("solar"); return; }
+    if (state.scale === "neighbors" && !state.exoHost && best.obj.exoKey) {
+      state.exoHost = best.obj.exoKey;
+      document.getElementById("selExoHost").value = state.exoHost;
+      setScale("neighbors");
+      return;
+    }
+    if (state.scale === "galactic" && best.obj.id === "sun_gal") { setScale("spiralarm"); return; }
+    if (state.scale === "spiralarm" && best.obj.id === "sun_sp") { setScale("local"); return; }
+    if (Number.isFinite(best.obj.x)) {
+      flyTo(state.scale, [best.obj.x, best.obj.y, best.obj.z || 0], state.yaw, state.pitch, Math.min(2.4, state.zoom * 1.35));
+      selectObject(best.kind, best.obj);
+    }
   }
 });
 hudCanvas.addEventListener("wheel", (e) => {
@@ -3393,6 +4866,7 @@ window.addEventListener("resize", resizeCanvases);
 useWebGL = initWebGL2();
 document.getElementById("stGl").textContent = useWebGL ? "WebGL2 PSF" : "2D Crisp";
 resizeCanvases();
+wireExtraControls();
 setScale("galactic");
 drawPhysicsPlot();
 
@@ -3421,12 +4895,13 @@ function loop(now) {
   }
 
   if (!state.paused) {
-    if (state.scale === "solar") {
+    if (state.scale === "solar" || state.scale === "cislunar" || (state.scale === "neighbors" && state.exoHost)) {
       state.simTime += dt * state.timeRate;
       solarTick++;
       if (solarTick % 4 === 0) fieldDirty = true;
     } else if (!dragging && !state.flyCam) {
       state.yaw += dt * 0.042;
+      if (state.layers.gaiaWobble && state.scale === "orion") state.simTime += dt;
     }
   }
 
@@ -3434,7 +4909,9 @@ function loop(now) {
   if (fieldDirty) rebuildFieldGeometry();
   renderStarsWebGL();
   drawScene2D();
-  renderC26Modal();
+  renderC26Modal_v82();
+  updateContextualDrillPill();
+  if (state.layers.scaleRuler) updateScaleRuler();
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
