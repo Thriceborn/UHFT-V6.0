@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>UHFT v6.0 &middot; Spectral Atlas Launcher (Ledger v83 &middot; Air-Gapped)</title>
+<title>UHFT v6.0 &middot; Spectral Atlas Launcher (Ledger v88 &middot; Air-Gapped)</title>
 <style>
 :root {
   --bg-void: #02040a;
@@ -419,7 +419,7 @@ h1.atlas-title {
   box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
 }
 
-/* Ledger v83 Invariant & Epistemic Bulkhead Crystal Footer */
+/* Ledger v88 Invariant & Epistemic Bulkhead Crystal Footer */
 .ledger-deck {
   background: rgba(6, 11, 25, 0.80);
   border: 1px solid rgba(238, 215, 154, 0.24);
@@ -477,6 +477,18 @@ h1.atlas-title {
 .bulkhead-note strong { color: var(--gold); font-weight: 600; }
 .bulkhead-note .mono { font-family: var(--font-mono); color: var(--cyan); font-size: 9.8px; }
 </style>
+<style id="uhft-launcher-spectral-crystal-gold">
+h1, h2, .brand-title {
+  font-family: "Cinzel Decorative", "Cinzel", "Cormorant Garamond", "Palatino Linotype", "Book Antiqua", Georgia, serif !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.11em !important;
+  background: linear-gradient(180deg, #fffef5 0%, #ffe48a 46%, #d49117 85%, #a86c08 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 8px rgba(246, 196, 69, 0.28));
+}
+</style>
 </head>
 <body>
 <canvas id="crystalBg" aria-hidden="true"></canvas>
@@ -486,7 +498,7 @@ h1.atlas-title {
   <header class="hero">
     <div class="top-kicker">
       <span class="kicker-gem"></span>
-      <span>UHFT v6.0 &middot; Master Consolidated Ledger v83 &middot; Air-Gapped</span>
+      <span>UHFT v6.0 &middot; Master Consolidated Ledger v88 &middot; Air-Gapped</span>
       <span class="kicker-gem"></span>
     </div>
 
@@ -511,14 +523,14 @@ h1.atlas-title {
   </header>
 
   <div class="crystal-window">
-    <div class="crystal-stage-pill">C26(D3h) 26-Vertex / 39-Edge Spectral Crystal &amp; 19-Circle Metatron Lattice &middot; Drag Sky to Orbit</div>
+    <div class="crystal-stage-pill">C26(D3h) 26-Vertex / 39-Edge Crystal Edition &amp; 19-Circle Metatron Lattice &middot; Drag Sky to Orbit</div>
   </div>
 
   <section class="cards-grid" aria-label="Select Spectral Atlas Edition">
-    <a class="card card-desktop" id="cardDesktop" href="./v83_desktop.html?v=84">
+    <a class="card card-desktop" id="cardDesktop" href="./v89_crystal_gold_desktop.html?v=91">
       <div>
         <div class="card-top">
-          <span class="edition-tag tag-gold">Public Crystal &middot; Desktop</span>
+          <span class="edition-tag tag-gold">Crystal Edition &middot; Desktop</span>
           <span class="rec-badge" id="recDesktop">Detected Device</span>
         </div>
         <div class="card-title-wrap">
@@ -550,12 +562,12 @@ h1.atlas-title {
       </div>
 
       <div class="launch-cta cta-gold">
-        <span>Enter Public Crystal Edition</span>
+        <span>Enter Crystal Edition Edition</span>
         <span>&rarr;</span>
       </div>
     </a>
 
-    <a class="card card-mobile" id="cardMobile" href="./v83_mobile.html?v=84">
+    <a class="card card-mobile" id="cardMobile" href="./v89_crystal_gold_mobile.html?v=91">
       <div>
         <div class="card-top">
           <span class="edition-tag tag-cyan">Mobile Crystal &middot; Touch v4</span>
@@ -627,7 +639,7 @@ h1.atlas-title {
     cardD.classList.add("recommended");
   }
 
-  /* Preserve ?v=84 cache-buster on web hosts while keeping local file: clicks clean */
+  /* Preserve ?v=91 cache-buster on web hosts while keeping local file: clicks clean */
   if (window.location.protocol === "file:") {
     [cardD, cardM].forEach(function (el) {
       if (!el) return;
