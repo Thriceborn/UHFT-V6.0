@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>HOLOREVERSAL.ORG &mdash; UHFT v6.0 &amp; 8-Scale Spectral Atlas (Golden Shadow &middot; Ledger v83)</title>
-<meta name="description" content="Unified Holoreversal Field Theory (UHFT v6.0, Verified Ledger v83: 748 Lean 4 modules / 12,258 theorems), 8-Scale WebGL2 Spectral Atlas, and CERN-OHL-P-2.0 classical hardware blueprints." />
+<title>HOLOREVERSAL.COM &mdash; UHFT v6.0 &amp; 8-Scale Spectral Atlas (Golden Shadow &middot; Ledger v94)</title>
+<meta name="description" content="Unified Holoreversal Field Theory (UHFT v6.0, Six Founding Axioms, Verified Ledger v94: 748 Lean 4 modules / 12,448 theorems), 8-Scale WebGL2 Spectral Atlas, and CERN-OHL-P-2.0 classical hardware blueprints." />
 <style>
 :root {
   --obsidian: #030409;
   --obsidian-mid: #070a13;
-  --card: rgba(8, 10, 18, 0.86);
-  --card-hi: rgba(12, 15, 26, 0.94);
+  --card: rgba(8, 10, 18, 0.88);
+  --card-hi: rgba(13, 16, 28, 0.95);
   --gold-hi: #fff5d1;
   --champagne: #eed79a;
   --gold: #d4af37;
   --amber: #f59e0b;
   --bronze: #8a681c;
-  --border-gold: rgba(238, 215, 154, 0.24);
-  --border-gold-hi: rgba(238, 215, 154, 0.56);
+  --border-gold: rgba(238, 215, 154, 0.25);
+  --border-gold-hi: rgba(238, 215, 154, 0.62);
   --text: #f3efe6;
   --muted: #a6a092;
   --cyan: #38bdf8;
@@ -32,7 +32,7 @@ html { scroll-behavior: smooth; background: var(--obsidian); color: var(--text);
 body {
   background:
     radial-gradient(circle at 50% 14%, rgba(212, 175, 55, 0.11), transparent 44%),
-    radial-gradient(circle at 14% 72%, rgba(238, 215, 154, 0.05), transparent 38%),
+    radial-gradient(circle at 14% 62%, rgba(238, 215, 154, 0.05), transparent 38%),
     radial-gradient(circle at 86% 78%, rgba(192, 132, 252, 0.05), transparent 38%),
     var(--obsidian);
   line-height: 1.56;
@@ -53,9 +53,9 @@ a:hover { color: var(--gold-hi); text-decoration: none; }
 }
 .topbar {
   position: sticky; top: 0; z-index: 40;
-  background: rgba(3, 4, 9, 0.90); backdrop-filter: blur(14px);
+  background: rgba(3, 4, 9, 0.91); backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-gold);
-  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.78);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.80);
   padding: 11px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
 }
 .brand { display: flex; align-items: center; gap: 11px; }
@@ -72,9 +72,9 @@ a:hover { color: var(--gold-hi); text-decoration: none; }
   letter-spacing: 0.11em; text-transform: uppercase; color: var(--gold-hi);
 }
 .brand-sub { font-family: var(--mono); font-size: 10.5px; color: var(--champagne); opacity: 0.86; }
-.nav-links { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; font-size: 12.5px; }
+.nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 12.5px; }
 .nav-links a.nav-item {
-  color: var(--muted); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; font-size: 11.5px;
+  color: var(--muted); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; font-size: 11.2px;
 }
 .nav-links a.nav-item:hover { color: var(--gold-hi); }
 .btn {
@@ -107,7 +107,7 @@ a:hover { color: var(--gold-hi); text-decoration: none; }
   background: linear-gradient(165deg, rgba(12, 15, 26, 0.90), rgba(4, 6, 12, 0.95));
   border: 1px solid var(--border-gold);
   box-shadow: inset 0 1px 0 rgba(238, 215, 154, 0.20), 0 24px 64px rgba(0, 0, 0, 0.88);
-  margin-bottom: 32px;
+  margin-bottom: 34px;
 }
 .badge-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 13px; }
 .badge {
@@ -117,6 +117,7 @@ a:hover { color: var(--gold-hi); text-decoration: none; }
 }
 .badge-em { border-color: rgba(52, 211, 153, 0.42); color: var(--emerald); }
 .badge-violet { border-color: rgba(192, 132, 252, 0.42); color: var(--violet); }
+.badge-cyan { border-color: rgba(56, 189, 248, 0.42); color: var(--cyan); }
 .hero h1 {
   font-family: var(--serif); font-size: clamp(23px, 3vw, 34px);
   line-height: 1.22; letter-spacing: 0.03em; margin-bottom: 12px;
@@ -139,22 +140,149 @@ a:hover { color: var(--gold-hi); text-decoration: none; }
 #c26HeroCanvas { width: 100%; max-width: 390px; height: auto; cursor: grab; touch-action: none; }
 #c26HeroCanvas:active { cursor: grabbing; }
 .c26-controls { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 7px; }
-.btn-xs { font-family: var(--mono); font-size: 10.5px; padding: 4.5px 9px; border-radius: 6px; }
+.btn-xs { font-family: var(--mono); font-size: 10.4px; padding: 4.5px 8.5px; border-radius: 6px; }
 .btn-xs.active {
   border-color: var(--gold-hi); color: #05060c;
   background: linear-gradient(145deg, #f5e2aa, #d4af37);
 }
 .c26-caption { font-family: var(--mono); font-size: 10.3px; color: var(--champagne); opacity: 0.88; text-align: center; margin-top: 7px; }
-section { margin-top: 36px; }
+section { margin-top: 38px; }
 .sec-hdr {
   display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
-  margin-bottom: 14px; padding-bottom: 7px; border-bottom: 1px solid rgba(238, 215, 154, 0.16);
+  margin-bottom: 15px; padding-bottom: 8px; border-bottom: 1px solid rgba(238, 215, 154, 0.18);
 }
 .sec-hdr h2 {
   font-family: var(--serif); font-size: 18.5px; letter-spacing: 0.06em;
   text-transform: uppercase; color: var(--gold-hi);
 }
-.sec-hdr span { font-family: var(--mono); font-size: 11px; color: var(--champagne); opacity: 0.85; }
+.sec-hdr span { font-family: var(--mono); font-size: 11px; color: var(--champagne); opacity: 0.86; }
+
+/* === SIX FOUNDING AXIOMS: SCULPTED OBSIDIAN & GOLD KEYSTONE MONOLITHS === */
+.axioms-frame {
+  position: relative;
+  padding: 22px;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.13), transparent 58%),
+    linear-gradient(180deg, rgba(10, 13, 24, 0.92), rgba(4, 5, 11, 0.96));
+  border: 1px solid rgba(238, 215, 154, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.22), 0 22px 58px rgba(0, 0, 0, 0.86);
+}
+.axioms-lead {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  padding-bottom: 14px; margin-bottom: 16px;
+  border-bottom: 1px solid rgba(238, 215, 154, 0.16);
+}
+.axioms-lead p {
+  font-size: 13.4px; color: var(--muted); max-width: 820px;
+}
+.axioms-lead p strong { color: var(--gold-hi); font-weight: 700; }
+.axioms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.axiom-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(165deg, rgba(15, 19, 34, 0.95) 0%, rgba(6, 8, 15, 0.98) 100%);
+  border: 1px solid rgba(238, 215, 154, 0.26);
+  border-radius: 13px;
+  padding: 16px 15px 15px;
+  display: flex; flex-direction: column; gap: 9px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(238, 215, 154, 0.14), 0 12px 30px rgba(0, 0, 0, 0.72);
+  transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.axiom-card::before {
+  content: "";
+  position: absolute; top: 0; left: 14%; right: 14%; height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(255, 245, 209, 0.78), transparent);
+  opacity: 0.55; transition: opacity 0.18s ease;
+}
+.axiom-card::after {
+  content: "";
+  position: absolute; top: 7px; right: 7px; width: 10px; height: 10px;
+  border-top: 1px solid rgba(238, 215, 154, 0.42);
+  border-right: 1px solid rgba(238, 215, 154, 0.42);
+  pointer-events: none;
+}
+.axiom-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(238, 215, 154, 0.58);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.30), 0 16px 38px rgba(212, 175, 55, 0.15);
+}
+.axiom-card.active {
+  border-color: var(--gold-hi);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16), transparent 68%),
+    linear-gradient(165deg, rgba(19, 23, 40, 0.97) 0%, rgba(7, 9, 17, 0.99) 100%);
+  box-shadow: 0 0 0 1px rgba(255, 245, 209, 0.32), 0 16px 42px rgba(212, 175, 55, 0.22);
+}
+.axiom-card.active::before { opacity: 1.0; left: 6%; right: 6%; }
+.axiom-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.axiom-seal {
+  display: inline-flex; align-items: center; gap: 7px;
+}
+.axiom-num {
+  min-width: 30px; height: 26px; padding: 0 7px;
+  border-radius: 6px;
+  background: linear-gradient(145deg, #f5e2aa 0%, #c99e2c 56%, #6e4f10 100%);
+  color: #04050a;
+  font-family: var(--serif); font-weight: 900; font-size: 12px; letter-spacing: 0.05em;
+  display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.32), inset 0 1px 0 #fffbe6;
+}
+.axiom-kicker {
+  font-family: var(--mono); font-size: 9.8px; font-weight: 700;
+  letter-spacing: 0.09em; text-transform: uppercase; color: var(--champagne);
+}
+.axiom-tier {
+  font-family: var(--mono); font-size: 9px; font-weight: 700;
+  padding: 2px 7px; border-radius: 999px;
+  border: 1px solid rgba(238, 215, 154, 0.30);
+  background: rgba(3, 4, 9, 0.88); color: var(--champagne);
+  white-space: nowrap;
+}
+.axiom-tier.tier-em { border-color: rgba(52, 211, 153, 0.42); color: var(--emerald); }
+.axiom-tier.tier-vi { border-color: rgba(192, 132, 252, 0.44); color: var(--violet); }
+.axiom-tier.tier-cy { border-color: rgba(56, 189, 248, 0.44); color: var(--cyan); }
+.axiom-title {
+  font-family: var(--serif); font-size: 14.8px; font-weight: 700;
+  letter-spacing: 0.03em; line-height: 1.26; color: var(--gold-hi);
+}
+.axiom-op {
+  font-family: var(--mono); font-size: 10.7px; line-height: 1.42;
+  background: rgba(2, 3, 8, 0.94);
+  border: 1px solid rgba(212, 175, 55, 0.30);
+  border-left: 2.5px solid var(--gold);
+  border-radius: 7px; padding: 6.5px 9px;
+  color: var(--champagne);
+  overflow-x: auto;
+}
+.axiom-desc {
+  font-size: 12.6px; line-height: 1.5; color: var(--muted); flex: 1;
+}
+.axiom-desc strong { color: var(--text); }
+.axiom-inspector {
+  margin-top: 15px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(16, 20, 36, 0.96), rgba(7, 9, 17, 0.98));
+  border: 1px solid rgba(238, 215, 154, 0.44);
+  box-shadow: inset 0 1px 0 rgba(255, 245, 209, 0.18);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start;
+}
+.ax-insp-col { display: flex; flex-direction: column; gap: 5px; }
+.ax-insp-lbl {
+  font-family: var(--mono); font-size: 9.8px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold);
+}
+.ax-insp-txt { font-size: 12.5px; color: var(--text); line-height: 1.5; }
+.ax-insp-txt span.muted { color: var(--muted); }
+
 .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
 .card {
   background: linear-gradient(165deg, var(--card-hi), var(--card));
@@ -220,8 +348,16 @@ footer {
   margin-top: 46px; padding-top: 18px; border-top: 1px solid var(--border-gold);
   font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
 }
+@media (max-width: 960px) {
+  .axioms-grid { grid-template-columns: repeat(2, 1fr); }
+  .axiom-inspector { grid-template-columns: 1fr; }
+}
 @media (max-width: 880px) {
   .hero { grid-template-columns: 1fr; padding: 18px; }
+}
+@media (max-width: 620px) {
+  .axioms-grid { grid-template-columns: 1fr; }
+  .axioms-frame { padding: 15px; }
 }
 </style>
 </head>
@@ -233,17 +369,18 @@ footer {
   <div class="brand">
     <div class="emblem">&Phi;</div>
     <div class="brand-col">
-      <span class="brand-title">Holoreversal &middot; UHFT v6.0</span>
-      <span class="brand-sub">Golden Shadow &middot; Hallelujah Protocol v2.0 (0 PII) &middot; Verified Ledger v83 (748 / 12,258)</span>
+      <span class="brand-title">Holoreversal.com &middot; UHFT v6.0</span>
+      <span class="brand-sub">Golden Shadow &middot; Hallelujah Protocol v2.0 (0 PII) &middot; Verified Ledger v94 (772 / 12,448)</span>
     </div>
   </div>
   <nav class="nav-links">
+    <a class="nav-item" href="#axioms">Six Axioms</a>
     <a class="nav-item" href="#atlas">8-Scale Atlas</a>
     <a class="nav-item" href="#architecture">Epistemic Tiers</a>
     <a class="nav-item" href="#constants">v5.6.1 Locks</a>
     <a class="nav-item" href="#hardware">Branch 4 Hardware</a>
     <a class="nav-item" href="#verify">Verify &amp; Files</a>
-    <a class="btn btn-gold" id="btnSmartLaunch" href="./atlas/UHFT_v6.0_Holographic_Atlas_v76_PUBLIC_CRYSTAL_AIRGAPPED.html?v=83">Launch Spectral Atlas &rarr;</a>
+    <a class="btn btn-gold" id="btnSmartLaunch" href="./atlas/v94_crystal_gold_desktop.html?v=94">Launch Spectral Atlas &rarr;</a>
   </nav>
 </header>
 
@@ -257,7 +394,7 @@ footer {
       </div>
       <h1 class="gold-grad">Discrete Fullerene Spectral Geometry, Machine-Checked in Lean 4 &amp; Mapped Across 8 Cosmic Scales</h1>
       <p>
-        Unified Holoreversal Field Theory (UHFT v6.0) anchors a complexified, band-limited 4D spacetime framework to the unweighted 26-node
+        Unified Holoreversal Field Theory (UHFT v6.0) anchors a complexified, band-limited 4D spacetime framework to Six Founding Axioms and the unweighted 26-node
         <span class="mono" style="color:var(--champagne)">C26(D3h)</span> fullerene graph Laplacian <span class="mono" style="color:var(--champagne)">L26 = 3I &minus; A</span>,
         pairing a line-audited formal Lean 4 corpus with an air-gapped 8-scale WebGL2 astrophysical Spectral Atlas
         and 38 classical <span class="mono" style="color:var(--champagne)">CERN-OHL-P-2.0</span> circuit and wave-sorter blueprints.
@@ -267,10 +404,10 @@ footer {
         &varepsilon; = exp(&minus;2&pi; / 3&nu;1) = 0.01342457 &middot; L* = 4&pi; / 3&nu;1 = 8.621340
       </div>
       <div class="cta-row">
-        <a class="btn btn-gold" href="./atlas/UHFT_v6.0_Holographic_Atlas_v76_PUBLIC_CRYSTAL_AIRGAPPED.html?v=83">&#9654; Desktop Spectral Atlas (8-Scale)</a>
-        <a class="btn btn-obsidian" href="./atlas/UHFT_v6.0_Holographic_Atlas_v76_MOBILE_AIRGAPPED.html?v=83">&#9654; Mobile Touch Atlas</a>
-        <a class="btn" href="./atlas/?v=83">Crystalline Launcher</a>
-        <a class="btn" href="./docs/UHFT_v6.0_Master_Monograph.pdf">Master Monograph (PDF)</a>
+        <a class="btn btn-gold" href="./atlas/v94_crystal_gold_desktop.html?v=94">&#9654; Desktop Spectral Atlas (8-Scale)</a>
+        <a class="btn btn-obsidian" href="./atlas/v94_crystal_gold_mobile.html?v=94">&#9654; Mobile Touch Atlas</a>
+        <a class="btn" href="./atlas/?v=94">Crystalline Launcher</a>
+        <a class="btn" href="#axioms">Inspect Six Axioms &darr;</a>
       </div>
     </div>
 
@@ -279,8 +416,9 @@ footer {
       <div class="c26-controls">
         <button type="button" class="btn btn-xs active" id="btnModeGold">Crystal Gold</button>
         <button type="button" class="btn btn-xs" id="btnSnapHex">Hex Center</button>
-        <button type="button" class="btn btn-xs" id="btnModeParity">D3h Parity (10/6/10)</button>
+        <button type="button" class="btn btn-xs" id="btnModeParity">D3h Parity</button>
         <button type="button" class="btn btn-xs" id="btnModeDipole">A2'' Gap (&nu;1)</button>
+        <button type="button" class="btn btn-xs" id="btnModeTriad">Z3 Triad</button>
       </div>
       <div class="c26-caption" id="c26ModeNote">
         Spherical Steinitz Planar C26(D3h) Crystal &middot; 12 Pentagons + 3 Waist Hexagons (39 Edges) &middot; Drag to rotate
@@ -288,9 +426,145 @@ footer {
     </div>
   </section>
 
+  <!-- SECTION I: SIX FOUNDING AXIOMS (MONOLITHIC ARCHITECTURAL KEYSTONES) -->
+  <section id="axioms" aria-label="Six Founding Axioms of UHFT">
+    <div class="sec-hdr">
+      <h2>I. The Six Founding Axioms &mdash; Concrete Anchors of UHFT v6.0</h2>
+      <span>M&#8308;_&Copf; Holomorphic Projection &harr; Discrete C26(D3h) Laplacian L26 = 3I &minus; A</span>
+    </div>
+
+    <div class="axioms-frame">
+      <div class="axioms-lead">
+        <p>
+          <strong>Structural Bedrock:</strong> UHFT models 4D spacetime on a complexified pseudo-Riemannian manifold
+          <span class="mono" style="color:var(--champagne)">M&#8308;_&Copf; (z^&mu; = x^&mu; + i y^&mu;)</span> anchored to the discrete 26-node
+          <span class="mono" style="color:var(--champagne)">C26(D3h)</span> fullerene graph Laplacian <span class="mono" style="color:var(--champagne)">L26 = 3I &minus; A</span>.
+          Select any keystone monolith below to inspect its certified Lean 4 / Tier I anchor, continuum scope boundary, and live crystal symmetry mode.
+        </p>
+        <span class="badge">CLICK ANY KEYSTONE MONOLITH TO SYNC CRYSTAL &amp; AUDIT LEDGER</span>
+      </div>
+
+      <div class="axioms-grid" id="axiomsGrid">
+        <!-- Axiom I -->
+        <article class="axiom-card active" data-axiom="0" tabindex="0" role="button" aria-pressed="true">
+          <div class="axiom-top">
+            <div class="axiom-seal">
+              <span class="axiom-num">I</span>
+              <span class="axiom-kicker">Axiom I</span>
+            </div>
+            <span class="axiom-tier tier-cy">EUCLIDEAN TIER I / TIER II.A</span>
+          </div>
+          <h3 class="axiom-title">Holoreversal Duality</h3>
+          <div class="axiom-op">&part;_{z&#772;^&mu;} &Phi; = 0 &middot; z^&mu; &harr; z&#772;^&mu; &rArr; Real Slice y^&mu; = 0</div>
+          <p class="axiom-desc">
+            Real Lorentzian spacetime (<span class="mono">y^&mu; = 0</span>) is the boundary projection of holomorphic fields on
+            <strong>M&#8308;_&Copf;</strong>, locked by Cauchy&ndash;Riemann analyticity and complex conjugation reversal <span class="mono">z &harr; z&#772;</span>.
+          </p>
+        </article>
+
+        <!-- Axiom II -->
+        <article class="axiom-card" data-axiom="1" tabindex="0" role="button" aria-pressed="false">
+          <div class="axiom-top">
+            <div class="axiom-seal">
+              <span class="axiom-num">II</span>
+              <span class="axiom-kicker">Axiom II</span>
+            </div>
+            <span class="axiom-tier">SYMMETRY &amp; VACUUM</span>
+          </div>
+          <h3 class="axiom-title">Balanced&ndash;Imbalanced Equilibrium</h3>
+          <div class="axiom-op">Spin(1,3) &times; G_GUT Invariance &middot; &lang;&Phi;&rang; &ne; 0</div>
+          <p class="axiom-desc">
+            The unified action remains strictly <strong>Spin(1,3) &times; G_GUT</strong>-invariant while the physical vacuum settles at an off-center expectation value <span class="mono">&lang;&Phi;&rang; &ne; 0</span>.
+          </p>
+        </article>
+
+        <!-- Axiom III -->
+        <article class="axiom-card" data-axiom="2" tabindex="0" role="button" aria-pressed="false">
+          <div class="axiom-top">
+            <div class="axiom-seal">
+              <span class="axiom-num">III</span>
+              <span class="axiom-kicker">Axiom III</span>
+            </div>
+            <span class="axiom-tier tier-em">DISCRETE-EFT P_{&kappa;_PW M*}</span>
+          </div>
+          <h3 class="axiom-title">Submanifold Envelope Projection</h3>
+          <div class="axiom-op">&part;&Omega; &rarr; &Omega;_loc &middot; Im(P_{&kappa;_PW M*}) &middot; Spec(L26) &sub; [0, 6]</div>
+          <p class="axiom-desc">
+            Local subsystems inherit ambient symmetry, spectral band-limits, and metric structure via <strong>boundary-constrained effective field theory</strong>.
+          </p>
+        </article>
+
+        <!-- Axiom IV -->
+        <article class="axiom-card" data-axiom="3" tabindex="0" role="button" aria-pressed="false">
+          <div class="axiom-top">
+            <div class="axiom-seal">
+              <span class="axiom-num">IV</span>
+              <span class="axiom-kicker">Axiom IV</span>
+            </div>
+            <span class="axiom-tier tier-em">TIER I RATIO / REMARK 4.1</span>
+          </div>
+          <h3 class="axiom-title">Scale-Invariant Self-Similarity</h3>
+          <div class="axiom-op">&alpha;_scale = &varepsilon;&#8315;&#185; = exp(2&pi; / 3&nu;1) = 74.4903</div>
+          <p class="axiom-desc">
+            Dimensionless ratios preserve structural form across scales via regulator-damped RG flow (<span class="mono">&Delta;t = 1/(3&nu;1) = 0.6861</span>; <span class="mono">R_eff(N,S) = 4/3</span>).
+          </p>
+        </article>
+
+        <!-- Axiom V -->
+        <article class="axiom-card" data-axiom="4" tabindex="0" role="button" aria-pressed="false">
+          <div class="axiom-top">
+            <div class="axiom-seal">
+              <span class="axiom-num">V</span>
+              <span class="axiom-kicker">Axiom V</span>
+            </div>
+            <span class="axiom-tier tier-em">TIER I Z3 &amp; HOPF</span>
+          </div>
+          <h3 class="axiom-title">&Zopf;&#8323; Phase-Singularity &amp; Hopf Topology</h3>
+          <div class="axiom-op">1 + &omega; + &omega;&sup2; = 0 (120&deg; Triad) &middot; S&sup3; &rarr; S&sup2;</div>
+          <p class="axiom-desc">
+            <strong>120&deg; rotational triads</strong> (<span class="mono">1 + &omega; + &omega;&sup2; = 0</span>) generate topologically protected vortex cores, chiral dark-mode decoupling, and <span class="mono">S&sup3; &rarr; S&sup2;</span> Hopf fibrations.
+          </p>
+        </article>
+
+        <!-- Axiom VI -->
+        <article class="axiom-card" data-axiom="5" tabindex="0" role="button" aria-pressed="false">
+          <div class="axiom-top">
+            <div class="axiom-seal">
+              <span class="axiom-num">VI</span>
+              <span class="axiom-kicker">Axiom VI</span>
+            </div>
+            <span class="axiom-tier tier-vi">TIER I H160 / WALL 1 OPEN</span>
+          </div>
+          <h3 class="axiom-title">D&#8323;&#8341; Discrete-to-Continuum Correspondence</h3>
+          <div class="axiom-op">L26 &rarr; &square; &middot; H160 = H80 &oplus; H80* = 96_SM &oplus; 64_Mirror</div>
+          <p class="axiom-desc">
+            The covariant d'Alembertian <span class="mono">&square;</span> emerges as the long-wavelength limit of <span class="mono">C26(D3h)</span> coupled to <strong>H&#8321;&#8326;&#8320;</strong> (<span class="mono">5 &times; 32</span> in KO-dimension 6).
+          </p>
+        </article>
+      </div>
+
+      <!-- Live Axiom Anchor Audit Strip -->
+      <div class="axiom-inspector" id="axiomInspector" aria-live="polite">
+        <div class="ax-insp-col">
+          <span class="ax-insp-lbl" id="axInspTitle">AXIOM I &middot; CERTIFIED TIER I &amp; FORMAL ANCHOR</span>
+          <p class="ax-insp-txt" id="axInspCert">
+            <span class="mono" style="color:var(--champagne)">EuclideanRegulatorAndDuhamelExact.lean</span> certifies entire momentum-space pole-freedom (<span class="mono">exp(&minus;z) &ne; 0</span>, zero ghost poles, residue <span class="mono">+1</span> at <span class="mono">z = 0</span>) and <span class="mono">&sigma;_h</span> mirror conjugation (<span class="mono">+10 / 6 / &minus;10</span>) on <span class="mono">C26(D3h)</span>.
+          </p>
+        </div>
+        <div class="ax-insp-col">
+          <span class="ax-insp-lbl" id="axInspScopeLbl">EPISTEMIC SCOPE BOUNDARY &amp; CONFLATION GUARDRAIL</span>
+          <p class="ax-insp-txt" id="axInspScope">
+            Euclidean pole-freedom does not refute Woodard (<span class="mono">arXiv:2602.16190v2</span>) on unrestricted real-time spaces; UHFT enforces Kempf band-limitation <span class="mono">P_{&kappa;_PW M*}</span>. <span class="muted">(Atlas <span class="mono">r' = R0&sup2;/r</span> is a classical 3D optical conformal lens, distinct from 4D <span class="mono">M&#8308;_&Copf;</span> holoreversal PDEs.)</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION II: 8-SCALE SPECTRAL ATLAS -->
   <section id="atlas">
     <div class="sec-hdr">
-      <h2>I. 8-Scale Spectral Atlas &amp; 3-Channel Falsification Engine</h2>
+      <h2>II. 8-Scale Spectral Atlas &amp; 3-Channel Falsification Engine</h2>
       <span>Origin-Rebased Float64 &rarr; Float32 WebGL2 &middot; 0 External URLs</span>
     </div>
     <div class="pill-bar" id="scalePillsHome"></div>
@@ -301,15 +575,16 @@ footer {
       </div>
       <p id="scaleDetailBody" style="font-size:13.2px; color:var(--muted);"></p>
       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
-        <a class="btn btn-xs btn-gold" href="./atlas/UHFT_v6.0_Holographic_Atlas_v76_PUBLIC_CRYSTAL_AIRGAPPED.html?v=83">Open in Desktop Atlas &rarr;</a>
-        <a class="btn btn-xs btn-obsidian" href="./atlas/UHFT_v6.0_Holographic_Atlas_v76_MOBILE_AIRGAPPED.html?v=83">Open in Mobile Atlas &rarr;</a>
+        <a class="btn btn-xs btn-gold" href="./atlas/v94_crystal_gold_desktop.html?v=94">Open in Desktop Atlas &rarr;</a>
+        <a class="btn btn-xs btn-obsidian" href="./atlas/v94_crystal_gold_mobile.html?v=94">Open in Mobile Atlas &rarr;</a>
       </div>
     </div>
   </section>
 
+  <!-- SECTION III: EPISTEMIC TIERS & BEDROCK WALLS -->
   <section id="architecture">
     <div class="sec-hdr">
-      <h2>II. Epistemic Architecture &amp; Five Explicit Open Bedrock Walls</h2>
+      <h2>III. Epistemic Architecture &amp; Five Explicit Open Bedrock Walls</h2>
       <span>Strict Tier I / Postulate / Frontier / Continuum Separation</span>
     </div>
     <div class="card-grid">
@@ -323,7 +598,7 @@ footer {
       </div>
 
       <div class="card">
-        <span class="badge" style="align-self:flex-start;">POSTULATE &amp; FRONTIER (384 / 7,422 &middot; Q1&ndash;Q80)</span>
+        <span class="badge" style="align-self:flex-start;">POSTULATE &amp; FRONTIER (408 / 7,612 &middot; Q1&ndash;Q104)</span>
         <h3>Foundational Postulate &amp; Band-Limited Truncation</h3>
         <ul>
           <li><strong>Remark 4.1 Postulate:</strong> <span class="mono">M* = M_Pl &middot; &varepsilon; = 3.269e16 GeV</span> (<span class="mono">&ell;* = 6.0365e-31 cm</span>) is badged explicitly as a structural postulate rather than derived from a continuum action.</li>
@@ -342,9 +617,10 @@ footer {
     </div>
   </section>
 
+  <!-- SECTION IV: CANONICAL CONSTANTS -->
   <section id="constants">
     <div class="sec-hdr">
-      <h2>III. Canonical UHFT v5.6.1 / v6.0 Locked Parameters</h2>
+      <h2>IV. Canonical UHFT v5.6.1 / v6.0 Locked Parameters</h2>
       <span>Retired v5.4 / v5.5 Draft Constants Hard-Blocked</span>
     </div>
     <div class="const-grid">
@@ -381,9 +657,10 @@ footer {
     </div>
   </section>
 
+  <!-- SECTION V: CLASSICAL HARDWARE -->
   <section id="hardware">
     <div class="sec-hdr">
-      <h2>IV. Branch 4 Classical Hardware Testbeds (CERN-OHL-P-2.0)</h2>
+      <h2>V. Branch 4 Classical Hardware Testbeds (CERN-OHL-P-2.0)</h2>
       <span>38 Device Classes &middot; 20 SPICE Decks &middot; Embodiments 1A&ndash;34</span>
     </div>
     <div class="bulkhead">
@@ -409,9 +686,10 @@ footer {
     </div>
   </section>
 
+  <!-- SECTION VI: VERIFICATION & PRIMARY FILES -->
   <section id="verify">
     <div class="sec-hdr">
-      <h2>V. 5-Minute Local Verification, Browser SHA-256 Check &amp; Primary Files</h2>
+      <h2>VI. 5-Minute Local Verification, Browser SHA-256 Check &amp; Primary Files</h2>
       <span>CC0-1.0 &middot; MIT &middot; CERN-OHL-P-2.0 &middot; Irrevocable Defensive Prior Art</span>
     </div>
     <div class="card-grid">
@@ -453,7 +731,7 @@ sha256sum -c SHA256SUMS.txt</pre>
 
   <footer>
     <span>Author: <strong style="color:var(--gold-hi)">Golden Shadow</strong> (Hallelujah Protocol v2.0 &mdash; 0 PII &middot; The Hallelujah Intuitive Open Commons)</span>
-    <span class="mono" style="color:var(--champagne)">holoreversal.org &middot; CC0-1.0 &middot; MIT &middot; CERN-OHL-P-2.0 &middot; 0 External URLs</span>
+    <span class="mono" style="color:var(--champagne)">holoreversal.com &middot; CC0-1.0 &middot; MIT &middot; CERN-OHL-P-2.0 &middot; 0 External URLs</span>
   </footer>
 </main>
 
@@ -530,13 +808,13 @@ sha256sum -c SHA256SUMS.txt</pre>
   var smartBtn = document.getElementById("btnSmartLaunch");
   function syncSmartLink() {
     var isMob = window.matchMedia && window.matchMedia("(max-width: 820px), (pointer: coarse)").matches;
-    smartBtn.setAttribute("href", isMob ? "./atlas/UHFT_v6.0_Holographic_Atlas_v76_MOBILE_AIRGAPPED.html?v=83" : "./atlas/UHFT_v6.0_Holographic_Atlas_v76_PUBLIC_CRYSTAL_AIRGAPPED.html?v=83");
+    smartBtn.setAttribute("href", isMob ? "./atlas/UHFT_v6.0_Holographic_Atlas_v76_MOBILE_AIRGAPPED.html?v=84" : "./atlas/UHFT_v6.0_Holographic_Atlas_v76_PUBLIC_CRYSTAL_AIRGAPPED.html?v=84");
   }
   syncSmartLink();
   window.addEventListener("resize", syncSmartLink);
 
   /* 3. Spherical Steinitz Planar-Faced Convex C26(D3h) Crystalline Fullerene Renderer */
-  var VERTS = [[0.0000000,0.0000000,1.6020500,1,1.806748],[0.8529346,0.0000000,1.3554583,1,1.514137],[-0.4264673,0.7386630,1.3554583,1,1.514137],[-0.4264673,-0.7386630,1.3554583,1,1.514137],[1.0832684,-0.8088833,0.8838162,1,1.000000],[1.0832684,0.8088833,0.8838162,1,1.000000],[0.1588793,1.3425796,0.8838162,1,1.000000],[-1.2421476,0.5336963,0.8838162,1,1.000000],[-1.2421476,-0.5336963,0.8838162,1,1.000000],[0.1588793,-1.3425796,0.8838162,1,1.000000],[1.5148938,-0.5596842,0.0000000,0,0.000000],[1.5148938,0.5596842,0.0000000,0,0.000000],[-0.2727462,1.5917786,0.0000000,0,0.000000],[-1.2421476,1.0320944,0.0000000,0,0.000000],[-1.2421476,-1.0320944,0.0000000,0,0.000000],[-0.2727462,-1.5917786,0.0000000,0,0.000000],[1.0832684,-0.8088833,-0.8838162,-1,-1.000000],[1.0832684,0.8088833,-0.8838162,-1,-1.000000],[0.1588793,1.3425796,-0.8838162,-1,-1.000000],[-1.2421476,0.5336963,-0.8838162,-1,-1.000000],[-1.2421476,-0.5336963,-0.8838162,-1,-1.000000],[0.1588793,-1.3425796,-0.8838162,-1,-1.000000],[0.8529346,0.0000000,-1.3554583,-1,-1.514137],[-0.4264673,0.7386630,-1.3554583,-1,-1.514137],[-0.4264673,-0.7386630,-1.3554583,-1,-1.514137],[0.0000000,0.0000000,-1.6020500,-1,-1.806748]];
+  var VERTS = [[0.0000000,0.0000000,1.6020500,1,1.806748,-1],[0.8529346,0.0000000,1.3554583,1,1.514137,0],[-0.4264673,0.7386630,1.3554583,1,1.514137,1],[-0.4264673,-0.7386630,1.3554583,1,1.514137,2],[1.0832684,-0.8088833,0.8838162,1,1.000000,0],[1.0832684,0.8088833,0.8838162,1,1.000000,0],[0.1588793,1.3425796,0.8838162,1,1.000000,1],[-1.2421476,0.5336963,0.8838162,1,1.000000,1],[-1.2421476,-0.5336963,0.8838162,1,1.000000,2],[0.1588793,-1.3425796,0.8838162,1,1.000000,2],[1.5148938,-0.5596842,0.0000000,0,0.000000,0],[1.5148938,0.5596842,0.0000000,0,0.000000,0],[-0.2727462,1.5917786,0.0000000,0,0.000000,1],[-1.2421476,1.0320944,0.0000000,0,0.000000,1],[-1.2421476,-1.0320944,0.0000000,0,0.000000,2],[-0.2727462,-1.5917786,0.0000000,0,0.000000,2],[1.0832684,-0.8088833,-0.8838162,-1,-1.000000,0],[1.0832684,0.8088833,-0.8838162,-1,-1.000000,0],[0.1588793,1.3425796,-0.8838162,-1,-1.000000,1],[-1.2421476,0.5336963,-0.8838162,-1,-1.000000,1],[-1.2421476,-0.5336963,-0.8838162,-1,-1.000000,2],[0.1588793,-1.3425796,-0.8838162,-1,-1.000000,2],[0.8529346,0.0000000,-1.3554583,-1,-1.514137,0],[-0.4264673,0.7386630,-1.3554583,-1,-1.514137,1],[-0.4264673,-0.7386630,-1.3554583,-1,-1.514137,2],[0.0000000,0.0000000,-1.6020500,-1,-1.806748,-1]];
   var EDGES = [[0,1],[1,4],[1,5],[5,6],[10,11],[17,18],[22,16],[22,17],[25,22],[0,2],[2,6],[2,7],[7,8],[12,13],[19,20],[23,18],[23,19],[25,23],[0,3],[3,8],[3,9],[9,4],[14,15],[21,16],[24,20],[24,21],[25,24],[4,10],[10,16],[5,11],[11,17],[6,12],[12,18],[7,13],[13,19],[8,14],[14,20],[9,15],[15,21]];
   var FACES = [[0,1,5,6,2],[1,4,10,11,5],[5,11,17,18,12,6],[22,17,11,10,16],[25,23,18,17,22],[0,2,7,8,3],[2,6,12,13,7],[7,13,19,20,14,8],[23,19,13,12,18],[25,24,20,19,23],[0,3,9,4,1],[3,8,14,15,9],[9,15,21,16,10,4],[24,21,15,14,20],[25,22,16,21,24]];
 
@@ -554,6 +832,7 @@ sha256sum -c SHA256SUMS.txt</pre>
   var btnHex = document.getElementById("btnSnapHex");
   var btnParity = document.getElementById("btnModeParity");
   var btnDipole = document.getElementById("btnModeDipole");
+  var btnTriad = document.getElementById("btnModeTriad");
   var modeNote = document.getElementById("c26ModeNote");
 
   function clearActiveBtns() {
@@ -561,29 +840,40 @@ sha256sum -c SHA256SUMS.txt</pre>
     btnHex.classList.remove("active");
     btnParity.classList.remove("active");
     btnDipole.classList.remove("active");
+    btnTriad.classList.remove("active");
   }
 
-  btnGold.addEventListener("click", function () {
-    colorMode = "gold"; autoSpin = true; targetYaw = null; targetPitch = null;
-    clearActiveBtns(); btnGold.classList.add("active");
-    modeNote.textContent = "Spherical Steinitz Planar C26(D3h) Crystal \u00b7 12 Pentagons + 3 Waist Hexagons (39 Edges)";
-  });
-  btnHex.addEventListener("click", function () {
-    colorMode = "gold"; showHexPin = true; autoSpin = false;
-    targetYaw = -Math.PI / 6.0; targetPitch = 0.0;
-    clearActiveBtns(); btnHex.classList.add("active");
-    modeNote.textContent = "Hexagon-Centered Axis (Planar Waist Hexagon + Glowing Center Pinpoint)";
-  });
-  btnParity.addEventListener("click", function () {
-    colorMode = "parity"; autoSpin = true; targetYaw = null; targetPitch = null;
-    clearActiveBtns(); btnParity.classList.add("active");
-    modeNote.textContent = "D3h Mirror Parity (\u03c3_h): Champagne Gold North (+10) \u00b7 Cyan Equator (6) \u00b7 Violet South (-10)";
-  });
-  btnDipole.addEventListener("click", function () {
-    colorMode = "dipole"; autoSpin = true; targetYaw = null; targetPitch = null;
-    clearActiveBtns(); btnDipole.classList.add("active");
-    modeNote.textContent = "Exact A2'' Polar Dipole Eigenvector (\u03bd1 = 0.48586307): Gold (+z), Obsidian Equator (0), Cyan (-z)";
-  });
+  function activateCrystalMode(mode) {
+    clearActiveBtns();
+    if (mode === "hex") {
+      colorMode = "gold"; showHexPin = true; autoSpin = false;
+      targetYaw = -Math.PI / 6.0; targetPitch = 0.0;
+      btnHex.classList.add("active");
+      modeNote.textContent = "Hexagon-Centered Axis (Planar Waist Hexagon + Glowing Center Pinpoint)";
+    } else if (mode === "parity") {
+      colorMode = "parity"; autoSpin = true; targetYaw = null; targetPitch = null;
+      btnParity.classList.add("active");
+      modeNote.textContent = "Axiom I / D3h Mirror Parity (\u03c3_h): Champagne Gold North (+10) \u00b7 Cyan Equator (6) \u00b7 Violet South (-10)";
+    } else if (mode === "dipole") {
+      colorMode = "dipole"; autoSpin = true; targetYaw = null; targetPitch = null;
+      btnDipole.classList.add("active");
+      modeNote.textContent = "Axiom IV & VI / A2'' Polar Dipole Eigenvector (\u03bd1 = 0.48586307): Gold (+z), Equator (0), Cyan (-z)";
+    } else if (mode === "triad") {
+      colorMode = "triad"; autoSpin = true; targetYaw = null; targetPitch = Math.PI * 0.42;
+      btnTriad.classList.add("active");
+      modeNote.textContent = "Axiom V / Z3 120\u00b0 Phase-Singularity Triads (1 + \u03c9 + \u03c9\u00b2 = 0; Polar Vortex Singlet Cores)";
+    } else {
+      colorMode = "gold"; showHexPin = true; autoSpin = true; targetYaw = null; targetPitch = null;
+      btnGold.classList.add("active");
+      modeNote.textContent = "Spherical Steinitz Planar C26(D3h) Crystal \u00b7 12 Pentagons + 3 Waist Hexagons (39 Edges)";
+    }
+  }
+
+  btnGold.addEventListener("click", function () { activateCrystalMode("gold"); });
+  btnHex.addEventListener("click", function () { activateCrystalMode("hex"); });
+  btnParity.addEventListener("click", function () { activateCrystalMode("parity"); });
+  btnDipole.addEventListener("click", function () { activateCrystalMode("dipole"); });
+  btnTriad.addEventListener("click", function () { activateCrystalMode("triad"); });
 
   canvas.addEventListener("pointerdown", function (e) {
     dragging = true; targetYaw = null; targetPitch = null;
@@ -606,6 +896,8 @@ sha256sum -c SHA256SUMS.txt</pre>
     return [x1, y2, z2];
   }
 
+  var triadCols = ["#eed79a", "#38bdf8", "#c084fc"];
+
   function renderFullerene() {
     if (!dragging) {
       if (targetYaw !== null && targetPitch !== null) {
@@ -614,6 +906,9 @@ sha256sum -c SHA256SUMS.txt</pre>
         pitch += (targetPitch - pitch) * 0.14;
       } else if (autoSpin) {
         yaw += 0.0055;
+        if (targetPitch !== null) {
+          pitch += (targetPitch - pitch) * 0.08;
+        }
       }
     }
 
@@ -635,7 +930,7 @@ sha256sum -c SHA256SUMS.txt</pre>
         rx: r3[0], ry: r3[1], rz: r3[2],
         sx: W * 0.5 + r3[0] * sc,
         sy: H * 0.5 - r3[2] * sc,
-        persp: persp, p: v[3], a2: v[4]
+        persp: persp, p: v[3], a2: v[4], z3: v[5]
       });
     }
 
@@ -705,6 +1000,13 @@ sha256sum -c SHA256SUMS.txt</pre>
         if (dSum > 0.2) ctx.strokeStyle = "rgba(245, 208, 107, " + alpha.toFixed(3) + ")";
         else if (dSum < -0.2) ctx.strokeStyle = "rgba(56, 189, 248, " + alpha.toFixed(3) + ")";
         else ctx.strokeStyle = "rgba(148, 163, 184, " + (alpha * 0.72).toFixed(3) + ")";
+      } else if (colorMode === "triad") {
+        if (pa.z3 === pb.z3 && pa.z3 >= 0) {
+          var tc = pa.z3 === 0 ? "238, 215, 154" : (pa.z3 === 1 ? "56, 189, 248" : "192, 132, 252");
+          ctx.strokeStyle = "rgba(" + tc + ", " + alpha.toFixed(3) + ")";
+        } else {
+          ctx.strokeStyle = "rgba(255, 245, 209, " + (alpha * 0.55).toFixed(3) + ")";
+        }
       } else {
         ctx.strokeStyle = eOrder[i].ry > 0
           ? "rgba(246, 224, 158, " + alpha.toFixed(3) + ")"
@@ -751,6 +1053,8 @@ sha256sum -c SHA256SUMS.txt</pre>
         col = nd.p > 0 ? "#eed79a" : (nd.p === 0 ? "#38bdf8" : "#c084fc");
       } else if (colorMode === "dipole") {
         col = nd.a2 > 0.05 ? "#f5d06b" : (nd.a2 < -0.05 ? "#38bdf8" : "#64748b");
+      } else if (colorMode === "triad") {
+        col = nd.z3 < 0 ? "#34d399" : triadCols[nd.z3];
       } else {
         col = nd.ry > 0 ? "#fff3c4" : "#b58928";
       }
@@ -769,7 +1073,78 @@ sha256sum -c SHA256SUMS.txt</pre>
   }
   requestAnimationFrame(renderFullerene);
 
-  /* 4. Interactive 8-Scale Atlas Rung Selector */
+  /* 4. Interactive Six Founding Axioms Inspector & Crystal Sync */
+  var AXIOMS_AUDIT = [
+    {
+      title: "AXIOM I (HOLOREVERSAL DUALITY) \u00b7 CERTIFIED ANCHOR",
+      cert: "EuclideanRegulatorAndDuhamelExact.lean (Tier I) certifies entire momentum-space pole-freedom (exp(-z) != 0, residue +1 at z = 0) and exact D3h mirror conjugation (+10 North / 6 Equator / -10 South) on C26(D3h).",
+      scope: "Euclidean pole-freedom does not refute Woodard (arXiv:2602.16190v2) on unrestricted real-time spaces; UHFT enforces Kempf band-limitation P_{kappa_PW M*}. (The Atlas r' = R0^2/r slider is a classical 3D conformal lens, distinct from 4D M^4_C PDEs.)",
+      crystal: "parity"
+    },
+    {
+      title: "AXIOM II (BALANCED-IMBALANCED EQUILIBRIUM) \u00b7 CERTIFIED ANCHOR",
+      cert: "Q31 & Q38 certify unimodular Pati-Salam / SM representations on H160 = 96_SM + 64_Mirror (Tr Y = Tr Y^3 = 0, bare sin^2(theta_W) = 3/8, Hodge-80 quartic lambda_H = g_GUT^2 / 78) with off-center seesaw & p = 3.0 inflation (n_s = 73/75 = 0.97333, r = 0.00174).",
+      scope: "Kaloper-Padilla 4-form sequestering (Q59/Q61: 5*f4 >= f2, 0.0 GeV^4 radiative leak) freezes local G_eff/G = 1 identically to General Relativity while bare numeric IR rho_DE = 2.56e-47 GeV^4 remains tracked under Open Wall 4.",
+      crystal: "gold"
+    },
+    {
+      title: "AXIOM III (SUBMANIFOLD ENVELOPE PROJECTION) \u00b7 CERTIFIED ANCHOR",
+      cert: "DiscreteEFTWoodardPairing20.lean & BatchD/Q59 formalize covariant band-limited projection onto Kempf's Paley-Wiener subspace P_{kappa_PW M*} (kappa_PW = (2*sqrt(2)+1)/6 = 0.63807119, Spec(L26) in [0, 6], UV ceiling 4 + sqrt(2)).",
+      scope: "Super-exponential real-time modes (~exp(t^2/4T^2)) lie outside L^2 Paley-Wiener band-limitation; Mashford LCF regularization (arXiv:2610.23924) is restricted strictly to C = 0 cores (Open Wall 2 covers Weyl-curved exteriors).",
+      crystal: "hex"
+    },
+    {
+      title: "AXIOM IV (SCALE-INVARIANT SELF-SIMILARITY) \u00b7 CERTIFIED ANCHOR",
+      cert: "C26FullGraphSpectralCore.lean & Foster modules certify R_eff(N,S) = 4/3 and nu1 in (0.48586307, 0.48586308), locking dimensionless L* = 4*pi/(3*nu1) = 8.621340, eps = exp(-2*pi/(3*nu1)) = 0.01342457, and alpha_scale = eps^-1 = 74.4903.",
+      scope: "Promoting dimensionless eps to M* = M_Pl * eps = 3.269e16 GeV (ell* = 6.0365e-31 cm) is explicitly tagged as Foundational Postulate (Remark 4.1 / Open Wall 1). Macroscopic hardware & astrophysical orbits obey erf(M*r/2) = 1 behind (F/M*^2)^2 = 3.342e-98 at 1 T.",
+      crystal: "dipole"
+    },
+    {
+      title: "AXIOM V (Z3 PHASE-SINGULARITY & HOPF TOPOLOGY) \u00b7 CERTIFIED ANCHOR",
+      cert: "StarHubL79ChiralExact.lean, Q67 & BatchK/Q78-Q80 certify 1 + omega + omega^2 = 0 chiral decoupling (52 invariant L79 modes with v_hub = 0; Q67 abelian C3 chiral discriminants 13^2, 9^2 disjoint from S3 polar 564, 148; D6h 9 zero-wrench dark modes, det3 = 5184 = 72^2).",
+      scope: "Macroscopic Z3 / D6h relay boards (Testbed 2B-K), toroidal baluns (1A/1B), and SE(3) S^2 x S^1 Hopf flight-control allocators operate strictly within classical Maxwellian circuit theory and Navier-Stokes mechanics (sub-unity efficiency eta < 1).",
+      crystal: "triad"
+    },
+    {
+      title: "AXIOM VI (D3h DISCRETE-TO-CONTINUUM CORRESPONDENCE) \u00b7 CERTIFIED ANCHOR",
+      cert: "Wave 13 (Q38) & Q31 certify the finite 80-site Hodge-Maxwell complex (26V + 39E + 15F, chi = 2, Tr(Delta_1^2) = 798) doubled to KO-dim 6 H160 = H80 + H80* = 5 x 32 = 96_SM + 64_Mirror under Connes-van Suijlekom Pert(A_F) inner fluctuations.",
+      scope: "Finite-graph algebra and continuum emergence are kept strictly separated: finite-graph Atiyah-Singer generation counting and dynamical Lorentzian derivation of Remark 4.1 M* remain open Tier II / Wall 1 research targets.",
+      crystal: "dipole"
+    }
+  ];
+
+  var axCards = document.querySelectorAll("#axiomsGrid .axiom-card");
+  var axTitleEl = document.getElementById("axInspTitle");
+  var axCertEl = document.getElementById("axInspCert");
+  var axScopeEl = document.getElementById("axInspScope");
+
+  function selectAxiom(idx, syncCrystal) {
+    var d = AXIOMS_AUDIT[idx];
+    if (!d) return;
+    axTitleEl.textContent = d.title;
+    axCertEl.textContent = d.cert;
+    axScopeEl.textContent = d.scope;
+    for (var i = 0; i < axCards.length; i++) {
+      var active = i === idx;
+      axCards[i].classList.toggle("active", active);
+      axCards[i].setAttribute("aria-pressed", active ? "true" : "false");
+    }
+    if (syncCrystal) activateCrystalMode(d.crystal);
+  }
+
+  for (var ai = 0; ai < axCards.length; ai++) {
+    (function (idx) {
+      axCards[idx].addEventListener("click", function () { selectAxiom(idx, true); });
+      axCards[idx].addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectAxiom(idx, true);
+        }
+      });
+    })(ai);
+  }
+
+  /* 5. Interactive 8-Scale Atlas Rung Selector */
   var SCALES_INFO = [
     { pill: "1\u00b7Cislunar", title: "Scale 1: Cislunar Earth\u2013Moon & Sun\u2013Earth L1/L2 (520k\u20131.8M km)", meta: "Classical Bicircular CR3BP \u00b7 erf(M*r/2) = 1", body: "Models Earth wobbling around the interior 0.732 R_E Earth\u2013Moon Barycenter, live Hessian L1\u2013L5 saddles, Artemis L2 NRHO, Kordylewski L4/L5 dust clouds, and the 1.8M km Sun\u2013Earth L1 (IMAP) & L2 (JWST + Nancy Grace Roman) frame." },
     { pill: "2\u00b7Solar 50AU", title: "Scale 2: Solar System, ITN Saddles & Heliosphere (50\u2013200 AU)", meta: "Keplerian + FTLE Transport \u00b7 Dec 2026 Rubin & IMAP", body: "Couples co-orbiting Jupiter/Saturn Trojans (including Saturn L4 2019 UO14), Vera C. Rubin 2026 ED138 (43.09 AU, i = 24.43 deg), Cauchy\u2013Green FTLE chaos ridges, and NASA IMAP's elongated windsock heliosphere and narrow ENA ribbon." },
@@ -778,7 +1153,7 @@ sha256sum -c SHA256SUMS.txt</pre>
     { pill: "5\u00b7Orion 1.8k", title: "Scale 5: Linear Orion OB1 & Closest Gaia DR4 Black Holes (1,800 ly)", meta: "Gaia BH21 (650 ly, 10.24 M_sun + WD, 6.46 mas Wobble)", body: "Explores the Orion star-forming complex, Betelgeuse ejecta evolution, Gaia BH1, and record-closest confirmed dormant black hole Gaia BH21 paired with Sprint S1 Regge\u2013Wheeler echo gates." },
     { pill: "6\u00b7Spiral 10k", title: "Scale 6: Orion\u2013Cygnus Arm, 3D Radcliffe Wave & PTA Mesh (10 kly)", meta: "Gaia 3D Tomography \u00b7 -27.5 deg vs -11.5 deg Pitch Twist", body: "Bridges Orion to the galactic disk across the +/-500 ly vertical undulations of the 9,000-ly Radcliffe Wave, flanking Perseus and Sagittarius arms, Gaia BH3/BH15, and the 24-pulsar Hellings\u2013Downs GW timing array." },
     { pill: "7\u00b7Galaxy 50k", title: "Scale 7: Milky Way Bar Saddles, NFW Halo & 26 Gaia DR4 BHs (50 kly)", meta: "Galactic Tidal Hessian \u00b7 Warped LMC & Halo Streams", body: "Solves co-rotating galactic bar Lagrange saddles around Sgr A*, NFW rotation curves, Sgr/GD-1/Pal 5 tidal streams, 3D warped Magellanic infall, and all 26 Gaia DR4 dormant black holes." },
-    { pill: "8\u00b7Cosmos 46.5G", title: "Scale 8: Comoving Horizon, DESI DR2 BAO & Ledger v83 Gates (46.5 Gly)", meta: "p = 3.0 Inflation \u00b7 Q59/Q61 4-Form \u00b7 Q75 Curvaton SIGW", body: "Projects cosmic T-Web filaments, DESI DR2 BAO r_d ~ 150 Mpc shells, GW250114 echo pass, 0.30 deg cosmic birefringence, Kaloper\u2013Padilla 4-form radiative shield (0.0 GeV^4 leak), and mHz LISA Curvaton USR SIGW contours." }
+    { pill: "8\u00b7Cosmos 46.5G", title: "Scale 8: Comoving Horizon, DESI DR2 BAO & Ledger v94 Gates (46.5 Gly)", meta: "p = 3.0 Inflation \u00b7 Q59/Q61 4-Form \u00b7 Q75 Curvaton SIGW", body: "Projects cosmic T-Web filaments, DESI DR2 BAO r_d ~ 150 Mpc shells, GW250114 echo pass, 0.30 deg cosmic birefringence, Kaloper\u2013Padilla 4-form radiative shield (0.0 GeV^4 leak), and mHz LISA Curvaton USR SIGW contours." }
   ];
 
   var pillsWrap = document.getElementById("scalePillsHome");
@@ -804,7 +1179,7 @@ sha256sum -c SHA256SUMS.txt</pre>
   });
   selectScaleCard(0);
 
-  /* 5. Copy Audit Commands */
+  /* 6. Copy Audit Commands */
   var btnCopy = document.getElementById("btnCopyAudit");
   var cmdPre = document.getElementById("auditCmdText");
   btnCopy.addEventListener("click", function () {
@@ -816,7 +1191,7 @@ sha256sum -c SHA256SUMS.txt</pre>
     }
   });
 
-  /* 6. Client-Side Air-Gapped SHA-256 Verifier (Supports SHA256SUMS.txt + Any Artifact) */
+  /* 7. Client-Side Air-Gapped SHA-256 Verifier (Supports SHA256SUMS.txt + Any Artifact) */
   var manifestMap = {};
   var dropZone = document.getElementById("shaDropZone");
   var fileIn = document.getElementById("shaFileInput");
