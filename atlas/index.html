@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>UHFT v6.0 &middot; Spectral Atlas Launcher (Ledger v88 &middot; Air-Gapped)</title>
+<title>UHFT v6.0 &middot; Spectral Atlas Launcher (Ledger v94 &middot; Air-Gapped)</title>
 <style>
 :root {
   --bg-void: #02040a;
@@ -419,7 +419,7 @@ h1.atlas-title {
   box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
 }
 
-/* Ledger v88 Invariant & Epistemic Bulkhead Crystal Footer */
+/* Ledger v94 Invariant & Epistemic Bulkhead Crystal Footer */
 .ledger-deck {
   background: rgba(6, 11, 25, 0.80);
   border: 1px solid rgba(238, 215, 154, 0.24);
@@ -498,7 +498,7 @@ h1, h2, .brand-title {
   <header class="hero">
     <div class="top-kicker">
       <span class="kicker-gem"></span>
-      <span>UHFT v6.0 &middot; Master Consolidated Ledger v88 &middot; Air-Gapped</span>
+      <span>UHFT v6.0 &middot; Master Consolidated Ledger v94 &middot; Air-Gapped</span>
       <span class="kicker-gem"></span>
     </div>
 
@@ -527,7 +527,7 @@ h1, h2, .brand-title {
   </div>
 
   <section class="cards-grid" aria-label="Select Spectral Atlas Edition">
-    <a class="card card-desktop" id="cardDesktop" href="./v89_crystal_gold_desktop.html?v=91">
+    <a class="card card-desktop" id="cardDesktop" href="./v94_crystal_gold_desktop.html?v=94">
       <div>
         <div class="card-top">
           <span class="edition-tag tag-gold">Crystal Edition &middot; Desktop</span>
@@ -567,7 +567,7 @@ h1, h2, .brand-title {
       </div>
     </a>
 
-    <a class="card card-mobile" id="cardMobile" href="./v89_crystal_gold_mobile.html?v=91">
+    <a class="card card-mobile" id="cardMobile" href="./v94_crystal_gold_mobile.html?v=94">
       <div>
         <div class="card-top">
           <span class="edition-tag tag-cyan">Mobile Crystal &middot; Touch v4</span>
@@ -639,7 +639,7 @@ h1, h2, .brand-title {
     cardD.classList.add("recommended");
   }
 
-  /* Preserve ?v=91 cache-buster on web hosts while keeping local file: clicks clean */
+  /* Preserve ?v=94 cache-buster on web hosts while keeping local file: clicks clean */
   if (window.location.protocol === "file:") {
     [cardD, cardM].forEach(function (el) {
       if (!el) return;
